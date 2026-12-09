@@ -20,54 +20,64 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261209df4">
+<link rel="stylesheet" href="assets/motion/motion.css?v=20261210m1">
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('m')}catch(e){}</script>
 </head>
 <body>
+<div class="intro" aria-hidden="true"><div class="intro-a"></div><div class="intro-b"></div><svg class="intro-w" viewBox="0 0 600 120" preserveAspectRatio="none"><path d=""/></svg><p class="intro-t">Future Sound</p></div>
 
 <header class="header" id="top">
+  <div class="tp-now" aria-hidden="true"></div>
   <div class="header-in">
     <a class="logo" href="#top" aria-label="FUTURE SOUND 첫 화면으로"><img class="logo-img" src="assets/logo/futuresound-logo-stacked.svg?v=3" alt="FUTURE SOUND" width="115" height="34"><span class="logo-sub">Vol.01<br>2026 겨울</span></a>
-    <nav class="nav" id="nav" aria-label="장 바로가기">
-      <a href="#story"><b>01</b>커버스토리</a>
-      <a href="#platform"><b>02</b>플랫폼</a>
-      <a href="#demo"><b>03</b>실시간 악보</a>
-      <a href="#score"><b>04</b>악보</a>
-      <a href="#works"><b>05</b>작품</a>
-      <a href="#apply"><b>06</b>적용</a>
-      <a href="#assess"><b>07</b>평가</a>
-      <a href="#dfmr"><b>SP</b>연구회</a>
-      <a href="#a3"><b>A3</b>수업 설계</a>
-      <a href="#links"><b>↗</b>링크</a>
+    <nav class="nav tp" id="nav" aria-label="장 바로가기">
+      <span class="tp-rail" aria-hidden="true"><span class="tp-fill"></span><span class="tp-head"></span></span>
+      <a href="#story"><b>01</b><span>커버스토리</span></a>
+      <a href="#platform"><b>02</b><span>플랫폼</span></a>
+      <a href="#demo"><b>03</b><span>실시간 악보</span></a>
+      <a href="#score"><b>04</b><span>악보</span></a>
+      <a href="#works"><b>05</b><span>작품</span></a>
+      <a href="#apply"><b>06</b><span>적용</span></a>
+      <a href="#assess"><b>07</b><span>평가</span></a>
+      <a href="#dfmr"><b>SP</b><span>연구회</span></a>
+      <a href="#a3"><b>A3</b><span>수업 설계</span></a>
+      <a href="#links"><b>↗</b><span>링크</span></a>
     </nav>
+    <a class="tp-pdf" href="pdf/futuresound-vol01.pdf?v=6" download="FUTURE SOUND Vol.01 디지털미래음악연구회 수업 사례집.pdf" aria-label="사례집 PDF 내려받기">PDF</a>
   </div>
 </header>
 
 <main>
 
 <!-- ───── 커버 ───── -->
-<section class="cover" id="cover">
-  <div class="wrap">
-    <div class="mast-label"><span>Music Class Archive<span class="hide-s"> · 음악 수업 기록실</span></span><span>Vol.01 / 2026 Winter</span></div>
-    <h1 class="mast-wm">Future Sound</h1>
-    <div class="mast-sub"><span>미래의 소리를 짓는 교실 · 교사가 짓는 음악 수업 기록실</span><span>디지털미래음악연구회 <b>DFMR</b></span></div>
-    <div class="meta-band"><span>디지털미래음악연구회 · 2026 · Vol.01</span><span>음악 교사가 지은 수업 플랫폼, 그 위에서 학생이 지은 노래의 기록</span><span>7개의 장 · 특집 · 부록 3권</span></div>
+<section class="hero" id="cover">
+  <canvas class="hero-roll" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="hero-k">디지털미래음악연구회 수업 사례집 <b>Vol.01</b> <span>2026 겨울</span></p>
+    <h1 class="hero-wm" aria-label="FUTURE SOUND"><span>Future</span><span>Sound</span></h1>
+    <p class="hero-line">교사는 플랫폼을 짓고,<br>학생은 노래를 짓는다</p>
+    <p class="hero-dek">뮤지컬리너스에서 실시간 악보까지, 한 음악 교실이 지은 수업 플랫폼과 그 위에서 학생이 지은 노래의 기록</p>
+    <div class="btns">
+          <a class="btn" href="#story">커버스토리 읽기</a>
+          <a class="btn ghost" href="#demo">실시간 악보 따라가기</a>
+          <button class="btn ghost" type="button" id="shareBtn">이 웹판 공유하기</button>
+          <a class="btn dl" href="pdf/futuresound-vol01.pdf?v=6" download="FUTURE SOUND Vol.01 디지털미래음악연구회 수업 사례집.pdf">⬇ PDF 내려받기 <small>140쪽 · 6.6MB</small></a>
+        </div>
+  </div>
+  <a class="hero-down" href="#cover-more"><span>내려서 읽기</span><i aria-hidden="true"></i></a>
+</section>
 
+<section class="cover cover2" id="cover-more">
+  <div class="wrap">
     <div class="cover-grid">
       <figure class="relic">
         <img src="assets/score-relic.webp" alt="「우리들의 아침」 밴드 총보 1~5마디" width="1600" height="878">
         <figcaption>도판 · 「우리들의 아침」 밴드 총보 1~5마디 · 3모둠 작사·작곡, AI 편곡 협업 · 2026</figcaption>
       </figure>
       <div class="cover-text">
-        <p class="eyebrow">Cover · DFMR 수업 사례집</p>
-        <h2 class="cover-line">교사는 플랫폼을 <em>짓고</em>,<br>학생은 노래를 <em>짓는다</em></h2>
-        <p class="cover-dek">교사가 짓는 음악 수업 플랫폼 — 뮤지컬리너스에서 실시간 악보까지</p>
-        <div class="btns">
-          <a class="btn" href="#story">커버스토리 읽기</a>
-          <a class="btn ghost" href="#demo">실시간 악보 따라가기</a>
-          <button class="btn ghost" type="button" id="shareBtn">이 웹판 공유하기</button>
-          <a class="btn dl" href="pdf/futuresound-vol01.pdf?v=5" download="FUTURE SOUND Vol.01 디지털미래음악연구회 수업 사례집.pdf">⬇ PDF 내려받기 <small>140쪽 · 6.6MB</small></a>
-        </div>
+        <p class="c2-say">악보 한 장에서 시작합니다. 3모둠이 노랫말을 쓰고 건반으로 지은 선율에 AI 편곡을 더해, 아홉 단 밴드 총보가 되었습니다.</p>
         <dl class="event">
           <div><dt>발행</dt><dd>디지털미래음악연구회(DFMR)</dd></div>
           <div><dt>소관</dt><dd>전남광주통합특별시교육청 글로컬미래교육과</dd></div>
@@ -77,9 +87,7 @@
           <a class="qr-link" href="https://edunity21.github.io/futuresound/" title="FUTURE SOUND 웹판 열기"><img src="assets/qr-futuresound.svg?v=20261209" alt="이 페이지 QR 코드 · 누르면 웹판이 열립니다" width="76" height="76"></a>
           <div><b>휴대폰으로 보기</b><span>카메라로 QR을 비추거나 누르면 이 웹판이 열립니다.</span></div>
         </div>
-      </div>
     </div>
-
     <div class="nums" aria-label="숫자로 보는 이 책">
       <div><b>4</b><span>교사가 지은<br>수업 플랫폼</span></div>
       <div><b>8</b><span>건반 연주가<br>총보가 되는 단계</span></div>
@@ -109,12 +117,19 @@
   </div>
 </section>
 
+<div class="mq" aria-hidden="true"><div class="mq-row"><span>교사는 플랫폼을 짓고</span><i></i><span class="o">학생은 노래를 짓는다</span><i></i><span>교사는 플랫폼을 짓고</span><i></i><span class="o">학생은 노래를 짓는다</span><i></i><span>교사는 플랫폼을 짓고</span><i></i><span class="o">학생은 노래를 짓는다</span><i></i><span>교사는 플랫폼을 짓고</span><i></i><span class="o">학생은 노래를 짓는다</span><i></i></div></div>
 <!-- ───── 01 커버스토리 ───── -->
-<section class="sec" id="story" data-nav>
+<section class="sec has-op" id="story" data-nav>
+  <div class="op" data-tr="curtain" data-theme="paper">
+    <div class="op-bg" aria-hidden="true"></div><div class="op-fx" aria-hidden="true"></div>
+    <div class="op-in">
+      <p class="op-k"><b>01</b><span>Cover Story</span></p>
+      <h2 class="sec-title op-t">받아 쓰는 AI에서,<br>고쳐 쓰는 AI로</h2>
+      <p class="lead op-l">AI에게 노랫말 몇 줄을 건네면 완성된 노래가 돌아옵니다. 그런데 그 노래의 어디를 학생이 고칠 수 있을까요? 순천승평중학교 음악실에서 시작된 이 질문이 교사가 직접 지은 네 개의 수업 플랫폼이 되었고, 지금 다섯 번째 플랫폼을 짓고 있습니다.</p>
+      <span class="op-no" aria-hidden="true">01</span>
+    </div>
+  </div>
   <div class="wrap">
-    <div class="chap"><span class="no">01</span><span class="kicker">01 / Cover Story</span></div>
-    <h2 class="sec-title">받아 쓰는 AI에서,<br>고쳐 쓰는 AI로</h2>
-    <p class="lead read">AI에게 노랫말 몇 줄을 건네면 완성된 노래가 돌아옵니다. 그런데 그 노래의 어디를 학생이 고칠 수 있을까요? 순천승평중학교 음악실에서 시작된 이 질문이 교사가 직접 지은 네 개의 수업 플랫폼이 되었고, 지금 다섯 번째 플랫폼을 짓고 있습니다.</p>
 
     <figure class="fig wide">
       <div class="ratio"><img src="assets/class.webp" alt="태블릿으로 플랫폼에 접속한 학생" loading="lazy" decoding="async" width="1300" height="949"></div>
@@ -199,11 +214,17 @@
 </section>
 
 <!-- ───── 02 플랫폼 ───── -->
-<section class="sec tint" id="platform" data-nav>
+<section class="sec tint has-op" id="platform" data-nav>
+  <div class="op" data-tr="iris" data-theme="night">
+    <div class="op-bg" aria-hidden="true"></div><div class="op-fx" aria-hidden="true"></div>
+    <div class="op-in">
+      <p class="op-k"><b>02</b><span>Platform Tour</span></p>
+      <h2 class="sec-title op-t">교사가 지은<br>네 개의 수업 플랫폼</h2>
+      <p class="lead op-l">수행평가 시기가 오면 활동지와 사이트와 발표 자료가 책상 위에 쌓이지요. 네 플랫폼은 수업 활동이 곧 기록이 되도록 한 화면에 모았습니다. 카드를 눌러 바로 열어 보세요.</p>
+      <span class="op-no" aria-hidden="true">02</span>
+    </div>
+  </div>
   <div class="wrap">
-    <div class="chap"><span class="no">02</span><span class="kicker">02 / Platform Tour</span></div>
-    <h2 class="sec-title">교사가 지은<br>네 개의 수업 플랫폼</h2>
-    <p class="lead read">수행평가 시기가 오면 활동지와 사이트와 발표 자료가 책상 위에 쌓이지요. 네 플랫폼은 수업 활동이 곧 기록이 되도록 한 화면에 모았습니다. 카드를 눌러 바로 열어 보세요.</p>
 
     <div class="cards">
       <article class="card">
@@ -278,11 +299,17 @@
 </section>
 
 <!-- ───── 03 시연 ───── -->
-<section class="sec" id="demo" data-nav>
+<section class="sec has-op" id="demo" data-nav>
+  <div class="op" data-tr="eq" data-theme="cobalt">
+    <div class="op-bg" aria-hidden="true"></div><div class="op-fx" aria-hidden="true"></div>
+    <div class="op-in">
+      <p class="op-k"><b>03</b><span>Demo · 실시간 악보</span></p>
+      <h2 class="sec-title op-t">연주가 악보가<br>되기까지</h2>
+      <p class="lead op-l">건반을 누르면 그 음이 바로 악보에 적힌다면? AI가 붙인 편곡을 학생이 한 음씩 비교하고 고칠 수 있다면? 실시간 악보 수업 「AI 창작의 주도권을 학생에게」를 여덟 화면으로 따라가 봅니다. 아래 화면은 개발 중인 <span class="sian-tag">시안</span>입니다.</p>
+      <span class="op-no" aria-hidden="true">03</span>
+    </div>
+  </div>
   <div class="wrap">
-    <div class="chap"><span class="no">03</span><span class="kicker">03 / Demo · 실시간 악보</span></div>
-    <h2 class="sec-title">연주가 악보가<br>되기까지</h2>
-    <p class="lead read">건반을 누르면 그 음이 바로 악보에 적힌다면? AI가 붙인 편곡을 학생이 한 음씩 비교하고 고칠 수 있다면? 실시간 악보 수업 「AI 창작의 주도권을 학생에게」를 여덟 화면으로 따라가 봅니다. 아래 화면은 개발 중인 <span class="sian-tag">시안</span>입니다.</p>
 
     <div class="cycle" aria-label="창작 순환">
       <span><b>1</b>가사 창작</span><span><b>2</b>선율 기보</span><span><b>3</b>AI 편곡</span><span><b>4</b>악보 수정</span>
@@ -330,11 +357,17 @@
 </section>
 
 <!-- ───── 04 악보 ───── -->
-<section class="sec tint" id="score" data-nav>
+<section class="sec tint has-op" id="score" data-nav>
+  <div class="op" data-tr="staff" data-theme="paper">
+    <div class="op-bg" aria-hidden="true"></div><div class="op-fx" aria-hidden="true"></div>
+    <div class="op-in">
+      <p class="op-k"><b>04</b><span>Score</span></p>
+      <h2 class="sec-title op-t">악보 한 장 —<br>「우리들의 아침」</h2>
+      <p class="lead op-l">여덟 단계를 거쳐 완성한 9단 밴드 총보입니다. 악보를 누르면 크게 볼 수 있고, 아래 파트 이름을 누르면 그 파트가 맡은 일이 보입니다.</p>
+      <span class="op-no" aria-hidden="true">04</span>
+    </div>
+  </div>
   <div class="wrap">
-    <div class="chap"><span class="no">04</span><span class="kicker">04 / Score</span></div>
-    <h2 class="sec-title">악보 한 장 —<br>「우리들의 아침」</h2>
-    <p class="lead read">여덟 단계를 거쳐 완성한 9단 밴드 총보입니다. 악보를 누르면 크게 볼 수 있고, 아래 파트 이름을 누르면 그 파트가 맡은 일이 보입니다.</p>
 
     <div class="score-grid">
       <figure class="score-fig">
@@ -378,11 +411,17 @@
 </section>
 
 <!-- ───── 05 작품 ───── -->
-<section class="sec" id="works" data-nav>
+<section class="sec has-op" id="works" data-nav>
+  <div class="op" data-tr="zoom" data-theme="tang">
+    <div class="op-bg" aria-hidden="true"></div><div class="op-fx" aria-hidden="true"></div>
+    <div class="op-in">
+      <p class="op-k"><b>05</b><span>Works · 학생 작품관</span></p>
+      <h2 class="sec-title op-t">교실에서 지은 노래,<br>교실 밖으로</h2>
+      <p class="lead op-l">노래는 영상이 되고, 복도의 QR이 되고, 무대가 되었습니다. 학생이 지은 노래 다섯 곡을 모았습니다. 영상이 있는 작품은 누르면 그 자리에서 재생됩니다.</p>
+      <span class="op-no" aria-hidden="true">05</span>
+    </div>
+  </div>
   <div class="wrap">
-    <div class="chap"><span class="no">05</span><span class="kicker">05 / Works · 학생 작품관</span></div>
-    <h2 class="sec-title">교실에서 지은 노래,<br>교실 밖으로</h2>
-    <p class="lead read">노래는 영상이 되고, 복도의 QR이 되고, 무대가 되었습니다. 학생이 지은 노래 다섯 곡을 모았습니다. 영상이 있는 작품은 누르면 그 자리에서 재생됩니다.</p>
 
     <div class="works">
       <article class="work">
@@ -448,11 +487,17 @@
 </section>
 
 <!-- ───── 06 적용 ───── -->
-<section class="sec tint" id="apply" data-nav>
+<section class="sec tint has-op" id="apply" data-nav>
+  <div class="op" data-tr="diagonal" data-theme="night">
+    <div class="op-bg" aria-hidden="true"></div><div class="op-fx" aria-hidden="true"></div>
+    <div class="op-in">
+      <p class="op-k"><b>06</b><span>Apply · 우리 학교에 적용하기</span></p>
+      <h2 class="sec-title op-t">내 교실에서<br>시작하기</h2>
+      <p class="lead op-l">실시간 악보 플랫폼을 기준으로 준비물과 네 차시 흐름, 자주 묻는 질문을 정리했습니다. 이 장에서만 실제 도구 이름을 괄호로 함께 적었습니다.</p>
+      <span class="op-no" aria-hidden="true">06</span>
+    </div>
+  </div>
   <div class="wrap">
-    <div class="chap"><span class="no">06</span><span class="kicker">06 / Apply · 우리 학교에 적용하기</span></div>
-    <h2 class="sec-title">내 교실에서<br>시작하기</h2>
-    <p class="lead read">실시간 악보 플랫폼을 기준으로 준비물과 네 차시 흐름, 자주 묻는 질문을 정리했습니다. 이 장에서만 실제 도구 이름을 괄호로 함께 적었습니다.</p>
 
     <div class="kit">
       <div><span class="n">01</span><h4>노트북 + 크롬</h4><p>모둠당 1대 또는 교사용 1대 · MIDI 건반 연결용</p></div>
@@ -518,11 +563,17 @@
 
 
 <!-- ───── 07 평가 ───── -->
-<section class="sec" id="assess" data-nav>
+<section class="sec has-op" id="assess" data-nav>
+  <div class="op" data-tr="flap" data-theme="paper">
+    <div class="op-bg" aria-hidden="true"></div><div class="op-fx" aria-hidden="true"></div>
+    <div class="op-in">
+      <p class="op-k"><b>07</b><span>Assessment · 서·논술형 평가</span></p>
+      <h2 class="sec-title op-t">듣고, 따지고,<br>제안하는 귀명창</h2>
+      <p class="lead op-l">2027학년도부터 서·논술형 평가가 넓어집니다. 정기시험이 없는 음악은 수행평가 안에서 서·논술형을 설계해야 하지요. ‘느낀 점을 쓰시오’를 넘어, 교실에서 들은 소리를 근거로 분석하고 따지고 제안하게 하는 「귀명창」 수업–평가 모형과 학년별 문항 세트를 담았습니다.</p>
+      <span class="op-no" aria-hidden="true">07</span>
+    </div>
+  </div>
   <div class="wrap">
-    <div class="chap"><span class="no">07</span><span class="kicker">07 / Assessment · 서·논술형 평가</span></div>
-    <h2 class="sec-title">듣고, 따지고,<br>제안하는 귀명창</h2>
-    <p class="lead read">2027학년도부터 서·논술형 평가가 넓어집니다. 정기시험이 없는 음악은 수행평가 안에서 서·논술형을 설계해야 하지요. ‘느낀 점을 쓰시오’를 넘어, 교실에서 들은 소리를 근거로 분석하고 따지고 제안하게 하는 「귀명창」 수업–평가 모형과 학년별 문항 세트를 담았습니다.</p>
 
     <figure class="fig wide">
       <div class="ratio"><img src="assets/assess-hero.webp" alt="음악을 들으며 특징을 생각하는 두 학생과, 태블릿을 가운데 두고 의견을 나누는 네 학생 일러스트" loading="lazy" decoding="async" width="1600" height="1167"></div>
@@ -969,15 +1020,16 @@
 </section>
 
 <!-- ───── 특집 · 연구회 이야기 (DFMR 2026) ───── -->
+<div class="mq" aria-hidden="true"><div class="mq-row"><span>ME에서 WE로</span><i></i><span class="o">교실을 잇는 연구회</span><i></i><span>ME에서 WE로</span><i></i><span class="o">교실을 잇는 연구회</span><i></i><span>ME에서 WE로</span><i></i><span class="o">교실을 잇는 연구회</span><i></i><span>ME에서 WE로</span><i></i><span class="o">교실을 잇는 연구회</span><i></i></div></div>
 <section class="sec df" id="dfmr" data-nav>
-  <div class="df-hero">
+  <div class="df-hero op" data-tr="mosaic" data-theme="photo">
     <img class="df-hero-bg" src="assets/dfmr/hero.webp" alt="" loading="lazy" decoding="async" width="850" height="637">
     <div class="wrap">
       <div class="chap"><span class="no">SP</span><span class="kicker">Special / DFMR 2026 · 연구회 이야기</span></div>
       <div class="df-hero-grid">
         <div>
-          <h2 class="sec-title">ME에서 <em>WE</em>로,<br>교실을 잇는 연구회</h2>
-          <p class="lead">디지털미래음악연구회(DFMR)는 전남의 음악 교사 27명이 23개 학교에서 함께하는 연구회입니다. 도교육청 글로컬미래교육과의 디지털수업평가연구회 10개 팀 가운데 하나로 선정되어, 2026년 6월부터 12월까지 ‘나’를 노래하는 ME 프로젝트와 ‘우리’의 뮤지컬을 짓는 WE 프로젝트를 함께 설계하고 두 차례 도단위 공개수업으로 열었습니다. 앞의 일곱 장이 한 교실의 기록이라면, 이 장은 그 수업을 함께 지은 연구회의 기록입<span class="nw">니다.</span></p>
+          <h2 class="sec-title op-t">ME에서 <em>WE</em>로,<br>교실을 잇는 연구회</h2>
+          <p class="lead op-l">디지털미래음악연구회(DFMR)는 전남의 음악 교사 27명이 23개 학교에서 함께하는 연구회입니다. 도교육청 글로컬미래교육과의 디지털수업평가연구회 10개 팀 가운데 하나로 선정되어, 2026년 6월부터 12월까지 ‘나’를 노래하는 ME 프로젝트와 ‘우리’의 뮤지컬을 짓는 WE 프로젝트를 함께 설계하고 두 차례 도단위 공개수업으로 열었습니다. 앞의 일곱 장이 한 교실의 기록이라면, 이 장은 그 수업을 함께 지은 연구회의 기록입<span class="nw">니다.</span></p>
         </div>
         <img class="df-seal" src="assets/logo/dfmr-round.png" alt="디지털미래음악연구회 로고" width="120" height="120" loading="lazy">
       </div>
@@ -1154,9 +1206,9 @@
     <ul class="df-crew"><li class=cap><span class="c">CAPTAIN</span><b>유정준<small>순천승평중</small></b><span class="d">회장 · 총괄</span></li><li><span class="c">OPS</span><b>김○경<small>순천세빛중</small></b><span class="d">총무 · 운영</span></li><li><span class="c">DEV</span><b>박○<small>순천승평중</small></b><span class="d">연수 담당 · Dicle-Music 개발</span></li><li><span class="c">AUDIT</span><b>주○화<small>광양마동중</small></b><span class="d">회계 감사</span></li><li><span class="c">QA</span><b>최○원<small>순천팔마고</small></b><span class="d">프로그램 점검</span></li><li><span class="c">LOG</span><b>김○아<small>순천팔마고</small></b><span class="d">회의 내용 기록</span></li><li><span class="c">R&amp;D</span><b>박○연<small>순천제일고</small></b><span class="d">자료 개발</span></li><li><span class="c">MEDIA</span><b>김○민<small>순천왕의중</small></b><span class="d">활동 사진·영상 촬영</span></li><li><span class="c">EDIT</span><b>김○은<small>순천향림중</small></b><span class="d">사례집 편집</span></li><li><span class="c">ARCHIVE</span><b>김○슬<small>순천승남중</small></b><span class="d">결과물 정리</span></li><li><span class="c">PR</span><b>최○윤<small>여수중앙여고</small></b><span class="d">홍보</span></li><li><span class="c">SHARE</span><b>이○미<small>순천왕의중</small></b><span class="d">성과 공유와 확산</span></li></ul>
     <p class="df-box"><b>회원이 만든 도구, 회원이 하는 연수.</b> 연수를 맡은 회원 교사는 수업에서 쓰는 음악 플랫폼 Dicle-Music을 직접 개발하고, 전라남도교육청 에듀테크 연수 강사로도 활동합니다. 매월 정기 연수와 사례 발표로 수업을 나누고, 도내 중등 음악 교사 누구나 참여할 수 있도록 연수의 문을 열어 두었습<span class="nw">니다.</span></p>
     <div class="df-ev3">
-      <article><p class="df-evd">6. 17. <span>정기 연수 · 15:00 · 순천시립신대도서관 2층 강의실</span></p><h4>에듀테크 기반 활용 연수</h4>
+      <article><p class="df-evd">6. 17. <span>정기 연수 · 15:00 · 순천시립신대도서관 2층 강의실1</span></p><h4>에듀테크 기반 활용 연수</h4>
         <ol><li><i>01</i><span>학교 음악수업용 코딩개발 프로그램 소개</span></li><li><i>02</i><span>음악수업용 리릭비디오 — 씽커Tap 코딩 활용</span></li><li><i>03</i><span>AI 런어웨이를 이용한 뮤직비디오 만들기</span></li></ol>
-        <figure><img src="assets/dfmr/t617a.webp" alt="" loading="lazy" decoding="async"><figcaption>화면에 띄운 학생 자료 예시를 함께 보며 노트북으로 바로 따라 한다</figcaption></figure></article>
+        <figure class="poster"><img src="assets/dfmr/poster617.webp" alt="에듀테크 기반 활용 연수 안내 포스터 — 2026. 6. 17. 순천시립신대도서관" loading="lazy" decoding="async"><figcaption>연수 안내 포스터</figcaption></figure></article>
       <article class="tg"><p class="df-evd">7. 10. <span>13:20 · 순천승평중학교 음악실</span></p><h4>도단위 공개수업 「시나브로 × ME 프로젝트」</h4>
         <p>RUPA 모델 기반 자아 탐색 창작 수업. 3학년 8반과 함께 Suno · Claude · Canva · Dicle-Music · Notion을 썼습니다.</p>
         <figure class="poster"><img src="assets/dfmr/oc710.webp" alt="" loading="lazy" decoding="async"><figcaption>공개수업 안내</figcaption></figure></article>
@@ -1172,7 +1224,7 @@
 
     <!-- 앨범 -->
     <div class="df-head"><p class="kicker">Album · 연구회 앨범</p><h3>모여서 배우고, 열고 나누고, 노래한다</h3><p>정기 협의회와 연수, 공개수업, 연구회의 노래까지. 사진을 누르면 크게 볼 수 있습<span class="nw">니다.</span></p></div>
-    <div class="df-album"><figure class="w2 h2"><button type="button" data-zoom="assets/dfmr/al_keys.webp" data-title="정기 연수 · 건반과 노트북으로 바로 따라 해 보는 실습" aria-label="사진 크게 보기 — 정기 연수 · 건반과 노트북으로 바로 따라 해 보는 실습"><img src="assets/dfmr/al_keys.webp" alt="정기 연수 · 건반과 노트북으로 바로 따라 해 보는 실습" loading="lazy" decoding="async"></button><figcaption>정기 연수 · 건반과 노트북으로 바로 따라 해 보는 실습</figcaption></figure><figure class="h2"><button type="button" data-zoom="assets/dfmr/al_badge.webp" data-title="디지털미래음악연구회 연수 명찰" aria-label="사진 크게 보기 — 디지털미래음악연구회 연수 명찰"><img src="assets/dfmr/al_badge.webp" alt="디지털미래음악연구회 연수 명찰" loading="lazy" decoding="async"></button><figcaption>디지털미래음악연구회 연수 명찰</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_q.webp" data-title="강의 · “연주를 못 하면 창작도 못 하는가?”" aria-label="사진 크게 보기 — 강의 · “연주를 못 하면 창작도 못 하는가?”"><img src="assets/dfmr/al_q.webp" alt="강의 · “연주를 못 하면 창작도 못 하는가?”" loading="lazy" decoding="async"></button><figcaption>강의 · “연주를 못 하면 창작도 못 하는가?”</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_demo.webp" data-title="시연 · 회원이 만든 수업 플랫폼 소개" aria-label="사진 크게 보기 — 시연 · 회원이 만든 수업 플랫폼 소개"><img src="assets/dfmr/al_demo.webp" alt="시연 · 회원이 만든 수업 플랫폼 소개" loading="lazy" decoding="async"></button><figcaption>시연 · 회원이 만든 수업 플랫폼 소개</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_azalea.webp" data-title="시연 · 「진달래꽃」 감상 플랫폼" aria-label="사진 크게 보기 — 시연 · 「진달래꽃」 감상 플랫폼"><img src="assets/dfmr/al_azalea.webp" alt="시연 · 「진달래꽃」 감상 플랫폼" loading="lazy" decoding="async"></button><figcaption>시연 · 「진달래꽃」 감상 플랫폼</figcaption></figure><figure class="w2"><button type="button" data-zoom="assets/dfmr/al_wide.webp" data-title="정기 연수 · 모둠 책상마다 노트북을 펴고" aria-label="사진 크게 보기 — 정기 연수 · 모둠 책상마다 노트북을 펴고"><img src="assets/dfmr/al_wide.webp" alt="정기 연수 · 모둠 책상마다 노트북을 펴고" loading="lazy" decoding="async"></button><figcaption>정기 연수 · 모둠 책상마다 노트북을 펴고</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_class.webp" data-title="연수 · 교실 책상에 앉은 회원 교사들" aria-label="사진 크게 보기 — 연수 · 교실 책상에 앉은 회원 교사들"><img src="assets/dfmr/al_class.webp" alt="연수 · 교실 책상에 앉은 회원 교사들" loading="lazy" decoding="async"></button><figcaption>연수 · 교실 책상에 앉은 회원 교사들</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_g1.webp" data-title="연수 · 화면을 함께 보며 묻고 답하기" aria-label="사진 크게 보기 — 연수 · 화면을 함께 보며 묻고 답하기"><img src="assets/dfmr/al_g1.webp" alt="연수 · 화면을 함께 보며 묻고 답하기" loading="lazy" decoding="async"></button><figcaption>연수 · 화면을 함께 보며 묻고 답하기</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_g2.webp" data-title="연수 · 강사의 시연을 따라 해 보기" aria-label="사진 크게 보기 — 연수 · 강사의 시연을 따라 해 보기"><img src="assets/dfmr/al_g2.webp" alt="연수 · 강사의 시연을 따라 해 보기" loading="lazy" decoding="async"></button><figcaption>연수 · 강사의 시연을 따라 해 보기</figcaption></figure><figure class="w2"><button type="button" data-zoom="assets/dfmr/al_ws1.webp" data-title="정기 협의회 · 수업 실천 나눔" aria-label="사진 크게 보기 — 정기 협의회 · 수업 실천 나눔"><img src="assets/dfmr/al_ws1.webp" alt="정기 협의회 · 수업 실천 나눔" loading="lazy" decoding="async"></button><figcaption>정기 협의회 · 수업 실천 나눔</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_s1.webp" data-title="연구회 활동 · 교사들이 함께 배우는 자리" aria-label="사진 크게 보기 — 연구회 활동 · 교사들이 함께 배우는 자리"><img src="assets/dfmr/al_s1.webp" alt="연구회 활동 · 교사들이 함께 배우는 자리" loading="lazy" decoding="async"></button><figcaption>연구회 활동 · 교사들이 함께 배우는 자리</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_s3.webp" data-title="연구회 활동 · 회원 학교에서 열린 협의" aria-label="사진 크게 보기 — 연구회 활동 · 회원 학교에서 열린 협의"><img src="assets/dfmr/al_s3.webp" alt="연구회 활동 · 회원 학교에서 열린 협의" loading="lazy" decoding="async"></button><figcaption>연구회 활동 · 회원 학교에서 열린 협의</figcaption></figure><figure class="w2 h2"><button type="button" data-zoom="assets/dfmr/al_lab.webp" data-title="단위학교 수업 실험 · 회원 교실에서 먼저 해 본 수업" aria-label="사진 크게 보기 — 단위학교 수업 실험 · 회원 교실에서 먼저 해 본 수업"><img src="assets/dfmr/al_lab.webp" alt="단위학교 수업 실험 · 회원 교실에서 먼저 해 본 수업" loading="lazy" decoding="async"></button><figcaption>단위학교 수업 실험 · 회원 교실에서 먼저 해 본 수업</figcaption></figure><figure class="h2"><button type="button" data-zoom="assets/dfmr/al_sign.webp" data-title="8. 28. 연수 · 학교 현관의 안내 화면" aria-label="사진 크게 보기 — 8. 28. 연수 · 학교 현관의 안내 화면"><img src="assets/dfmr/al_sign.webp" alt="8. 28. 연수 · 학교 현관의 안내 화면" loading="lazy" decoding="async"></button><figcaption>8. 28. 연수 · 학교 현관의 안내 화면</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_visit.webp" data-title="지역 공개수업 참관" aria-label="사진 크게 보기 — 지역 공개수업 참관"><img src="assets/dfmr/al_visit.webp" alt="지역 공개수업 참관" loading="lazy" decoding="async"></button><figcaption>지역 공개수업 참관</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_case.webp" data-title="연구회 사례 발표" aria-label="사진 크게 보기 — 연구회 사례 발표"><img src="assets/dfmr/al_case.webp" alt="연구회 사례 발표" loading="lazy" decoding="async"></button><figcaption>연구회 사례 발표</figcaption></figure><figure class="w2"><button type="button" data-zoom="assets/dfmr/al_song.webp" data-title="연구회 노래 영상 「우리가 그리는 미래의 소리」" aria-label="사진 크게 보기 — 연구회 노래 영상 「우리가 그리는 미래의 소리」"><img src="assets/dfmr/al_song.webp" alt="연구회 노래 영상 「우리가 그리는 미래의 소리」" loading="lazy" decoding="async"></button><figcaption>연구회 노래 영상 「우리가 그리는 미래의 소리」</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_song2.webp" data-title="연구회 영상 · 차세대의 노래에 우리의 손길을 더해" aria-label="사진 크게 보기 — 연구회 영상 · 차세대의 노래에 우리의 손길을 더해"><img src="assets/dfmr/al_song2.webp" alt="연구회 영상 · 차세대의 노래에 우리의 손길을 더해" loading="lazy" decoding="async"></button><figcaption>연구회 영상 · 차세대의 노래에 우리의 손길을 더해</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_sheet.webp" data-title="회원 교실의 노랫말 활동지" aria-label="사진 크게 보기 — 회원 교실의 노랫말 활동지"><img src="assets/dfmr/al_sheet.webp" alt="회원 교실의 노랫말 활동지" loading="lazy" decoding="async"></button><figcaption>회원 교실의 노랫말 활동지</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_zep.webp" data-title="8. 28. 연수 · ZEP 방탈출 만들기 안내" aria-label="사진 크게 보기 — 8. 28. 연수 · ZEP 방탈출 만들기 안내"><img src="assets/dfmr/al_zep.webp" alt="8. 28. 연수 · ZEP 방탈출 만들기 안내" loading="lazy" decoding="async"></button><figcaption>8. 28. 연수 · ZEP 방탈출 만들기 안내</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_s2.webp" data-title="연수 · 모둠별로 따라 하는 회원들" aria-label="사진 크게 보기 — 연수 · 모둠별로 따라 하는 회원들"><img src="assets/dfmr/al_s2.webp" alt="연수 · 모둠별로 따라 하는 회원들" loading="lazy" decoding="async"></button><figcaption>연수 · 모둠별로 따라 하는 회원들</figcaption></figure><figure class="w2"><button type="button" data-zoom="assets/dfmr/al_ws3.webp" data-title="정기 협의회 · 회원 교사의 수업 사례 발표" aria-label="사진 크게 보기 — 정기 협의회 · 회원 교사의 수업 사례 발표"><img src="assets/dfmr/al_ws3.webp" alt="정기 협의회 · 회원 교사의 수업 사례 발표" loading="lazy" decoding="async"></button><figcaption>정기 협의회 · 회원 교사의 수업 사례 발표</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_cl3.webp" data-title="정기 협의회 · 모둠별 실습" aria-label="사진 크게 보기 — 정기 협의회 · 모둠별 실습"><img src="assets/dfmr/al_cl3.webp" alt="정기 협의회 · 모둠별 실습" loading="lazy" decoding="async"></button><figcaption>정기 협의회 · 모둠별 실습</figcaption></figure><figure class="w2"><button type="button" data-zoom="assets/dfmr/t617a.webp" data-title="6. 17. 에듀테크 기반 활용 연수 · 순천시립신대도서관" aria-label="사진 크게 보기 — 6. 17. 에듀테크 기반 활용 연수 · 순천시립신대도서관"><img src="assets/dfmr/t617a.webp" alt="6. 17. 에듀테크 기반 활용 연수 · 순천시립신대도서관" loading="lazy" decoding="async"></button><figcaption>6. 17. 에듀테크 기반 활용 연수 · 순천시립신대도서관</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/t617b.webp" data-title="6. 17. 연수 · 노트북으로 따라 해 보는 실습" aria-label="사진 크게 보기 — 6. 17. 연수 · 노트북으로 따라 해 보는 실습"><img src="assets/dfmr/t617b.webp" alt="6. 17. 연수 · 노트북으로 따라 해 보는 실습" loading="lazy" decoding="async"></button><figcaption>6. 17. 연수 · 노트북으로 따라 해 보는 실습</figcaption></figure><figure class="w2"><button type="button" data-zoom="assets/dfmr/t617c.webp" data-title="6. 17. 연수 · 마무리" aria-label="사진 크게 보기 — 6. 17. 연수 · 마무리"><img src="assets/dfmr/t617c.webp" alt="6. 17. 연수 · 마무리" loading="lazy" decoding="async"></button><figcaption>6. 17. 연수 · 마무리</figcaption></figure></div>
+    <div class="hs"><div class="df-album"><figure class="w2 h2"><button type="button" data-zoom="assets/dfmr/al_keys.webp" data-title="정기 연수 · 건반과 노트북으로 바로 따라 해 보는 실습" aria-label="사진 크게 보기 — 정기 연수 · 건반과 노트북으로 바로 따라 해 보는 실습"><img src="assets/dfmr/al_keys.webp" alt="정기 연수 · 건반과 노트북으로 바로 따라 해 보는 실습" loading="lazy" decoding="async"></button><figcaption>정기 연수 · 건반과 노트북으로 바로 따라 해 보는 실습</figcaption></figure><figure class="h2"><button type="button" data-zoom="assets/dfmr/al_badge.webp" data-title="디지털미래음악연구회 연수 명찰" aria-label="사진 크게 보기 — 디지털미래음악연구회 연수 명찰"><img src="assets/dfmr/al_badge.webp" alt="디지털미래음악연구회 연수 명찰" loading="lazy" decoding="async"></button><figcaption>디지털미래음악연구회 연수 명찰</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_q.webp" data-title="강의 · “연주를 못 하면 창작도 못 하는가?”" aria-label="사진 크게 보기 — 강의 · “연주를 못 하면 창작도 못 하는가?”"><img src="assets/dfmr/al_q.webp" alt="강의 · “연주를 못 하면 창작도 못 하는가?”" loading="lazy" decoding="async"></button><figcaption>강의 · “연주를 못 하면 창작도 못 하는가?”</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_demo.webp" data-title="시연 · 회원이 만든 수업 플랫폼 소개" aria-label="사진 크게 보기 — 시연 · 회원이 만든 수업 플랫폼 소개"><img src="assets/dfmr/al_demo.webp" alt="시연 · 회원이 만든 수업 플랫폼 소개" loading="lazy" decoding="async"></button><figcaption>시연 · 회원이 만든 수업 플랫폼 소개</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_azalea.webp" data-title="시연 · 「진달래꽃」 감상 플랫폼" aria-label="사진 크게 보기 — 시연 · 「진달래꽃」 감상 플랫폼"><img src="assets/dfmr/al_azalea.webp" alt="시연 · 「진달래꽃」 감상 플랫폼" loading="lazy" decoding="async"></button><figcaption>시연 · 「진달래꽃」 감상 플랫폼</figcaption></figure><figure class="w2"><button type="button" data-zoom="assets/dfmr/al_wide.webp" data-title="정기 연수 · 모둠 책상마다 노트북을 펴고" aria-label="사진 크게 보기 — 정기 연수 · 모둠 책상마다 노트북을 펴고"><img src="assets/dfmr/al_wide.webp" alt="정기 연수 · 모둠 책상마다 노트북을 펴고" loading="lazy" decoding="async"></button><figcaption>정기 연수 · 모둠 책상마다 노트북을 펴고</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_class.webp" data-title="연수 · 교실 책상에 앉은 회원 교사들" aria-label="사진 크게 보기 — 연수 · 교실 책상에 앉은 회원 교사들"><img src="assets/dfmr/al_class.webp" alt="연수 · 교실 책상에 앉은 회원 교사들" loading="lazy" decoding="async"></button><figcaption>연수 · 교실 책상에 앉은 회원 교사들</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_g1.webp" data-title="연수 · 화면을 함께 보며 묻고 답하기" aria-label="사진 크게 보기 — 연수 · 화면을 함께 보며 묻고 답하기"><img src="assets/dfmr/al_g1.webp" alt="연수 · 화면을 함께 보며 묻고 답하기" loading="lazy" decoding="async"></button><figcaption>연수 · 화면을 함께 보며 묻고 답하기</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_g2.webp" data-title="연수 · 강사의 시연을 따라 해 보기" aria-label="사진 크게 보기 — 연수 · 강사의 시연을 따라 해 보기"><img src="assets/dfmr/al_g2.webp" alt="연수 · 강사의 시연을 따라 해 보기" loading="lazy" decoding="async"></button><figcaption>연수 · 강사의 시연을 따라 해 보기</figcaption></figure><figure class="w2"><button type="button" data-zoom="assets/dfmr/al_ws1.webp" data-title="정기 협의회 · 수업 실천 나눔" aria-label="사진 크게 보기 — 정기 협의회 · 수업 실천 나눔"><img src="assets/dfmr/al_ws1.webp" alt="정기 협의회 · 수업 실천 나눔" loading="lazy" decoding="async"></button><figcaption>정기 협의회 · 수업 실천 나눔</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_s1.webp" data-title="연구회 활동 · 교사들이 함께 배우는 자리" aria-label="사진 크게 보기 — 연구회 활동 · 교사들이 함께 배우는 자리"><img src="assets/dfmr/al_s1.webp" alt="연구회 활동 · 교사들이 함께 배우는 자리" loading="lazy" decoding="async"></button><figcaption>연구회 활동 · 교사들이 함께 배우는 자리</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_s3.webp" data-title="연구회 활동 · 회원 학교에서 열린 협의" aria-label="사진 크게 보기 — 연구회 활동 · 회원 학교에서 열린 협의"><img src="assets/dfmr/al_s3.webp" alt="연구회 활동 · 회원 학교에서 열린 협의" loading="lazy" decoding="async"></button><figcaption>연구회 활동 · 회원 학교에서 열린 협의</figcaption></figure><figure class="w2 h2"><button type="button" data-zoom="assets/dfmr/al_lab.webp" data-title="단위학교 수업 실험 · 회원 교실에서 먼저 해 본 수업" aria-label="사진 크게 보기 — 단위학교 수업 실험 · 회원 교실에서 먼저 해 본 수업"><img src="assets/dfmr/al_lab.webp" alt="단위학교 수업 실험 · 회원 교실에서 먼저 해 본 수업" loading="lazy" decoding="async"></button><figcaption>단위학교 수업 실험 · 회원 교실에서 먼저 해 본 수업</figcaption></figure><figure class="h2"><button type="button" data-zoom="assets/dfmr/al_sign.webp" data-title="8. 28. 연수 · 학교 현관의 안내 화면" aria-label="사진 크게 보기 — 8. 28. 연수 · 학교 현관의 안내 화면"><img src="assets/dfmr/al_sign.webp" alt="8. 28. 연수 · 학교 현관의 안내 화면" loading="lazy" decoding="async"></button><figcaption>8. 28. 연수 · 학교 현관의 안내 화면</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_visit.webp" data-title="지역 공개수업 참관" aria-label="사진 크게 보기 — 지역 공개수업 참관"><img src="assets/dfmr/al_visit.webp" alt="지역 공개수업 참관" loading="lazy" decoding="async"></button><figcaption>지역 공개수업 참관</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_case.webp" data-title="연구회 사례 발표" aria-label="사진 크게 보기 — 연구회 사례 발표"><img src="assets/dfmr/al_case.webp" alt="연구회 사례 발표" loading="lazy" decoding="async"></button><figcaption>연구회 사례 발표</figcaption></figure><figure class="w2"><button type="button" data-zoom="assets/dfmr/al_song.webp" data-title="연구회 노래 영상 「우리가 그리는 미래의 소리」" aria-label="사진 크게 보기 — 연구회 노래 영상 「우리가 그리는 미래의 소리」"><img src="assets/dfmr/al_song.webp" alt="연구회 노래 영상 「우리가 그리는 미래의 소리」" loading="lazy" decoding="async"></button><figcaption>연구회 노래 영상 「우리가 그리는 미래의 소리」</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_song2.webp" data-title="연구회 영상 · 차세대의 노래에 우리의 손길을 더해" aria-label="사진 크게 보기 — 연구회 영상 · 차세대의 노래에 우리의 손길을 더해"><img src="assets/dfmr/al_song2.webp" alt="연구회 영상 · 차세대의 노래에 우리의 손길을 더해" loading="lazy" decoding="async"></button><figcaption>연구회 영상 · 차세대의 노래에 우리의 손길을 더해</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_sheet.webp" data-title="회원 교실의 노랫말 활동지" aria-label="사진 크게 보기 — 회원 교실의 노랫말 활동지"><img src="assets/dfmr/al_sheet.webp" alt="회원 교실의 노랫말 활동지" loading="lazy" decoding="async"></button><figcaption>회원 교실의 노랫말 활동지</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_zep.webp" data-title="8. 28. 연수 · ZEP 방탈출 만들기 안내" aria-label="사진 크게 보기 — 8. 28. 연수 · ZEP 방탈출 만들기 안내"><img src="assets/dfmr/al_zep.webp" alt="8. 28. 연수 · ZEP 방탈출 만들기 안내" loading="lazy" decoding="async"></button><figcaption>8. 28. 연수 · ZEP 방탈출 만들기 안내</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_s2.webp" data-title="연수 · 모둠별로 따라 하는 회원들" aria-label="사진 크게 보기 — 연수 · 모둠별로 따라 하는 회원들"><img src="assets/dfmr/al_s2.webp" alt="연수 · 모둠별로 따라 하는 회원들" loading="lazy" decoding="async"></button><figcaption>연수 · 모둠별로 따라 하는 회원들</figcaption></figure><figure class="w2"><button type="button" data-zoom="assets/dfmr/al_ws3.webp" data-title="정기 협의회 · 회원 교사의 수업 사례 발표" aria-label="사진 크게 보기 — 정기 협의회 · 회원 교사의 수업 사례 발표"><img src="assets/dfmr/al_ws3.webp" alt="정기 협의회 · 회원 교사의 수업 사례 발표" loading="lazy" decoding="async"></button><figcaption>정기 협의회 · 회원 교사의 수업 사례 발표</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/al_cl3.webp" data-title="정기 협의회 · 모둠별 실습" aria-label="사진 크게 보기 — 정기 협의회 · 모둠별 실습"><img src="assets/dfmr/al_cl3.webp" alt="정기 협의회 · 모둠별 실습" loading="lazy" decoding="async"></button><figcaption>정기 협의회 · 모둠별 실습</figcaption></figure><figure class="w2"><button type="button" data-zoom="assets/dfmr/t617a.webp" data-title="6. 17. 에듀테크 기반 활용 연수 · 순천시립신대도서관" aria-label="사진 크게 보기 — 6. 17. 에듀테크 기반 활용 연수 · 순천시립신대도서관"><img src="assets/dfmr/t617a.webp" alt="6. 17. 에듀테크 기반 활용 연수 · 순천시립신대도서관" loading="lazy" decoding="async"></button><figcaption>6. 17. 에듀테크 기반 활용 연수 · 순천시립신대도서관</figcaption></figure><figure class=""><button type="button" data-zoom="assets/dfmr/t617b.webp" data-title="6. 17. 연수 · 노트북으로 따라 해 보는 실습" aria-label="사진 크게 보기 — 6. 17. 연수 · 노트북으로 따라 해 보는 실습"><img src="assets/dfmr/t617b.webp" alt="6. 17. 연수 · 노트북으로 따라 해 보는 실습" loading="lazy" decoding="async"></button><figcaption>6. 17. 연수 · 노트북으로 따라 해 보는 실습</figcaption></figure><figure class="w2"><button type="button" data-zoom="assets/dfmr/t617c.webp" data-title="6. 17. 연수 · 마무리" aria-label="사진 크게 보기 — 6. 17. 연수 · 마무리"><img src="assets/dfmr/t617c.webp" alt="6. 17. 연수 · 마무리" loading="lazy" decoding="async"></button><figcaption>6. 17. 연수 · 마무리</figcaption></figure></div></div>
     <!-- 네 겹의 확산 -->
     <div class="df-head"><p class="kicker">Spread · 네 겹의 확산</p><h3>교실에서 연구회로, 도 전체로</h3><p>한 교실의 이야기를 다른 교실로 잇는 것은 자료의 양이 아니라, 받자마자 돌아가는 형식입<span class="nw">니다.</span></p></div>
     <ol class="df-sp4">
@@ -1231,11 +1283,17 @@
 
 
 <!-- ───── A3 수업 설계 ───── -->
-<section class="sec tint a3s" id="a3" data-nav>
+<section class="sec tint a3s has-op" id="a3" data-nav>
+  <div class="op" data-tr="blinds" data-theme="cobalt">
+    <div class="op-bg" aria-hidden="true"></div><div class="op-fx" aria-hidden="true"></div>
+    <div class="op-in">
+      <p class="op-k"><b>A3</b><span>Lesson Design · 부록 3 수업 설계</span></p>
+      <h2 class="sec-title op-t">실시간 악보로<br>우리 노래 짓기</h2>
+      <p class="lead op-l">3차시 수업지도안과 평가 계획 3종입니다. 03장의 여덟 단계와 부록 1·2 매뉴얼을 45분 수업 세 번으로 옮겼고, 차시마다 평가 증거가 저절로 남도록 짰습니다. 학교 사정에 맞게 고쳐 쓰도록 만든 예시안입<span class="nw">니다.</span></p>
+      <span class="op-no" aria-hidden="true">A3</span>
+    </div>
+  </div>
   <div class="wrap">
-    <div class="chap"><span class="no">A3</span><span class="kicker">Appendix 3 / Lesson Design · 부록 3 수업 설계</span></div>
-    <h2 class="sec-title">실시간 악보로<br>우리 노래 짓기</h2>
-    <p class="lead read">3차시 수업지도안과 평가 계획 3종입니다. 03장의 여덟 단계와 부록 1·2 매뉴얼을 45분 수업 세 번으로 옮겼고, 차시마다 평가 증거가 저절로 남도록 짰습니다. 학교 사정에 맞게 고쳐 쓰도록 만든 예시안입<span class="nw">니다.</span></p>
     <dl class="a3-meta">
       <div><dt>대상</dt><dd>중학교 2·3학년 · 모둠 4~5명</dd></div>
       <div><dt>차시</dt><dd>3차시 · 차시당 45분(정규 4차시 예시안 압축)</dd></div>
@@ -1433,19 +1491,24 @@
 <div class="a3-mm"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
 </div></details>
     </div>
-    <p class="a3-foot">쪽 번호(p.)는 사례집 PDF의 부록 쪽수입니다. 자기·동료평가지는 <a href="pdf/futuresound-vol01.pdf?v=5" download>사례집 PDF</a> 부록 3의 해당 쪽을 그대로 인쇄해 쓰면 됩니다.</p>
+    <p class="a3-foot">쪽 번호(p.)는 사례집 PDF의 부록 쪽수입니다. 자기·동료평가지는 <a href="pdf/futuresound-vol01.pdf?v=6" download>사례집 PDF</a> 부록 3의 해당 쪽을 그대로 인쇄해 쓰면 됩니다.</p>
   </div>
 </section>
 
-<section class="sec tint" id="links" data-nav>
-  <div class="wrap">
-    <div class="chap"><span class="no">↗</span><span class="kicker">Links / 링크 허브</span></div>
-    <h2 class="sec-title">이 호에 나온<br>모든 주소</h2>
-    <div class="pdf-box">
+<section class="sec tint has-op" id="links" data-nav>
+  <div class="op" data-tr="type" data-theme="paper">
+    <div class="op-bg" aria-hidden="true"></div><div class="op-fx" aria-hidden="true"></div>
+    <div class="op-in">
+      <p class="op-k"><b>↗</b><span>링크 허브</span></p>
+      <h2 class="sec-title op-t">이 호에 나온<br>모든 주소</h2>
+      <span class="op-no" aria-hidden="true">↗</span>
+    </div>
+  </div>
+  <div class="wrap"><div class="pdf-box">
       <div class="pdf-t"><p class="kicker">Download · 사례집 PDF</p><h3>FUTURE SOUND Vol.01 인쇄본</h3><p>본책 일곱 개의 장과 특집 「연구회 이야기」, 부록 세 권(교사용 매뉴얼 · 학생용 안내 · 3차시 수업지도안과 평가 계획)을 한 권으로 엮은 140쪽 PDF입니다.</p></div>
       <div class="pdf-b">
-        <a class="btn dl" href="pdf/futuresound-vol01.pdf?v=5" download="FUTURE SOUND Vol.01 디지털미래음악연구회 수업 사례집.pdf">⬇ PDF 내려받기 <small>화면·공유용 · 6.6MB</small></a>
-        <a class="btn ghost" href="pdf/futuresound-vol01-print.pdf?v=5" download="FUTURE SOUND Vol.01 디지털미래음악연구회 수업 사례집 인쇄용.pdf">⬇ 인쇄용 고화질 <small>39.5MB</small></a>
+        <a class="btn dl" href="pdf/futuresound-vol01.pdf?v=6" download="FUTURE SOUND Vol.01 디지털미래음악연구회 수업 사례집.pdf">⬇ PDF 내려받기 <small>화면·공유용 · 6.6MB</small></a>
+        <a class="btn ghost" href="pdf/futuresound-vol01-print.pdf?v=6" download="FUTURE SOUND Vol.01 디지털미래음악연구회 수업 사례집 인쇄용.pdf">⬇ 인쇄용 고화질 <small>39.5MB</small></a>
       </div>
     </div>
     <div class="link-groups">
@@ -1528,25 +1591,32 @@
 
 </main>
 
+<div class="mq" aria-hidden="true"><div class="mq-row"><span>미래의 소리를 짓는 교실</span><i></i><span class="o">Future Sound Vol.01</span><i></i><span>미래의 소리를 짓는 교실</span><i></i><span class="o">Future Sound Vol.01</span><i></i><span>미래의 소리를 짓는 교실</span><i></i><span class="o">Future Sound Vol.01</span><i></i><span>미래의 소리를 짓는 교실</span><i></i><span class="o">Future Sound Vol.01</span><i></i></div></div>
 <footer class="footer">
   <div class="wrap">
     <div class="wm">Future<br>Sound</div>
     <div class="foot-text">
       <p>미래의 소리를 짓는 교실 · 교사가 짓는 음악 수업 기록실 · Vol.01 2026 겨울</p>
       <p>발행 디지털미래음악연구회(DFMR) · 소관 전남광주통합특별시교육청 글로컬미래교육과 · 편집 유정준(순천승평중학교) · 2026. 12.</p>
-      <p><a href="pdf/futuresound-vol01.pdf?v=5" download="FUTURE SOUND Vol.01 디지털미래음악연구회 수업 사례집.pdf">사례집 PDF 내려받기(6.6MB)</a> · <a href="pdf/futuresound-vol01-print.pdf?v=5" download="FUTURE SOUND Vol.01 디지털미래음악연구회 수업 사례집 인쇄용.pdf">인쇄용 고화질(39.5MB)</a></p>
+      <p><a href="pdf/futuresound-vol01.pdf?v=6" download="FUTURE SOUND Vol.01 디지털미래음악연구회 수업 사례집.pdf">사례집 PDF 내려받기(6.6MB)</a> · <a href="pdf/futuresound-vol01-print.pdf?v=6" download="FUTURE SOUND Vol.01 디지털미래음악연구회 수업 사례집 인쇄용.pdf">인쇄용 고화질(39.5MB)</a></p>
+      <p><a href="classic.html">움직임 없는 이전 판으로 보기</a></p>
       <p>© 2026 디지털미래음악연구회 · 이 웹판은 학생의 이름과 얼굴을 싣지 않습니다.</p>
       <p class="foot-logos"><img src="assets/logo/dfmr-wide.png" alt="디지털미래음악연구회 DIGITAL FUTURE MUSIC RESEARCH" width="180" height="52"><img src="assets/logo/edu-wide.png" alt="전남광주통합특별시교육청" width="200" height="20"></p>
     </div>
   </div>
 </footer>
 
-<dialog class="zoom" id="zoomDlg" aria-label="크게 보기">
+<dialog class="zoom" id="zoomDlg" data-lenis-prevent aria-label="크게 보기">
   <div class="zoom-bar"><span>「우리들의 아침」 밴드 총보</span><div><button type="button" id="zoomToggle">더 크게</button><button type="button" id="zoomClose">닫기 ✕</button></div></div>
   <div class="zoom-body"><img id="zoomImg" alt="「우리들의 아침」 밴드 총보 확대"></div>
 </dialog>
 
 <script src="bgm/bgm.js?v=20261204l" data-autoplay="1" data-src="bgm/cafe-andriih.mp3,bgm/cafe-hotel-restaurant.mp3,bgm/cafe-france.mp3,bgm/jazz-autumn.mp3,bgm/coffee-shop-warmth.mp3,bgm/slow-jazz.mp3,bgm/cafe-music-mfv.mp3,bgm/bossa-nova-cafe.mp3" data-titles="Cafe · andriih|Hotel Restaurant Cafe Music · andriih|France Cafe Music · andriih|Jazz Autumn · vibedepot|Coffee Shop Warmth · alaaezzeddinelbn|Slow Jazz · vibedepot|Cafe Music · music_for_videos|Bossa Nova Cafe · andriih" data-mode="float"></script>
 <script src="script.js?v=20261209df4"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/motion/motion.js?v=20261210m1"></script>
 </body>
 </html>

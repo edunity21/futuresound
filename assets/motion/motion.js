@@ -261,6 +261,16 @@
       gsap.to(caret, { opacity: 0, repeat: -1, yoyo: true, duration: .45, ease: 'steps(1)' });
       leadFill(o.l, tl, '>-.2', false);
     },
+    spot: function (op, o) {   // 막이 오르고 조명이 무대를 훑다 제목 위에 멎는다
+      o.fx.innerHTML = '<div class="fx-spot"></div><div class="fx-boards"></div>';
+      var sp = $('.fx-spot', op), s = split(o.t, 'words,chars');
+      var tl = gsap.timeline({ scrollTrigger: pinned(op, 100) });
+      tl.fromTo(sp, { '--sx': '-12%', '--sy': '8%', '--sr': '12%' }, { '--sx': '26%', '--sy': '48%', '--sr': '52%', duration: 1.1, ease: 'power2.inOut' }, 0)
+        .from(o.k, { opacity: 0, y: 20, duration: .3 }, .3)
+        .fromTo(s.chars, { opacity: .05, y: 26 }, { opacity: 1, y: 0, duration: .35, stagger: .03, ease: 'power2.out' }, .5)
+        .from(o.no, { scale: .55, opacity: 0, transformOrigin: '100% 100%', duration: .9 }, .4);
+      leadFill(o.l, tl, 1.1, true);
+    },
     mosaic: function (op, o) {
       var img = $('.df-hero-bg', op);
       var fx = document.createElement('div'); fx.className = 'op-fx'; fx.setAttribute('aria-hidden', 'true');
@@ -483,7 +493,7 @@
   /* ───── 11. 접힌 내용은 펼칠 때 부드럽게 ───── */
   $$('details').forEach(function (d) {
     d.addEventListener('toggle', function () {
-      if (!d.open) return;
+      if (!d.open) { ScrollTrigger.refresh(); return; }   // 접을 때도 아래 장면 위치를 다시 잰다
       var kids = Array.prototype.slice.call(d.children).filter(function (k) { return k.tagName !== 'SUMMARY'; });
       gsap.from(kids, { height: 0, opacity: 0, y: -10, duration: .5, ease: 'power2.out', clearProps: 'height,opacity,transform' });
       ScrollTrigger.refresh();

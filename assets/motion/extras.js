@@ -148,6 +148,28 @@
     }
   });
 
+  /* ───── A4 예시 대본: 막 고르기 ───── */
+  var aTabs = $$('.we-acts [role="tab"]'), aPanels = $$('.we-act'), rT = 0;
+  var showAct = function (b, focus) {
+    aTabs.forEach(function (x) { var on = x === b; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
+    aPanels.forEach(function (p) {
+      var on = p.getAttribute('data-a') === b.getAttribute('data-a');
+      p.hidden = !on; if (on) { p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); }
+    });
+    if (focus) b.focus();
+    clearTimeout(rT); rT = setTimeout(function () { if (window.ScrollTrigger) ScrollTrigger.refresh(); }, 150);
+  };
+  aTabs.forEach(function (b, i) {
+    b.tabIndex = i ? -1 : 0;
+    b.addEventListener('click', function () { showAct(b); });
+    b.addEventListener('keydown', function (e) {
+      var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!k) return;
+      e.preventDefault(); showAct(aTabs[(i + k + aTabs.length) % aTabs.length], true);
+    });
+  });
+  window.addEventListener('beforeprint', function () { aPanels.forEach(function (p) { p.hidden = false; }); });
+  window.addEventListener('afterprint', function () { var sel = $('.we-acts [aria-selected="true"]'); if (sel) showAct(sel); });
+
   /* ───── 커튼콜 ───── */
   var fin = $('#fin');
   if (fin) {

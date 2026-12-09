@@ -1017,3 +1017,14 @@ ol,ul{list-style:none}
 .foot-logos{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:14px}
 .foot-logos img{height:40px;width:auto}
 .foot-logos img+img{height:18px}
+
+/* PDF 내려받기 */
+.btn.dl{background:var(--amber-fill);border-color:var(--amber-fill);color:#fff}
+.btn.dl:hover{background:#fff;color:var(--amber)}
+.btn small{font-size:11px;font-weight:500;opacity:.85;margin-left:4px}
+.pdf-box{display:grid;grid-template-columns:1fr auto;gap:18px 28px;align-items:end;border-top:3px solid var(--amber-fill);background:var(--amber-bg);padding:18px 20px 20px;margin:22px 0 30px}
+.pdf-box h3{font-size:20px;font-weight:900;margin:4px 0 6px}
+.pdf-box p:not(.kicker){font-size:14.5px;color:#333}
+.pdf-b{display:flex;flex-direction:column;gap:8px}
+.pdf-b .btn{justify-content:space-between;min-width:230px}
+@media (max-width:760px){.pdf-box{grid-template-columns:1fr}.pdf-b .btn{min-width:0}}

@@ -167,25 +167,95 @@
     });
   });
 
-  /* 7. 총보 크게 보기 */
+  /* 7. 크게 보기 — 그림을 누르면 화면 가득, 같은 묶음의 그림은 넘겨 보기 */
   var dlg = $('#zoomDlg'), zImg = $('#zoomImg'), zTog = $('#zoomToggle');
-  $$('[data-zoom]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var src = b.getAttribute('data-zoom');
-      if (!dlg || typeof dlg.showModal !== 'function') { window.open(src, '_blank'); return; }
-      var t = b.getAttribute('data-title') || '「우리들의 아침」 밴드 총보', zt = dlg.querySelector('.zoom-bar span');
-      if (zt) zt.textContent = t;
-      zImg.alt = t + ' 확대'; zImg.classList.toggle('photo', !!b.getAttribute('data-title'));
-      zImg.src = src; zImg.classList.remove('big'); zTog.textContent = '더 크게';
-      dlg.showModal();
-    });
+  var capOf = function (el) {
+    var f = el.closest('figure'), c = f && f.querySelector('figcaption');
+    var t = el.getAttribute('data-title') || (c ? c.textContent : '') || el.getAttribute('alt') || '';
+    return t.replace(/\s+/g, ' ').trim();
+  };
+  // 본문 그림에 크게 보기를 붙인다(링크·단추 안의 그림, 로고·QR, 표지·장 오프너는 빼고)
+  $$('main img').forEach(function (im) {
+    if (im.hasAttribute('data-zoom') || im.closest('a, button, .hero, .op, .df-hero, .yt, .gal-thumbs, .lsm, .act-th, .qs-img, .about-mark, .mobile-qr, .foot-logos')) return;
+    var src = im.getAttribute('src') || '', w = +(im.getAttribute('width') || 999);
+    if (/logo|qr|icon|\.svg/i.test(src) || w < 140) return;
+    im.setAttribute('data-zoom', src); im.setAttribute('data-title', capOf(im));
+    im.setAttribute('tabindex', '0'); im.setAttribute('role', 'button');
+    im.setAttribute('aria-label', '그림 크게 보기 — ' + (im.getAttribute('alt') || ''));
   });
+  var groupOf = function (b) {
+    if (b.id === 'stepImg') return $$('.step').map(function (s) { return { src: s.getAttribute('data-img'), title: '시안 · ' + s.getAttribute('data-cap') }; });
+    var gal = b.closest('.gal');
+    if (gal) return $$('.gal-thumbs button', gal).map(function (t) { var i = t.querySelector('img'); return { src: t.getAttribute('data-src'), title: capOf(b) || (i && i.alt) || '' }; });
+    var host = b.closest('.df-album') || b.closest('section[id]') || document.body;
+    return $$('[data-zoom]', host).filter(function (x) { return !x.closest('.gal') && x.id !== 'stepImg' && (host.classList.contains('df-album') || !x.closest('.df-album')); })
+      .map(function (x) { var sc = !x.getAttribute('data-title') && x.tagName === 'BUTTON'; return { src: x.getAttribute('data-zoom'), title: x.getAttribute('data-title') || (sc ? '「우리들의 아침」 밴드 총보' : capOf(x)), score: sc, el: x }; });
+  };
+  var LB = { list: [], i: 0 };
+  var reduceM = !document.documentElement.classList.contains('m');
   if (dlg) {
+    var bar = $('.zoom-bar', dlg), zt = $('.zoom-bar span', dlg), zBody = $('.zoom-body', dlg);
+    var zNav = document.createElement('div'); zNav.className = 'zoom-nav';
+    zNav.innerHTML = '<button type="button" class="zp" aria-label="이전 그림">‹</button><b class="zc" aria-live="polite"></b><button type="button" class="zn" aria-label="다음 그림">›</button>';
+    bar.insertBefore(zNav, bar.lastElementChild);
+    var zCap = document.createElement('p'); zCap.className = 'zoom-cap'; dlg.appendChild(zCap);
+    var show = function (i, dir, from) {
+      var n = LB.list.length; LB.i = (i + n) % n;
+      var it = LB.list[LB.i];
+      zt.textContent = it.title || '크게 보기';
+      zCap.textContent = n > 1 && it.title ? it.title : '';
+      zNav.hidden = n < 2; $('.zc', zNav).textContent = (LB.i + 1) + ' / ' + n;
+      zImg.classList.remove('big'); dlg.classList.remove('big-on'); zTog.textContent = '더 크게';
+      zImg.classList.toggle('photo', !it.score);
+      zImg.alt = (it.title || '그림') + ' 확대';
+      var go = function () {
+        if (reduceM || !zImg.animate) return;
+        if (from) {
+          var a = from.getBoundingClientRect(), b = zImg.getBoundingClientRect();
+          if (a.width && b.width) zImg.animate([{ transform: 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px) scale(' + (a.width / b.width) + ',' + (a.height / b.height) + ')', opacity: .6 }, { transform: 'none', opacity: 1 }], { duration: 480, easing: 'cubic-bezier(.2,.7,.1,1)' });
+        } else if (dir) zImg.animate([{ transform: 'translateX(' + (dir * 46) + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 360, easing: 'cubic-bezier(.2,.7,.1,1)' });
+      };
+      if (zImg.getAttribute('src') === it.src && zImg.complete) { requestAnimationFrame(go); return; }
+      zImg.style.opacity = 0;
+      zImg.onload = function () { zImg.style.opacity = ''; zBody.scrollTop = 0; zBody.scrollLeft = 0; go(); };
+      zImg.src = it.src;
+      [LB.i + 1, LB.i - 1].forEach(function (k) { var nx = LB.list[(k + n) % n]; if (nx) { var pi = new Image(); pi.src = nx.src; } });
+    };
+    var open = function (b) {
+      if (typeof dlg.showModal !== 'function') { window.open(b.getAttribute('data-zoom'), '_blank'); return; }
+      LB.list = groupOf(b);
+      var src = b.id === 'stepImg' ? b.getAttribute('src') : b.getAttribute('data-zoom'), k = 0;
+      LB.list.forEach(function (x, j) { if (x.src === src || x.el === b) k = j; });
+      if (!LB.list.length) LB.list = [{ src: src, title: capOf(b) }];
+      dlg.showModal();
+      show(k, 0, b.querySelector('img') || b);
+    };
+    $$('[data-zoom]').forEach(function (b) {
+      b.addEventListener('click', function () { open(b); });
+      if (b.tagName === 'IMG') b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(b); } });
+    });
+    $('.zp', zNav).addEventListener('click', function () { show(LB.i - 1, -1); });
+    $('.zn', zNav).addEventListener('click', function () { show(LB.i + 1, 1); });
+    dlg.addEventListener('keydown', function (e) {
+      if (LB.list.length < 2) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(LB.i + 1, 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(LB.i - 1, -1); }
+    });
+    // 밀어서 넘기기
+    var sx = null, sy = 0, swiped = false;
+    zBody.addEventListener('pointerdown', function (e) { swiped = false; if (!zImg.classList.contains('big')) { sx = e.clientX; sy = e.clientY; } });
+    zBody.addEventListener('pointerup', function (e) {
+      if (sx === null) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+      if (Math.abs(dx) > 10 || Math.abs(dy) > 10) swiped = true;
+      if (LB.list.length < 2) return;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) show(LB.i + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    });
     zTog.addEventListener('click', function () {
-      var big = zImg.classList.toggle('big'); zTog.textContent = big ? '화면에 맞춤' : '더 크게';
+      var big = zImg.classList.toggle('big'); zTog.textContent = big ? '화면에 맞춤' : '더 크게'; dlg.classList.toggle('big-on', big);
     });
     $('#zoomClose').addEventListener('click', function () { dlg.close(); });
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (swiped) { swiped = false; return; } if (e.target === dlg || e.target === zBody) dlg.close(); });
   }
 
   /* 8. 파트별 역할 */

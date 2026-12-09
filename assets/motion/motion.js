@@ -58,7 +58,7 @@
   /* ───── 2. 부드러운 스크롤 ───── */
   var lenis = null;
   if (window.Lenis) {
-    lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1, smoothWheel: true }); window.__lenis = lenis;
     lenis.on('scroll', function (e) { ScrollTrigger.update(); vel = e.velocity || 0; window.__scrollVel = vel; });
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
@@ -299,7 +299,7 @@
   gsap.from('.letter .kicker', { letterSpacing: '1em', opacity: 0, duration: 1.2, scrollTrigger: { trigger: '.letter', start: 'top 80%', once: true } });
 
   /* ───── 5. 본문: 그림마다 다른 드러내기 ───── */
-  var skipImg = '.hero, .op, .intro, .hs, .header, .footer, .qr-link, .mobile-qr, .zoom, .df-hero';
+  var skipImg = '.hero, .op, .intro, .hs, .header, .footer, .qr-link, .mobile-qr, .zoom, .df-hero, .lsm';
   var imgs = $$('main img').filter(function (im) {
     if (im.closest(skipImg)) return false;
     if (/logo|qr|icon/i.test(im.getAttribute('src') || '')) return false;
@@ -350,7 +350,7 @@
   var BV = [
     { y: 46, opacity: 0 }, { x: -60, opacity: 0 }, { scale: .82, opacity: 0 }, { rotation: -5, y: 40, opacity: 0, transformOrigin: '0% 100%' },
     { rotationY: 75, transformPerspective: 900, opacity: 0, transformOrigin: '0% 50%' }, { x: 60, opacity: 0 }, { scale: 1.15, opacity: 0 }, { y: -40, opacity: 0 }];
-  var skipBox = '.hero, .op, .intro, .header, .zoom, .hs, .tp, .rv-eq, table, .btns, .a3-tl, .df-fb, .tl, .deck, .works';
+  var skipBox = '.hero, .op, .intro, .header, .zoom, .hs, .tp, .rv-eq, table, .btns, .a3-tl, .df-fb, .tl, .deck, .works, .lsm';
   var boxes = [];
   $$('main .wrap *, footer .wrap *').forEach(function (el) {
     if (el.children.length < 3 || el.closest(skipBox)) return;
@@ -513,7 +513,10 @@
     document.addEventListener('pointerenter', function () { gsap.to(cur, { opacity: 1, duration: .2 }); });
   }
 
-  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+  // 고정 장면(카드 덱·앨범 나선)은 뒤늦게 만들어지므로, 위에서 아래 순서로 다시 줄 세운 뒤 위치를 잰다.
+  // 이 정렬이 없으면 02장 아래의 장 오프너가 두세 화면 일찍 멈춰 앞 내용을 가린다.
+  ScrollTrigger.sort(); ScrollTrigger.refresh();
+  window.addEventListener('load', function () { ScrollTrigger.sort(); ScrollTrigger.refresh(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
 
   /* ───── 피아노롤 ───── */

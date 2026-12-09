@@ -1548,3 +1548,23 @@ ol,ul{list-style:none}
   .a3w .a3-tw:has(.a3-rb,.a3-el)::before{content:"표를 옆으로 밀어 보세요 →";display:block;font-size:11.5px;color:var(--mute);margin:8px 0 2px}
 }
 /* ===== /웹 보강 ===== */
+
+/* 그림 넘겨 보기 (2026-12-10) */
+img[data-zoom]{cursor:zoom-in}
+.zoom-bar{flex-wrap:nowrap}
+.zoom-bar > span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zoom-nav{display:flex;align-items:center;gap:4px;margin-left:auto;flex:none}
+.zoom-nav[hidden]{display:none}
+.zoom-nav button{margin:0 !important;width:34px;height:30px;padding:0 !important;font-size:18px !important;line-height:1;border-radius:6px}
+.zoom-nav b{font-family:var(--mono);font-size:12px;font-weight:500;min-width:52px;text-align:center;color:rgba(255,255,255,.8)}
+.zoom-bar > div:last-child{flex:none;display:flex}
+.zoom-body{display:flex;align-items:flex-start;justify-content:center;background:#fff;touch-action:pan-y pinch-zoom}
+.zoom-body img{transform-origin:0 0}
+.zoom-body img.photo{align-self:center}
+.zoom-cap{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:min(760px,calc(100vw - 32px));background:rgba(14,22,48,.86);color:#fff;font-size:13px;line-height:1.5;padding:8px 14px;border-radius:10px;pointer-events:none;backdrop-filter:blur(6px);transition:opacity .25s}
+.zoom-cap:empty{display:none}
+@media (min-width:761px){.zoom-cap{display:none}}
+.zoom.big-on .zoom-cap{opacity:0}
+.zoom.big-on .zoom-body{display:block}
+@media (max-width:760px){.zoom-bar > span{font-size:12.5px}.zoom-nav b{min-width:40px}.zoom-bar button{padding:6px 9px !important}}
+

@@ -21,8 +21,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261209df4">
-<link rel="stylesheet" href="assets/motion/motion.css?v=20261210m3">
+<link rel="stylesheet" href="style.css?v=20261210u1">
+<link rel="stylesheet" href="assets/motion/motion.css?v=20261210m4">
+<link rel="stylesheet" href="assets/motion/upgrade.css?v=20261210u1">
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('m')}catch(e){}</script>
 </head>
 <body>
@@ -337,6 +338,46 @@
       </ol>
       <p class="steps-more">단계마다 차시·시간, 교사 진행, 발문, 막히는 곳은 <a href="https://edunity21.github.io/livescore-manual/teacher.html" target="_blank" rel="noopener">교사용 매뉴얼 ↗</a>, 학생이 할 일과 확인은 <a href="https://edunity21.github.io/livescore-manual/student.html" target="_blank" rel="noopener">학생용 매뉴얼 ↗</a>에서 이어집니다.</p>
     </div>
+
+    <section class="lsm" id="lsm" aria-labelledby="lsmT">
+      <div class="lsm-head">
+        <p class="kicker">Try · 3~5단계를 한 화면에</p>
+        <h3 id="lsmT">노랫말 한 줄, 건반으로 두 마디</h3>
+        <p class="lsm-dek">예비박 네 번 뒤에 건반을 치면 막대가 그려지고, 다 치고 나면 박에 맞춰 음표가 되며 글자가 음표 아래에 앉습니다. 예비박 안에서 먼저 시작하면 <b>못갖춘마디</b>로 적힙니다.</p>
+      </div>
+      <div class="lsm-box">
+        <div class="lsm-lyr">
+          <span class="lsm-l">노랫말</span>
+          <div class="lsm-chips">
+            <button type="button" data-lyric="가방 메고 문을 나서" aria-pressed="true">가방 메고 문을 나서</button>
+            <button type="button" data-lyric="웃음도 눈물도 모두 담아서" aria-pressed="false">웃음도 눈물도 모두 담아서</button>
+            <button type="button" data-lyric="내 꿈은 조금 더 가까워져" aria-pressed="false">내 꿈은 조금 더 가까워져</button>
+            <button type="button" data-lyric="조금씩 더 커져 가는 나" aria-pressed="false">조금씩 더 커져 가는 나</button>
+          </div>
+          <label class="lsm-own"><span>직접 쓰기</span><input type="text" maxlength="24" value="가방 메고 문을 나서" autocomplete="off" aria-label="노랫말 한 줄 직접 쓰기"><em class="lsm-syl">8글자</em></label>
+        </div>
+        <div class="lsm-opt">
+          <div class="lsm-seg" role="group" aria-label="빠르기"><span class="lsm-l">♩ =</span><button type="button" data-tempo="72" aria-pressed="false">72</button><button type="button" data-tempo="92" aria-pressed="true">92</button><button type="button" data-tempo="112" aria-pressed="false">112</button></div>
+          <div class="lsm-seg" role="group" aria-label="박 맞춤 단위"><span class="lsm-l">박 맞춤</span><button type="button" data-unit="1" aria-pressed="true">8분음표</button><button type="button" data-unit="2" aria-pressed="false">4분음표</button></div>
+          <button type="button" class="lsm-tg" data-act="backing" aria-pressed="true">반주 <small>C G/B | Am Em</small></button>
+          <button type="button" class="lsm-tg" data-act="click" aria-pressed="true">메트로놈</button>
+          <button type="button" class="lsm-tg midi" data-act="midi">MIDI 건반 연결</button>
+        </div>
+        <div class="lsm-stage">
+          <canvas class="lsm-roll" role="img" aria-label="연주 막대(피아노롤)"></canvas>
+          <p class="lsm-arrow" aria-hidden="true"><span>박 맞춤 · 가사 붙이기</span></p>
+          <div class="lsm-sheet"></div>
+        </div>
+        <div class="lsm-keys" aria-label="화면 건반"></div>
+        <div class="lsm-act">
+          <button type="button" class="lsm-rec" data-act="rec" aria-pressed="false"><i class="dot"></i>녹음</button>
+          <button type="button" class="lsm-btn" data-act="play" disabled>▶ 들어 보기</button>
+          <button type="button" class="lsm-btn ghost" data-act="again" disabled>↺ 처음부터</button>
+          <p class="lsm-msg" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="lsm-note">맛보기 판입니다. 수업에서 쓰는 「실시간 악보」에서는 이어서 AI 편곡을 받아 비교·수정하고 밴드 총보까지 완성합니다. 반주 코드는 「우리들의 아침」 3~4마디(C G/B | Am Em)를 따랐습니다.</p>
+    </section>
 
     <div class="control">
       <div class="control-head"><h3>학생이 직접 손대는 네 가지</h3><span class="kicker">Control</span></div>
@@ -1592,6 +1633,36 @@
 
 </main>
 
+<section class="fin" id="fin" aria-labelledby="finT">
+  <div class="fin-vinyl" aria-hidden="true"><div class="fin-spin"><div class="fin-label"><span>Future<br>Sound<small>Vol.01 · 2026</small></span></div></div></div>
+  <div class="fin-in">
+    <p class="kicker">Curtain Call · 끝까지 들어 주셔서 고맙습니다</p>
+    <h2 class="fin-t" id="finT">이 호의<br><em>트랙 리스트</em></h2>
+    <p class="fin-dek">한 음악 교실이 지은 플랫폼, 그 위에서 학생이 지은 노래, 그 수업을 함께 나눈 연구회의 기록입니다. 다시 듣고 싶은 장을 눌러 보세요.</p>
+    <div class="fin-sides">
+      <div class="fin-side"><h3>Side A · 교실</h3><ol>
+        <li><a href="#story"><b>01</b><span>커버스토리</span></a></li>
+        <li><a href="#platform"><b>02</b><span>교사가 지은 네 개의 플랫폼</span></a></li>
+        <li><a href="#demo"><b>03</b><span>연주가 악보가 되기까지</span></a></li>
+        <li><a href="#score"><b>04</b><span>악보 한 장 「우리들의 아침」</span></a></li>
+        <li><a href="#works"><b>05</b><span>교실에서 지은 노래</span></a></li>
+      </ol></div>
+      <div class="fin-side"><h3>Side B · 나눔</h3><ol>
+        <li><a href="#apply"><b>06</b><span>내 교실에서 시작하기</span></a></li>
+        <li><a href="#assess"><b>07</b><span>귀명창 서·논술형 평가</span></a></li>
+        <li><a href="#dfmr"><b>SP</b><span>교실을 잇는 연구회</span></a></li>
+        <li><a href="#a3"><b>A3</b><span>실시간 악보로 우리 노래 짓기</span></a></li>
+        <li><a href="#links"><b>↗</b><span>이 호에 나온 모든 주소</span></a></li>
+      </ol></div>
+    </div>
+    <div class="fin-cta">
+      <button type="button" class="btn tang fin-rw"><span class="rw" aria-hidden="true">◀◀</span>처음부터 다시 듣기</button>
+      <a class="btn" href="pdf/futuresound-vol01.pdf?v=6" download="FUTURE SOUND Vol.01 디지털미래음악연구회 수업 사례집.pdf">⬇ PDF 내려받기</a>
+      <button type="button" class="btn ghost fin-share">이 웹판 공유하기</button>
+    </div>
+  </div>
+</section>
+
 <div class="mq" aria-hidden="true"><div class="mq-row"><span>미래의 소리를 짓는 교실</span><i></i><span class="o">Future Sound Vol.01</span><i></i><span>미래의 소리를 짓는 교실</span><i></i><span class="o">Future Sound Vol.01</span><i></i><span>미래의 소리를 짓는 교실</span><i></i><span class="o">Future Sound Vol.01</span><i></i><span>미래의 소리를 짓는 교실</span><i></i><span class="o">Future Sound Vol.01</span><i></i></div></div>
 <footer class="footer">
   <div class="wrap">
@@ -1613,11 +1684,13 @@
 </dialog>
 
 <script src="bgm/bgm.js?v=20261204l" data-autoplay="1" data-src="bgm/cafe-andriih.mp3,bgm/cafe-hotel-restaurant.mp3,bgm/cafe-france.mp3,bgm/jazz-autumn.mp3,bgm/coffee-shop-warmth.mp3,bgm/slow-jazz.mp3,bgm/cafe-music-mfv.mp3,bgm/bossa-nova-cafe.mp3" data-titles="Cafe · andriih|Hotel Restaurant Cafe Music · andriih|France Cafe Music · andriih|Jazz Autumn · vibedepot|Coffee Shop Warmth · alaaezzeddinelbn|Slow Jazz · vibedepot|Cafe Music · music_for_videos|Bossa Nova Cafe · andriih" data-mode="float"></script>
-<script src="script.js?v=20261209df4"></script>
+<script src="script.js?v=20261210u1"></script>
+<script src="assets/motion/livemini.js?v=20261210u1"></script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/SplitText.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/motion/motion.js?v=20261210m3"></script>
+<script src="assets/motion/motion.js?v=20261210m4"></script>
+<script src="assets/motion/extras.js?v=20261210u1"></script>
 </body>
 </html>

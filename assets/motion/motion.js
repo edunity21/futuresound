@@ -309,7 +309,7 @@
   gsap.from('.letter .kicker', { letterSpacing: '1em', opacity: 0, duration: 1.2, scrollTrigger: { trigger: '.letter', start: 'top 80%', once: true } });
 
   /* ───── 5. 본문: 그림마다 다른 드러내기 ───── */
-  var skipImg = '.hero, .op, .intro, .hs, .header, .footer, .qr-link, .mobile-qr, .zoom, .df-hero, .lsm';
+  var skipImg = '.hero, .op, .intro, .hs, .header, .footer, .qr-link, .mobile-qr, .zoom, .df-hero, .lsm, .scn, .cin, .book3d';
   var imgs = $$('main img').filter(function (im) {
     if (im.closest(skipImg)) return false;
     if (/logo|qr|icon/i.test(im.getAttribute('src') || '')) return false;

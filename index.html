@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="style.css?v=20261210u1">
 <link rel="stylesheet" href="assets/motion/motion.css?v=20261210m4">
 <link rel="stylesheet" href="assets/motion/upgrade.css?v=20261210u2">
+<link rel="stylesheet" href="assets/motion/scenes.css?v=20261210s1">
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('m')}catch(e){}</script>
 </head>
 <body>
@@ -101,6 +102,43 @@
 </section>
 
 <!-- ───── 에디터스 레터 ───── -->
+<section class="scn" id="scenes" aria-roledescription="carousel" aria-label="장면으로 보는 Vol.01">
+  <div class="scn-head wrap"><p class="scn-k">장면으로 보는 Vol.01</p><h2 class="scn-t">교실에서 무대까지,<br>여덟 장면</h2></div>
+  <div class="scn-stage">
+    <div class="scn-world">
+      <div class="scn-ring">
+        <a class="scn-card" href="#story"><img src="assets/class.webp" alt="" loading="lazy" decoding="async"><span class="scn-cap"><b>01</b><strong>받아 쓰는 AI에서, 고쳐 쓰는 AI로</strong><em>커버스토리</em></span></a>
+        <a class="scn-card" href="#demo"><img src="assets/fig1.webp" alt="" loading="lazy" decoding="async"><span class="scn-cap"><b>03</b><strong>연주가 악보가 되기까지</strong><em>실시간 악보</em></span></a>
+        <a class="scn-card" href="#score"><img src="assets/score-relic.webp" alt="" loading="lazy" decoding="async"><span class="scn-cap"><b>04</b><strong>악보 한 장 — 「우리들의 아침」</strong><em>아홉 단 밴드 총보</em></span></a>
+        <a class="scn-card" href="#works"><img src="assets/dfmr/stage.webp" alt="" loading="lazy" decoding="async"><span class="scn-cap"><b>05</b><strong>교실에서 지은 노래, 교실 밖으로</strong><em>학생 작품관</em></span></a>
+        <a class="scn-card" href="#works"><img src="assets/work1-1.webp" alt="" loading="lazy" decoding="async"><span class="scn-cap"><b>05</b><strong>「달빛이 품에 안은 노랫말」</strong><em>모방시 창작 · 리릭 비디오</em></span></a>
+        <a class="scn-card" href="#works"><img src="assets/work2-1.webp" alt="" loading="lazy" decoding="async"><span class="scn-cap"><b>05</b><strong>「판문열차」</strong><em>창작곡 영상</em></span></a>
+        <a class="scn-card" href="#dfmr"><img src="assets/dfmr/lab.webp" alt="" loading="lazy" decoding="async"><span class="scn-cap"><b>SP</b><strong>ME에서 WE로, 교실을 잇는 연구회</strong><em>특집 · 연구회 이야기</em></span></a>
+        <a class="scn-card" href="#a4"><img src="https://i.ytimg.com/vi/aAWJo4yTt4I/maxres3.jpg" alt="" loading="lazy" decoding="async"><span class="scn-cap"><b>A4</b><strong>나를 넘어 우리로</strong><em>2차 공개수업</em></span></a>
+      </div>
+    </div>
+  </div>
+  <div class="scn-ctrl"><button type="button" class="scn-prev" aria-label="이전 장면">‹</button><span class="scn-count" aria-live="polite"><b>01</b> / 08</span><span class="scn-bar" aria-hidden="true"><i></i></span><button type="button" class="scn-play" aria-label="자동 넘김 멈추기">❚❚</button><button type="button" class="scn-next" aria-label="다음 장면">›</button></div>
+  <p class="scn-hint">끌어서 돌리거나, 앞의 장면을 누르면 그 장으로 갑니다</p>
+</section>
+
+<section class="cin" id="cinema" aria-label="2차 공개수업 영상">
+  <div class="cin-stage">
+    <div class="cin-screen">
+      <div class="cin-video" data-yt="aAWJo4yTt4I"><img src="https://i.ytimg.com/vi/aAWJo4yTt4I/maxres3.jpg" alt="2차 공개수업 장면" loading="lazy" decoding="async"></div>
+      <div class="cin-glare" aria-hidden="true"></div>
+      <div class="cin-shade" aria-hidden="true"></div>
+    </div>
+    <p class="cin-chip" aria-hidden="true"><i></i>공개수업 영상 · 소리 없음</p>
+    <div class="cin-copy">
+      <p class="cin-k">2026. 11. 20.(금) · 순천승평중학교 음악실</p>
+      <h2 class="cin-t">교실에서, 실제로</h2>
+      <p class="cin-d">2차 공개수업에서 학생들은 뮤지컬리너스로 우리 반 뮤지컬의 넘버를 지었습니다.</p>
+      <div class="cin-btns"><a class="btn" href="https://youtu.be/aAWJo4yTt4I" target="_blank" rel="noopener">소리 켜고 보기 ↗</a><a class="btn ghost" href="#a4">A4 장 읽기</a></div>
+    </div>
+  </div>
+</section>
+
 <section class="sec letter" id="letter">
   <div class="wrap read">
     <p class="kicker">Letter / 발간사</p>
@@ -1770,7 +1808,8 @@
       <span class="op-no" aria-hidden="true">↗</span>
     </div>
   </div>
-  <div class="wrap"><div class="pdf-box">
+  <div class="wrap"><div class="pdf-box has-book">
+      <div class="book3d" aria-hidden="true"><div class="bk"><div class="bk-front"><img src="assets/book-front.webp" alt="" loading="lazy"></div><div class="bk-back"><img src="assets/book-back.webp" alt="" loading="lazy"></div><div class="bk-spine"><span>FUTURE SOUND Vol.01</span></div><div class="bk-pages"></div><div class="bk-top"></div><div class="bk-bot"></div></div></div>
       <div class="pdf-t"><p class="kicker">Download · 사례집 PDF</p><h3>FUTURE SOUND Vol.01 인쇄본</h3><p>본책 일곱 개의 장과 특집 「연구회 이야기」, 부록 세 권(교사용 매뉴얼 · 학생용 안내 · 3차시 수업지도안과 평가 계획)을 한 권으로 엮은 140쪽 PDF입니다.</p></div>
       <div class="pdf-b">
         <a class="btn dl" href="pdf/futuresound-vol01.pdf?v=9" download="FUTURE SOUND Vol.01 디지털미래음악연구회 수업 사례집.pdf">⬇ PDF 내려받기 <small>화면·공유용 · 6.6MB</small></a>
@@ -1909,13 +1948,14 @@
 </dialog>
 
 <script src="bgm/bgm.js?v=20261204l" data-autoplay="1" data-src="bgm/cafe-andriih.mp3,bgm/cafe-hotel-restaurant.mp3,bgm/cafe-france.mp3,bgm/jazz-autumn.mp3,bgm/coffee-shop-warmth.mp3,bgm/slow-jazz.mp3,bgm/cafe-music-mfv.mp3,bgm/bossa-nova-cafe.mp3" data-titles="Cafe · andriih|Hotel Restaurant Cafe Music · andriih|France Cafe Music · andriih|Jazz Autumn · vibedepot|Coffee Shop Warmth · alaaezzeddinelbn|Slow Jazz · vibedepot|Cafe Music · music_for_videos|Bossa Nova Cafe · andriih" data-mode="float"></script>
-<script src="script.js?v=20261210u1"></script>
+<script src="script.js?v=20261210s1"></script>
 <script src="assets/motion/livemini.js?v=20261210u1"></script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/SplitText.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/motion/motion.js?v=20261210m5"></script>
+<script src="assets/motion/motion.js?v=20261210s1"></script>
 <script src="assets/motion/extras.js?v=20261210u2"></script>
+<script src="assets/motion/scenes.js?v=20261210s1"></script>
 </body>
 </html>

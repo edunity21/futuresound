@@ -176,7 +176,7 @@
   };
   // 본문 그림에 크게 보기를 붙인다(링크·단추 안의 그림, 로고·QR, 표지·장 오프너는 빼고)
   $$('main img').forEach(function (im) {
-    if (im.hasAttribute('data-zoom') || im.closest('a, button, .hero, .op, .df-hero, .yt, .gal-thumbs, .lsm, .act-th, .qs-img, .about-mark, .mobile-qr, .foot-logos')) return;
+    if (im.hasAttribute('data-zoom') || im.closest('a, button, .hero, .op, .df-hero, .yt, .gal-thumbs, .lsm, .scn, .cin, .book3d, .act-th, .qs-img, .about-mark, .mobile-qr, .foot-logos')) return;
     var src = im.getAttribute('src') || '', w = +(im.getAttribute('width') || 999);
     if (/logo|qr|icon|\.svg/i.test(src) || w < 140) return;
     im.setAttribute('data-zoom', src); im.setAttribute('data-title', capOf(im));

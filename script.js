@@ -173,6 +173,9 @@
     b.addEventListener('click', function () {
       var src = b.getAttribute('data-zoom');
       if (!dlg || typeof dlg.showModal !== 'function') { window.open(src, '_blank'); return; }
+      var t = b.getAttribute('data-title') || '「우리들의 아침」 밴드 총보', zt = dlg.querySelector('.zoom-bar span');
+      if (zt) zt.textContent = t;
+      zImg.alt = t + ' 확대'; zImg.classList.toggle('photo', !!b.getAttribute('data-title'));
       zImg.src = src; zImg.classList.remove('big'); zTog.textContent = '더 크게';
       dlg.showModal();
     });

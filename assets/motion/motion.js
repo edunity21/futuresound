@@ -59,7 +59,7 @@
   var lenis = null;
   if (window.Lenis) {
     lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1, smoothWheel: true });
-    lenis.on('scroll', function (e) { ScrollTrigger.update(); vel = e.velocity || 0; });
+    lenis.on('scroll', function (e) { ScrollTrigger.update(); vel = e.velocity || 0; window.__scrollVel = vel; });
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
     $$('.a3-tw, .df-tw, .tw, [class*="scroll"]').forEach(function (el) { el.setAttribute('data-lenis-prevent-wheel', ''); });
@@ -135,6 +135,10 @@
     .to('.hero-wm span:last-child', { xPercent: 10, ease: 'none' }, 0);
 
   drawRoll($('.hero-roll'), false);
+  (function () {
+    var s3 = document.createElement('script'); s3.src = 'assets/motion/hero3d.js?v=20261210m2'; s3.async = true; document.body.appendChild(s3);
+  })();
+  ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', onUpdate: function (self) { window.__heroDive = self.progress; } });
 
   // 표지 둘째 면: 악보가 책상 위로 눕혀졌다 일어선다
   gsap.from('.cover2 .relic', { rotationX: 38, transformPerspective: 1300, y: 90, scale: .9, opacity: .2, ease: 'none',
@@ -302,7 +306,7 @@
     var w = +(im.getAttribute('width') || 0);
     return !(w && w < 140);
   });
-  var IV = ['eq', 'wipeL', 'circle', 'inset', 'wipeR', 'diamond', 'scale', 'rise', 'skew', 'iris2'];
+  var IV = ['flip', 'eq', 'fold', 'wipeL', 'circle', 'swing', 'inset', 'wipeR', 'diamond', 'scale', 'rise', 'iris2'];
   imgs.forEach(function (im, i) {
     var v = IV[i % IV.length], host = im.parentElement, st = { trigger: host, start: 'top 88%', once: true };
     var wide = im.closest('.fig.wide');
@@ -324,6 +328,9 @@
     else if (v === 'scale') gsap.fromTo(im, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.4 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.4, ease: 'expo.out', scrollTrigger: st });
     else if (v === 'rise') gsap.fromTo(im, { clipPath: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)' }, { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', duration: 1.1, ease: 'power4.inOut', scrollTrigger: st });
     else if (v === 'skew') gsap.from(im, { y: 70, skewY: 7, opacity: 0, duration: 1.1, scrollTrigger: st });
+    else if (v === 'flip') gsap.from(im, { rotationY: -95, transformPerspective: 1100, transformOrigin: '0% 50%', opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: st });
+    else if (v === 'fold') gsap.from(im, { rotationX: -100, transformPerspective: 1000, transformOrigin: '50% 0%', opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: st });
+    else if (v === 'swing') gsap.from(im, { rotationY: 60, rotationX: 20, z: -400, transformPerspective: 1200, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: st });
   });
 
   /* ───── 6. 소제목: 여섯 가지 글자 등장 ───── */
@@ -343,12 +350,13 @@
   var BV = [
     { y: 46, opacity: 0 }, { x: -60, opacity: 0 }, { scale: .82, opacity: 0 }, { rotation: -5, y: 40, opacity: 0, transformOrigin: '0% 100%' },
     { rotationY: 75, transformPerspective: 900, opacity: 0, transformOrigin: '0% 50%' }, { x: 60, opacity: 0 }, { scale: 1.15, opacity: 0 }, { y: -40, opacity: 0 }];
-  var skipBox = '.hero, .op, .intro, .header, .zoom, .hs, .tp, .rv-eq, table, .btns, .a3-tl, .df-fb, .tl';
+  var skipBox = '.hero, .op, .intro, .header, .zoom, .hs, .tp, .rv-eq, table, .btns, .a3-tl, .df-fb, .tl, .deck, .works';
   var boxes = [];
   $$('main .wrap *, footer .wrap *').forEach(function (el) {
     if (el.children.length < 3 || el.closest(skipBox)) return;
     if (/^(P|SPAN|B|A|BUTTON|H\d|TR|TBODY|THEAD|SUMMARY|SELECT|svg|DT|DD|SMALL|EM|I|LABEL|FIGCAPTION)$/i.test(el.tagName)) return;
     for (var q = 0; q < boxes.length; q++) if (boxes[q].contains(el)) return;
+    if (el.querySelector('.hs, .cards, .works, .op, .df-album')) return;
     var d = getComputedStyle(el).display;
     if (d.indexOf('grid') < 0 && d.indexOf('flex') < 0 && !/^(UL|OL)$/.test(el.tagName)) return;
     boxes.push(el);
@@ -358,7 +366,7 @@
     if (kids.length < 3) return;
     var from = {}, base = BV[i % BV.length]; for (var k in base) from[k] = base[k];
     from.duration = .75; from.stagger = i % 3 === 2 ? { each: Math.min(.08, .9 / kids.length), from: 'center' } : Math.min(.08, .9 / kids.length);
-    from.scrollTrigger = { trigger: b, start: 'top 86%', once: true };
+    from.scrollTrigger = { trigger: b, start: 'top 86%', once: true }; from.clearProps = 'transform,opacity';
     gsap.from(kids, from);
   });
 
@@ -386,25 +394,78 @@
       onUpdate: function () { tn.nodeValue = pre + Math.round(obj.v) + post; } });
   });
 
-  /* ───── 9. 앨범: 가로로 흐르는 필름 ───── */
-  var mm = gsap.matchMedia();
-  mm.add('(min-width: 900px)', function () {
-    var hs = $('.hs'); if (!hs) return;
-    hs.classList.add('hs-on');
-    var al = $('.df-album', hs);
-    var dist = function () { return Math.max(0, al.scrollWidth - hs.clientWidth + parseFloat(getComputedStyle(hs).paddingLeft) * 2); };
-    var tw = gsap.to(al, { x: function () { return -dist(); }, ease: 'none',
-      scrollTrigger: { trigger: hs, start: function () { return 'top ' + (hh() + 30); }, end: function () { return '+=' + dist(); }, pin: true, scrub: .6, invalidateOnRefresh: true, anticipatePin: 1 } });
-    $$('figure', al).forEach(function (f) {
-      gsap.from(f, { rotationY: -28, transformPerspective: 1000, opacity: .35, ease: 'none',
-        scrollTrigger: { trigger: f, containerAnimation: tw, start: 'left 95%', end: 'left 55%', scrub: true } });
+  /* ───── 9. 앨범: 사진이 감긴 3D 나선 ───── */
+  (function () {
+    var hs = $('.hs'), al = hs && $('.df-album', hs); if (!al) return;
+    var figs = $$('figure', al), N = figs.length, mob = window.innerWidth < 760;
+    var FW = mob ? 150 : 240, FH = mob ? 110 : 172, R = mob ? 230 : 470, STEP = 24, DY = mob ? 46 : 64;
+    hs.classList.add('helix-on'); al.classList.add('helix');
+    figs.forEach(function (f, i) {
+      f.style.width = FW + 'px'; f.style.height = FH + 'px';
+      f.style.transform = 'translate(-50%,-50%) translateY(' + (i * DY) + 'px) rotateY(' + (i * STEP) + 'deg) translateZ(' + R + 'px)';
     });
-    return function () { hs.classList.remove('hs-on'); gsap.set(al, { clearProps: 'all' }); };
+    var st = { r: 0 };
+    var paint = function () {
+      figs.forEach(function (f, i) {
+        var a = ((i * STEP + st.r) % 360 + 540) % 360 - 180, c = Math.cos(a * Math.PI / 180);
+        f.style.opacity = c > 0 ? (0.22 + 0.78 * Math.pow(c, 3)).toFixed(3) : '0.1';
+        f.style.pointerEvents = Math.abs(a) < 30 ? 'auto' : 'none';
+        f.classList.toggle('front', Math.abs(a) < STEP / 2);
+      });
+    };
+    paint();
+    gsap.timeline({ scrollTrigger: { trigger: hs, start: function () { return 'top ' + hh(); }, end: '+=' + (N * (mob ? 22 : 16)) + '%', pin: true, scrub: .8, anticipatePin: 1 } })
+      .to(st, { r: -(N - 1) * STEP, duration: 1, ease: 'none', onUpdate: function () { gsap.set(al, { rotationY: st.r, y: st.r / STEP * DY }); paint(); } }, 0)
+      .fromTo(al, { rotationX: 14 }, { rotationX: -6, duration: 1, ease: 'none' }, 0);
+  })();
+
+  /* ───── 9-2. 플랫폼 카드: 3D 카드 덱 ───── */
+  (function () {
+    var cards = $('#platform .cards'); if (!cards) return;
+    var cs = $$('.card', cards), n = cs.length;
+    cards.classList.add('deck');
+    var fit = function () { cards.style.height = Math.max.apply(null, cs.map(function (c) { return c.offsetHeight; })) + 'px'; };
+    fit(); window.addEventListener('resize', fit);
+    cs.forEach(function (c, i) { gsap.set(c, { z: -i * 110, y: -i * 34, opacity: i < 3 ? 1 - i * .22 : 0, zIndex: n - i, transformOrigin: '50% 100%' }); });
+    var tl = gsap.timeline({ scrollTrigger: { trigger: cards, start: function () { return 'top ' + (hh() + 70); }, end: '+=' + ((n - 1) * 85) + '%', pin: cards.parentNode.classList.contains('deck-stage') ? cards.parentNode : true, scrub: .7, anticipatePin: 1 } });
+    for (var i = 0; i < n - 1; i++) {
+      tl.to(cs[i], { rotationX: 78, yPercent: -40, z: 240, opacity: 0, duration: 1, ease: 'power2.in' }, i);
+      for (var j = i + 1; j < n; j++) {
+        var d = j - i - 1;
+        tl.to(cs[j], { z: -d * 110, y: -d * 34, opacity: d < 3 ? 1 - d * .22 : 0, duration: 1, ease: 'power2.inOut' }, i);
+      }
+    }
+    tl.to({}, { duration: .4 });
+  })();
+
+  /* ───── 9-3. 작품: 책상에서 일어서는 판 ───── */
+  $$('.works .work').forEach(function (w, i) {
+    gsap.fromTo(w, { rotationX: 58, transformPerspective: 1500, transformOrigin: '50% 100%', y: 60, opacity: .15 },
+      { rotationX: 0, y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: w, start: 'top bottom', end: 'top 50%', scrub: .6 } });
   });
-  mm.add('(max-width: 899px)', function () {
-    gsap.from($$('.df-album figure'), { scale: .6, opacity: 0, duration: .6, stagger: { each: .04, grid: 'auto', from: 'start' }, ease: 'back.out(1.4)',
-      scrollTrigger: { trigger: '.df-album', start: 'top 85%', once: true } });
+
+  /* ───── 9-4. 장 오프너는 물러날 때 깊이 속으로 눕는다 ───── */
+  $$('.op').forEach(function (op) {
+    var nx = (op.parentNode.classList.contains('pin-spacer') ? op.parentNode : op).nextElementSibling;
+    var inn = $('.op-in', op) || $('.wrap', op); if (!nx || !inn) return;
+    gsap.timeline({ scrollTrigger: { trigger: nx, start: 'top bottom', end: function () { return 'top ' + hh(); }, scrub: .6 } })
+      .to(inn, { rotationX: 32, z: -320, yPercent: -6, opacity: 0, transformPerspective: 1100, transformOrigin: '50% 0%', ease: 'power1.in' }, 0);
   });
+
+  /* ───── 9-5. 손끝을 따라 기우는 카드 ───── */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('.work, .df-crew li, .df-tr6 li, .df-phil li, .df-ev3 article, .df-pt6 li, .relic, .df-guide > div, .a3-card').forEach(function (el) {
+      if (el.closest('.deck')) return;
+      gsap.set(el, { transformPerspective: 900 });
+      var rx = gsap.quickTo(el, 'rotationX', { duration: .5, ease: 'power3' }), ry = gsap.quickTo(el, 'rotationY', { duration: .5, ease: 'power3' });
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        var k = Math.min(1, 420 / Math.max(r.width, r.height));
+        rx(-y * 14 * k); ry(x * 18 * k);
+      });
+      el.addEventListener('pointerleave', function () { rx(0); ry(0); });
+    });
+  }
 
   /* ───── 10. 흐르는 띠: 스크롤 방향과 속도를 따라 ───── */
   $$('.mq-row').forEach(function (r, i) {
@@ -415,6 +476,7 @@
       tw.reversed(self.direction < 0);
       gsap.to(tw, { timeScale: 1 + Math.min(6, Math.abs(self.getVelocity()) / 400), duration: .4, overwrite: true });
     } });
+    gsap.fromTo(r, { rotationX: i % 2 ? -38 : 38, transformPerspective: 600 }, { rotationX: i % 2 ? 38 : -38, ease: 'none', scrollTrigger: { trigger: r.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.fromTo(r.parentNode, { rotation: i % 2 ? 1.6 : -1.6 }, { rotation: i % 2 ? -1.6 : 1.6, ease: 'none', scrollTrigger: { trigger: r.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
@@ -476,6 +538,7 @@
     var fill = function () { while (nextX < W + 200) nextX = spawn(nextX); };
     var rr = function (x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
     var frame = function (t) {
+      if (window.__hero3d) return;
       var dt = last ? Math.min(.05, (t - last) / 1000) : .016; last = t;
       var lh = H / lanes, ph = W * .66, sp = (W / 13) * (1 + Math.min(4, Math.abs(vel) / 18));
       vel *= .92;

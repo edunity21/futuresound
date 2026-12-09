@@ -388,13 +388,19 @@ ol,ul{list-style:none}
   .poster{max-width:420px}
   .checklist{margin-top:0}
 }
-@media (max-width:760px){
-  :root{--hh:54px}
-  body{font-size:15.5px}
-  .header-in{gap:10px}
-  .logo .wm{font-size:15px}
-  .logo-img{height:30px}
+@media (max-width:960px){
   .logo-sub{display:none}
+  .nav a{padding:7px 9px}
+}
+@media (max-width:760px){
+  :root{--hh:88px}
+  body{font-size:15.5px}
+  .header-in{flex-wrap:wrap;align-content:center;gap:8px 10px}
+  .logo .wm{font-size:15px}
+  .logo-img{height:28px}
+  .logo{flex:1 1 auto}
+  .logo-sub{display:block;margin-left:auto;border-left:0;padding-left:0;text-align:right}
+  .nav{margin-left:0;flex:1 1 100%;width:100%}
   .nav a{padding:7px 9px;font-size:12.5px}
   .mast-label{font-size:10px;letter-spacing:.12em}
   .hide-s{display:none}

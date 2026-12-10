@@ -12,10 +12,17 @@
   var showTab = null;
   if (nw) {
     var tabs = $$('.nw-tabs button', nw), cards = $$('.nw-card', nw), track = $('.nw-track', nw);
+    // 처음 보일 때 가운데 카드를 정면에 두어 왼쪽이 비어 보이지 않게 한다
+    var mid = function () {
+      var vis = cards.filter(function (c) { return !c.hidden; }); if (!vis.length) return;
+      var c = vis[Math.floor(vis.length / 2)];
+      var x = c.offsetParent === track ? c.offsetLeft : c.offsetLeft - track.offsetLeft;
+      track.scrollLeft = Math.max(0, x + c.offsetWidth / 2 - track.clientWidth / 2);
+    };
     var apply = function (k) {
       tabs.forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === k ? 'true' : 'false'); });
       cards.forEach(function (c) { c.hidden = c.getAttribute('data-tab') !== k; });
-      track.scrollLeft = 0;
+      mid();
     };
     showTab = function (k) {
       var vis = cards.filter(function (c) { return !c.hidden; });
@@ -44,8 +51,8 @@
     };
     track.addEventListener('scroll', function () { requestAnimationFrame(flow); }, { passive: true });
     window.addEventListener('resize', flow);
-    setTimeout(function () { track.scrollLeft = 0; flow(); }, 60);
-    new IntersectionObserver(function (es, ob) { es.forEach(function (e) { if (e.isIntersecting) { track.scrollLeft = 0; flow(); ob.disconnect(); } }); }).observe(track);
+    setTimeout(function () { mid(); flow(); }, 60);
+    new IntersectionObserver(function (es, ob) { es.forEach(function (e) { if (e.isIntersecting) { mid(); flow(); ob.disconnect(); } }); }).observe(track);
   }
 
   /* 장 안의 바로가기 칩: 소제목을 탭처럼 모아 위에 붙여 둔다 */
@@ -148,7 +155,7 @@
   (function () {
     var sec = $('#year'); if (!sec) return;
     var stage = $('.yr-stage', sec), ring = $('.yr-ring', sec), cards = $$('.yr-card', sec), ticks = $$('.yr-ticks button', sec), run = $('.yr-run', sec);
-    var n = cards.length, STEP = 0, R = 0, cur = 0, auto = true, timer = null;
+    var n = cards.length, STEP = 0, R = 0, cur = Math.floor(n / 2), auto = true, timer = null; // 가운데 일정에서 시작
     var lay = function () {
       var yw = Math.min(330, Math.max(230, window.innerWidth * (window.innerWidth < 760 ? .66 : .24)));
       sec.style.setProperty('--yw', yw + 'px');
@@ -196,7 +203,7 @@
     gsap.to(ring, { y: -10, duration: 3, ease: 'sine.inOut', repeat: -1, yoyo: true });
     // 들어올 때: 카드가 하나씩 제자리로 날아든다
     gsap.from(cards, { z: 600, rotationX: -50, opacity: 0, duration: 1.2, stagger: .07, ease: 'expo.out', scrollTrigger: { trigger: sec, start: 'top 70%', once: true }, onComplete: function () { mark(); reset(); } });
-    gsap.set(ring, { rotationY: 0 });
+    gsap.set(ring, { rotationY: -cur * STEP });
     new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting && timer) timer.pause(); else if (timer) timer.resume(); }); }).observe(sec);
   })();
 

@@ -64,8 +64,64 @@ html.m .paper .write{position:relative}
 /* 예시 답안 머리: 형광펜 */
 html.m .ex .ex-h{background-image:linear-gradient(transparent 58%,rgba(255,122,26,.28) 58%);background-repeat:no-repeat;background-size:var(--hl,0%) 100%;display:inline-block}
 
+/* ═════ A3 · A4 ═════ */
+/* 이어 달리기 점이 지나는 칸 */
+html.m .a3w .a3-flow,html.m .a3w .a3-ck,html.m .we-frames{position:relative}
+html.m .a3w .a3-flow>div,html.m .a3w .a3-ck>div,html.m .we-frames>figure{transition:box-shadow .35s,background-color .35s}
+html.m .a3w .a3-flow>div.dz-on,html.m .a3w .a3-ck>div.dz-on{box-shadow:0 0 0 2px #FF7A1A,0 16px 30px -16px rgba(255,122,26,.7)}
+html.m .we-frames>figure.dz-on{box-shadow:0 0 0 3px #FF7A1A,0 16px 30px -14px rgba(255,122,26,.7);border-radius:4px}
+.dz-dot2{z-index:5}
+
+/* 형광펜(핵심 질문 · 학습 목표) */
+.dz-mk{background-image:linear-gradient(transparent 60%,rgba(255,122,26,.30) 60%,rgba(255,122,26,.30) 94%,transparent 94%);background-repeat:no-repeat;background-size:var(--hl,0%) 100%}
+
+/* 시간 막대와 함께 깜빡이는 지도안 단계 줄 */
+html.m tr.dz-flash>td{animation:dzFlash 1.4s ease-out}
+@keyframes dzFlash{0%{background-color:rgba(255,122,26,.32)}100%{background-color:transparent}}
+html.m .we-flow{position:relative}
+
+/* '이유' 수준: 수준만큼 차는 막대 */
+html.m .a3w .a3-lv div{position:relative;isolation:isolate}
+html.m .a3w .a3-lv div::before{content:"";position:absolute;left:25.9px;top:1px;bottom:1px;z-index:-1;width:calc((100% - 25.9px) * var(--lw,0));border-radius:4px;background:linear-gradient(90deg,rgba(255,122,26,.24),rgba(255,122,26,.05));transform:scaleX(var(--k,0));transform-origin:0 50%}
+
+/* 오늘 45분: 지나가는 칸 */
+html.m .we-today>span{transition:box-shadow .25s,background-color .25s}
+html.m .we-today>span.dz-lit{box-shadow:0 0 0 2px #FF7A1A,0 10px 20px -10px rgba(255,122,26,.8);background-color:#FFF1E4}
+html.m .we-today>span.on.dz-lit{background-color:#0047AB}
+
+/* 사전 → 사후 막대(어두운 바탕) */
+.dz-ba{display:grid;gap:5px;margin-top:9px}
+.dz-ba>span{display:grid;grid-template-columns:28px 1fr 44px;align-items:center;gap:7px;font-size:11px;color:rgba(230,236,255,.72)}
+.dz-ba small{font-size:11px}
+.dz-ba i{position:relative;height:9px;border-radius:5px;background:rgba(143,178,255,.14);overflow:hidden}
+.dz-ba i::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--v,0) * 100%);border-radius:5px;background:rgba(143,178,255,.8);transform:scaleX(var(--k,0));transform-origin:0 50%}
+.dz-ba .b i::before{background:linear-gradient(90deg,#FF9A4A,#FF7A1A)}
+.dz-ba em{font-style:normal;font-family:var(--en);font-weight:800;color:#fff;text-align:right}
+
+/* 장벽 긍정률 막대(어두운 칸) */
+.dz-pb{display:block;width:78%;height:6px;margin:9px auto 3px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
+.dz-pb i{display:block;height:100%;width:calc(var(--v,0) * 100%);border-radius:3px;background:#FF7A1A;transform:scaleX(var(--k,0));transform-origin:0 50%}
+
+/* 모둠 폴더: 올리기 막대와 확인 표시 */
+html.m .we-folder li{position:relative;overflow:hidden}
+.dz-up{position:absolute;left:0;right:0;bottom:0;height:3px;background:#FF7A1A;transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+html.m .we-folder li::after{content:"✓";position:absolute;right:7px;top:7px;width:20px;height:20px;border-radius:50%;background:#0047AB;color:#fff;font-size:12px;font-weight:900;line-height:20px;text-align:center;opacity:0;transform:scale(.3);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1.6);pointer-events:none}
+html.m .we-folder li.dz-done::after{opacity:1;transform:scale(1)}
+
+/* STEP 1–7 진행선 */
+html.m .we-steps{position:relative}
+html.m .we-steps::before{content:"";position:absolute;left:-9px;top:0;bottom:0;width:3px;border-radius:3px;background:linear-gradient(180deg,#0047AB,#FF7A1A);transform:scaleY(var(--rail,0));transform-origin:50% 0;pointer-events:none}
+
+/* 점검 목록: 잠깐 찍히는 체크 */
+html.m .we-check li::after{content:"✓";position:absolute;left:3px;top:.02em;font-size:17px;font-weight:900;color:#FF7A1A;line-height:1;opacity:0;transform:scale(.2) rotate(-25deg);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1.7);pointer-events:none}
+html.m .we-check li.dz-tick::after{opacity:1;transform:none}
+
+/* 예시 대본 가사: 노래방처럼 물든다 */
+html.m .we-ly .dz-kara{background-image:linear-gradient(#FFB066,#FFB066),linear-gradient(#fff,#fff);background-size:var(--k,0%) 100%,100% 100%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+
 /* 바로가기 QR: 스캔 빛줄기 */
 html.m .qh-code{position:relative}
 .dz-scan{position:absolute;left:-6%;right:-6%;top:0;height:3px;margin-top:-1px;background:linear-gradient(90deg,rgba(255,122,26,0),#FF7A1A 30%,#FF7A1A 70%,rgba(255,122,26,0));box-shadow:0 0 12px rgba(255,122,26,.9);opacity:0;pointer-events:none}
 
-@media print{.dz-brk,.dz-dot,.dz-head,.dz-wave,.dz-pen,.dz-scan{display:none!important}html.m .dz::before,html.m .dz::after,html.m .why::before,html.m .lessons::before,html.m .gmc::before,html.m .kdot li::before{content:none!important}}
+@media print{.dz-ba,.dz-pb,.dz-up,.dz-brk,.dz-dot,.dz-head,.dz-wave,.dz-pen,.dz-scan{display:none!important}html.m .dz::before,html.m .dz::after,html.m .why::before,html.m .lessons::before,html.m .gmc::before,html.m .kdot li::before{content:none!important}}
+@media print{html.m .we-ly .dz-kara{background:none!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}.dz-mk{background:none!important}html.m .a3w .a3-lv div::before,html.m .we-steps::before,html.m .we-folder li::after,html.m .we-check li::after{content:none!important}}

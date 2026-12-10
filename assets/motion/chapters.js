@@ -226,13 +226,15 @@
   /* ───── 본문 높이가 바뀌면(펼치기·탭·늦게 오는 그림) 장면들의 시작 위치를 다시 잰다 ─────
      다시 재지 않으면 아래 장의 첫 화면이 예전 위치에서 고정되어 펼친 본문과 겹친다. */
   if ('ResizeObserver' in window) {
-    var roT = 0, seen = new WeakMap();
+    var roT = 0, seen = new WeakMap(), lastR = 0;
+    ScrollTrigger.addEventListener('refresh', function () { lastR = performance.now(); });
     var ro = new ResizeObserver(function (es) {
       var changed = es.some(function (e) {
         var h = Math.round(e.contentRect.height), was = seen.get(e.target); seen.set(e.target, h);
         return was !== undefined && Math.abs(h - was) > 2;
       });
-      if (!changed) return;
+      // 방금(같은 순간) 다시 잰 변화라면 또 재지 않는다(느린 휴대폰에서 두 번 재며 멈칫하지 않게)
+      if (!changed || performance.now() - lastR < 200) return;
       clearTimeout(roT);
       roT = setTimeout(function () { if (!ScrollTrigger.isRefreshing) ScrollTrigger.refresh(); }, 220);
     });

@@ -531,10 +531,12 @@
   /* ───── 11. 접힌 내용은 펼칠 때 부드럽게 ───── */
   $$('details').forEach(function (d) {
     d.addEventListener('toggle', function () {
-      if (!d.open) { ScrollTrigger.refresh(); return; }   // 접을 때도 아래 장면 위치를 다시 잰다
+      // 펼치고 접는 그 순간 높이가 바로 정해지게 하고(높이를 늘리는 효과는 쓰지 않는다), 곧바로 아래 장면들의 시작 위치를 다시 잰다.
+      // 높이를 서서히 늘리면 그동안 다음 장 첫 화면이 예전 위치에서 고정되어, 휴대폰에서 빠르게 쓸어 내리면 펼친 본문과 겹친다.
+      ScrollTrigger.refresh();
+      if (!d.open) return;
       var kids = Array.prototype.slice.call(d.children).filter(function (k) { return k.tagName !== 'SUMMARY'; });
-      // 펼친 높이가 다 자란 뒤에 아래 장면들의 시작 위치를 다시 잰다(바로 재면 접힌 높이로 재서 다음 장 첫 화면이 일찍 고정되며 본문과 겹친다)
-      gsap.from(kids, { height: 0, opacity: 0, duration: .5, ease: 'power2.out', clearProps: 'height,opacity', onComplete: function () { ScrollTrigger.refresh(); } });
+      gsap.from(kids, { opacity: 0, y: -10, duration: .45, ease: 'power2.out', clearProps: 'opacity,transform' });
       // 펼친 안쪽 덩어리들이 위에서부터 한 장씩 접혀 내려온다
       var inner = kids.length === 1 && kids[0].children.length > 1 ? Array.prototype.slice.call(kids[0].children, 0, 14) : kids;
       from3d(inner, { rotationX: -55, y: -22, transformOrigin: '50% 0%', transformPerspective: 900, opacity: 0, duration: .85, stagger: .055, delay: .05, ease: 'expo.out', clearProps: 'transform,opacity' });

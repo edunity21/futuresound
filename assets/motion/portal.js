@@ -48,6 +48,45 @@
     new IntersectionObserver(function (es, ob) { es.forEach(function (e) { if (e.isIntersecting) { track.scrollLeft = 0; flow(); ob.disconnect(); } }); }).observe(track);
   }
 
+  /* 장 안의 바로가기 칩: 소제목을 탭처럼 모아 위에 붙여 둔다 */
+  $$('section[data-nav]').forEach(function (sec) {
+    var wrap = null;
+    for (var k = 0; k < sec.children.length; k++) { var ch = sec.children[k]; if (ch.classList.contains('wrap') && !ch.classList.contains('nx-wrap')) { wrap = ch; break; } }
+    if (!wrap) return;
+    var hs = $$('h3', wrap).filter(function (h) {
+      if (h.closest('.work') && sec.id === 'works') return true;
+      if (h.closest('.nx, .card, .work, .a3-card, figure, .yr-card, .nw-card, .stk-card, summary, .df-crew, .df-tr6, .df-phil, .df-pt6, .df-ev3, .pdf-box, .lsm, .act-info, .zoom, table')) return false;
+      var t = h.textContent.replace(/\s+/g, ' ').trim(); return t.length > 1 && t.length <= 34;
+    });
+    if (hs.length < 3) {
+      hs = $$('details.a3-card, details.a4-card', wrap).map(function (d) { var t = $('summary .tt', d) || $('summary', d); d.__lnbText = t ? t.textContent : ''; return d; });
+      if (hs.length < 3) return;
+    }
+    var nav = document.createElement('nav'); nav.className = 'lnb'; nav.setAttribute('aria-label', '이 장 안에서');
+    var inn = document.createElement('div'); inn.className = 'lnb-in'; nav.appendChild(inn);
+    hs.forEach(function (h, i) {
+      if (!h.id) h.id = sec.id + '-s' + (i + 1);
+      var a = document.createElement('a'); a.href = '#' + h.id;
+      a.textContent = (h.__lnbText || h.textContent).replace(/\s+/g, ' ').trim();
+      if (h.tagName === 'DETAILS') a.addEventListener('click', function () { h.open = true; });
+      inn.appendChild(a);
+    });
+    wrap.insertBefore(nav, wrap.firstChild);
+    var links = $$('a', inn), cur = -1;
+    var mark = function (i) {
+      if (i === cur) return; cur = i;
+      links.forEach(function (a, k) { a.classList.toggle('on', k === i); if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      var a = links[i]; if (a) inn.scrollTo({ left: a.offsetLeft - inn.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
+    };
+    var onScroll = function () {
+      var y = (document.querySelector('.header') || {}).offsetHeight || 60, i = -1;
+      hs.forEach(function (h, k) { if (h.getBoundingClientRect().top < y + 120) i = k; });
+      mark(Math.max(0, i));
+    };
+    window.addEventListener('scroll', function () { requestAnimationFrame(onScroll); }, { passive: true });
+    onScroll();
+  });
+
   if (!M) return;
   gsap.registerPlugin(ScrollTrigger);
 

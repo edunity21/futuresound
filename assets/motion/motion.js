@@ -58,7 +58,7 @@
   /* ───── 2. 부드러운 스크롤 ───── */
   var lenis = null;
   if (window.Lenis) {
-    lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1, smoothWheel: true }); window.__lenis = lenis;
+    lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1, smoothWheel: true, allowNestedScroll: true }); window.__lenis = lenis;
     lenis.on('scroll', function (e) { ScrollTrigger.update(); vel = e.velocity || 0; window.__scrollVel = vel; });
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
@@ -72,13 +72,53 @@
     var t = id === '#top' ? 0 : $(id);
     if (t === null) return;
     e.preventDefault(); e.stopPropagation();
-    if (lenis) lenis.scrollTo(t, { offset: t === 0 ? 0 : -hh() + 1, duration: 1.4 });
+    if (t !== 0 && t.matches && t.matches('section[data-nav]') && window.__screenTo && (a.classList.contains('nx') || a.closest('#nav, .stk, .scn, .nws, .qk') || Math.abs(t.getBoundingClientRect().top) > window.innerHeight * 1.2)) { window.__screenTo(t); history.replaceState(null, '', id); return; }
+    var lnb = t !== 0 && !t.matches('section') && t.closest && t.closest('section[data-nav]') ? $('.lnb', t.closest('section[data-nav]')) : null;
+    if (lenis) lenis.scrollTo(t, { offset: t === 0 ? 0 : -hh() + 1 - (lnb ? lnb.offsetHeight + 16 : 0), duration: 1.4 });
     else window.scrollTo({ top: t === 0 ? 0 : t.getBoundingClientRect().top + scrollY - hh(), behavior: 'smooth' });
     if (t === 0 && location.hash) history.replaceState(null, '', location.pathname + location.search);
     else if (t !== 0) history.replaceState(null, '', id);
   }, true);
 
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: updateHead, onRefresh: function () { cache(); updateHead(); } });
+
+  /* ───── 화면 전환: 장으로 건너뛸 때 막이 덮였다 걷힌다 ───── */
+  (function () {
+    var sx = document.createElement('div'); sx.className = 'sx'; sx.setAttribute('aria-hidden', 'true');
+    sx.innerHTML = '<i></i><i></i><i></i><i></i><i></i><div class="sx-c"><b class="sx-n"></b><p class="sx-t"></p><span class="sx-l"><span></span></span></div>';
+    document.body.appendChild(sx);
+    var cols = $$('i', sx), c = $('.sx-c', sx), busy = false;
+    gsap.set(cols, { scaleY: 0 }); gsap.set(c, { autoAlpha: 0 });
+    window.__screenTo = function (sec) {
+      if (busy) return; busy = true;
+      var no = $('.op-k b', sec) || $('.chap .no', sec), tt = $('.op-t', sec);
+      $('.sx-n', sx).textContent = no ? no.textContent : '';
+      var cl = tt ? tt.cloneNode(true) : null;
+      if (cl) { $$('br', cl).forEach(function (br) { br.replaceWith(' '); }); $$('.caret', cl).forEach(function (x) { x.remove(); }); }
+      $('.sx-t', sx).textContent = cl ? cl.textContent.replace(/\s+/g, ' ').trim() : '';
+      sx.classList.add('on');
+      var land = function () {
+        var op = $('.op', sec), sp = op && op.parentNode.classList.contains('pin-spacer') ? op.parentNode : null;
+        var y = sec.getBoundingClientRect().top + window.scrollY - hh() + 1 + (sp ? (sp.offsetHeight - op.offsetHeight) * .92 : 0);
+        if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
+        ScrollTrigger.update();
+      };
+      gsap.timeline({ onComplete: function () { busy = false; sx.classList.remove('on'); } })
+        .set(cols, { transformOrigin: '50% 100%' })
+        .to(cols, { scaleY: 1, duration: .5, stagger: .06, ease: 'power3.inOut' })
+        .fromTo(c, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: .35, ease: 'power3.out' }, '-=.15')
+        .fromTo($('.sx-l span', sx), { scaleX: 0 }, { scaleX: 1, duration: .55, ease: 'power2.inOut' }, '<')
+        .add(land)
+        .to(c, { autoAlpha: 0, y: -24, duration: .3, ease: 'power2.in' }, '+=.1')
+        .set(cols, { transformOrigin: '50% 0%' })
+        .to(cols, { scaleY: 0, duration: .55, stagger: .06, ease: 'power3.inOut' }, '-=.05');
+    };
+  })();
+
+  // 다음 장 막대: 다가오면 앞으로 기울며 떠오른다
+  $$('.nx').forEach(function (a) {
+    gsap.from(a, { rotationX: -55, y: 50, opacity: 0, transformPerspective: 1000, transformOrigin: '50% 100%', duration: 1, ease: 'expo.out', scrollTrigger: { trigger: a, start: 'top 92%', once: true } });
+  });
 
   var split = function (el, type, extra) {
     var o = { type: type, wordsClass: 'w', charsClass: 'ch', linesClass: 'ln' };
@@ -149,24 +189,28 @@
   var leadFill = function (l, tl, at, scrubbed) {
     if (!l) return;
     var s = split(l, 'words,chars');
-    tl.from(s.chars, { opacity: .14, duration: scrubbed ? .5 : .02, stagger: scrubbed ? .004 : .006, ease: 'none' }, at);
+    tl.from(s.chars, { opacity: .22, duration: scrubbed ? .5 : .02, stagger: scrubbed ? .004 : .006, ease: 'none' }, at);
   };
   var pinned = function (op, len) {
     return { trigger: op, start: function () { return 'top ' + hh(); }, end: '+=' + (len || 90) + '%', pin: true, scrub: .7, anticipatePin: 1 };
   };
   var triggered = function (op) { return { trigger: op, start: 'top 70%', toggleActions: 'play none none none' }; };
+  var titleIn = function (op, els, vars, at) {
+    vars.scrollTrigger = { trigger: op, start: at || function () { return 'top ' + (hh() + window.innerHeight * .25); }, toggleActions: 'play none none none' };
+    return gsap.from(els, vars);
+  };
 
   var V = {
     curtain: function (op, o) {
       o.fx.style.zIndex = 3;
       o.fx.innerHTML = '<div class="fx-cur l"></div><div class="fx-cur r"></div>';
-      var s = split(o.t, 'words,chars'); s.words.forEach(function (w) { w.style.overflow = 'hidden'; w.style.paddingBottom = '.1em'; w.style.marginBottom = '-.1em'; });
+      var s = split(o.t, 'words,chars');
+      titleIn(op, s.chars, { yPercent: 70, opacity: 0, duration: .8, stagger: .022, ease: 'expo.out' });
       var tl = gsap.timeline({ scrollTrigger: pinned(op, 110) });
       tl.to($('.fx-cur.l', op), { xPercent: -101, duration: 1, ease: 'power2.inOut' }, 0)
         .to($('.fx-cur.r', op), { xPercent: 101, duration: 1, ease: 'power2.inOut' }, 0)
         .from(o.no, { xPercent: 45, opacity: 0, duration: 1 }, .2)
-        .from(o.k, { y: 30, opacity: 0, duration: .4 }, .45)
-        .from(s.chars, { yPercent: 115, duration: .5, stagger: .018 }, .5);
+        .from(o.k, { y: 30, opacity: 0, duration: .4 }, .45);
       leadFill(o.l, tl, 1.0, true);
     },
     iris: function (op, o) {
@@ -174,8 +218,8 @@
       var tl = gsap.timeline({ scrollTrigger: pinned(op, 90) });
       tl.fromTo(o.bg, { clipPath: 'circle(0% at 50% 55%)' }, { clipPath: 'circle(85% at 50% 55%)', duration: .9, ease: 'power2.in' }, 0)
         .from(o.no, { rotation: 90, scale: .3, opacity: 0, duration: .8 }, .3)
-        .from(o.k, { scale: .6, opacity: 0, duration: .4 }, .55)
-        .from(s.chars, { scale: 0, opacity: 0, transformOrigin: '50% 100%', duration: .45, stagger: { each: .014, from: 'center' }, ease: 'back.out(2)' }, .6);
+        .from(o.k, { scale: .6, opacity: 0, duration: .4 }, .55);
+      titleIn(op, s.chars, { scale: 0, opacity: 0, transformOrigin: '50% 100%', duration: .6, stagger: { each: .02, from: 'center' }, ease: 'back.out(2)' }, function () { return 'top ' + (hh() + 2); });
       leadFill(o.l, tl, 1.0, true);
     },
     eq: function (op, o) {
@@ -196,11 +240,11 @@
       for (var i = 0; i < 5; i++) h += '<i class="fx-staff" style="top:' + (30 + i * 10) + '%"></i>';
       o.fx.innerHTML = h;
       var s = split(o.t, 'words,chars');
+      titleIn(op, s.chars, { y: function () { return rnd(-90, 90); }, scale: .4, opacity: 0, duration: .9, stagger: { each: .025, from: 'random' }, ease: 'back.out(1.6)' });
       var tl = gsap.timeline({ scrollTrigger: pinned(op, 100) });
       tl.from($$('.fx-staff', op), { scaleX: 0, duration: .6, stagger: .08, ease: 'power2.inOut' }, 0)
         .from(o.no, { x: -200, opacity: 0, duration: .8 }, .1)
         .from(o.k, { y: -20, opacity: 0, duration: .3 }, .4)
-        .from(s.chars, { y: function () { return rnd(-140, 140); }, scale: .3, opacity: 0, duration: .5, stagger: { each: .02, from: 'random' }, ease: 'back.out(1.6)' }, .45)
         .to($$('.fx-staff', op), { opacity: .08, duration: .4 }, 1.1);
       leadFill(o.l, tl, 1.05, true);
     },
@@ -209,8 +253,8 @@
       var tl = gsap.timeline({ scrollTrigger: pinned(op, 100) });
       tl.from(o.no, { scale: 9, opacity: 0, transformOrigin: '70% 60%', duration: 1, ease: 'power2.out' }, 0)
         .from(o.bg, { scale: 1.25, duration: 1 }, 0)
-        .from(o.k, { opacity: 0, y: 20, duration: .3 }, .5)
-        .from(s.words, { x: function (i) { return i % 2 ? 320 : -320; }, opacity: 0, duration: .6, stagger: .08 }, .55);
+        .from(o.k, { opacity: 0, y: 20, duration: .3 }, .5);
+      titleIn(op, s.words, { x: function (i) { return i % 2 ? 200 : -200; }, opacity: 0, duration: .9, stagger: .08, ease: 'expo.out' });
       leadFill(o.l, tl, 1.05, true);
     },
     diagonal: function (op, o) {
@@ -220,7 +264,9 @@
         .from(o.no, { rotation: -14, x: -120, opacity: 0, duration: 1 }, .45)
         .from(o.k, { x: 40, opacity: 0, duration: .5 }, .6)
         .from(s.lines, { yPercent: 105, duration: .9, stagger: .14, ease: 'expo.out' }, .7);
-      if (o.l) { var ls = split(o.l, 'lines', { mask: 'lines' }); tl.from(ls.lines, { yPercent: 105, duration: .8, stagger: .07, ease: 'expo.out' }, 1.0); }
+      var ls = null;
+      if (o.l) { ls = split(o.l, 'lines', { mask: 'lines' }); tl.from(ls.lines, { yPercent: 105, duration: .8, stagger: .07, ease: 'expo.out' }, 1.0); }
+      tl.eventCallback('onComplete', function () { s.revert(); if (ls) ls.revert(); });
     },
     flap: function (op, o) {
       var s = split(o.t, 'words,chars');
@@ -237,16 +283,11 @@
       var nsl = 12, h = '';
       for (var i = 0; i < nsl; i++) h += '<i class="fx-slat" style="top:' + (i / nsl * 100) + '%;height:' + (100 / nsl + .3) + '%;transform-origin:50% ' + (i % 2 ? '100%' : '0') + ';background:' + (i % 2 ? '#F6F8FC' : '#FF7A1A') + '"></i>';
       o.fx.innerHTML = h;
-      var s = split(o.t, 'words,chars'), orig = s.chars.map(function (c) { return c.textContent; });
-      var G = '♩♪♫♬ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789가나다라마바사아자차카타파하#♭';
-      var st = { p: 0 };
+      var s = split(o.t, 'words,chars');
       var tl = gsap.timeline({ scrollTrigger: triggered(op) });
       tl.to($$('.fx-slat', op), { scaleY: 0, duration: .6, stagger: .045, ease: 'power3.inOut' }, 0)
         .from(o.k, { opacity: 0, x: -30, duration: .4 }, .5)
-        .to(st, { p: 1, duration: 1.3, ease: 'none', onUpdate: function () {
-          var m = Math.floor(st.p * orig.length);
-          s.chars.forEach(function (c, i) { c.textContent = i < m ? orig[i] : (orig[i] === ' ' ? ' ' : G[(Math.random() * G.length) | 0]); });
-        }, onComplete: function () { s.chars.forEach(function (c, i) { c.textContent = orig[i]; }); } }, .55)
+        .from(s.chars, { rotationX: -80, transformPerspective: 600, transformOrigin: '50% 100%', opacity: 0, duration: .7, stagger: .03, ease: 'back.out(1.6)' }, .55)
         .from(o.no, { yPercent: 40, opacity: 0, duration: 1 }, .6);
       leadFill(o.l, tl, 1.3, false);
     },
@@ -287,9 +328,9 @@
         fx.innerHTML = out; tiles = $$('.fx-tile', fx);
       };
       img.loading = 'eager'; build(); img.style.opacity = 0;
+      titleIn(op, o.t, { filter: 'blur(14px)', opacity: 0, scale: 1.06, duration: 1.1, ease: 'expo.out' }, 'top 65%');
       var tl = gsap.timeline({ scrollTrigger: window.innerWidth < 760 ? triggered(op) : pinned(op, 80) });
       tl.from(tiles, { x: function () { return rnd(-420, 420); }, y: function () { return rnd(-320, 320); }, rotation: function () { return rnd(-120, 120); }, scale: function () { return rnd(.1, .6); }, opacity: 0, duration: .9, stagger: { each: .012, from: 'random' }, ease: 'power3.out' }, 0)
-        .from(o.t, { filter: 'blur(16px)', opacity: 0, scale: 1.08, duration: .7 }, .35)
         .from('.df-seal', { rotation: -200, scale: 0, duration: .8, ease: 'back.out(1.5)' }, .5)
         .from($$('.df-stats > div', op), { y: 40, opacity: 0, duration: .5, stagger: .06 }, .7);
       leadFill(o.l, tl, .8, window.innerWidth >= 760);
@@ -304,7 +345,7 @@
   // 발간사: 줄마다 가려진 틈에서 솟는다
   $$('.letter .sec-title, .letter > .wrap > .lead').forEach(function (el, i) {
     var s = split(el, 'lines', { mask: 'lines' });
-    gsap.from(s.lines, { yPercent: 105, duration: 1, stagger: .1, ease: 'expo.out', delay: i * .15, scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
+    gsap.from(s.lines, { yPercent: 105, duration: 1, stagger: .1, ease: 'expo.out', delay: i * .15, scrollTrigger: { trigger: el, start: 'top 85%', once: true }, onComplete: function () { s.revert(); } });
   });
   gsap.from('.letter .kicker', { letterSpacing: '1em', opacity: 0, duration: 1.2, scrollTrigger: { trigger: '.letter', start: 'top 80%', once: true } });
 
@@ -316,7 +357,7 @@
     var w = +(im.getAttribute('width') || 0);
     return !(w && w < 140);
   });
-  var IV = ['flip', 'eq', 'fold', 'wipeL', 'circle', 'swing', 'inset', 'wipeR', 'diamond', 'scale', 'rise', 'iris2'];
+  var IV = ['scale'];
   imgs.forEach(function (im, i) {
     var v = IV[i % IV.length], host = im.parentElement, st = { trigger: host, start: 'top 88%', once: true };
     var wide = im.closest('.fig.wide');
@@ -335,7 +376,7 @@
     else if (v === 'iris2') gsap.fromTo(im, { clipPath: 'circle(0% at 0% 100%)' }, { clipPath: 'circle(145% at 0% 100%)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: st });
     else if (v === 'inset') gsap.fromTo(im, { clipPath: 'inset(45% 45% 45% 45%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut', scrollTrigger: st });
     else if (v === 'diamond') gsap.fromTo(im, { clipPath: 'polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%)' }, { clipPath: 'polygon(50% -60%, 160% 50%, 50% 160%, -60% 50%)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: st });
-    else if (v === 'scale') gsap.fromTo(im, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.4 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.4, ease: 'expo.out', scrollTrigger: st });
+    else if (v === 'scale') gsap.fromTo(im, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.15 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.2, ease: 'expo.out', scrollTrigger: st });
     else if (v === 'rise') gsap.fromTo(im, { clipPath: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)' }, { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', duration: 1.1, ease: 'power4.inOut', scrollTrigger: st });
     else if (v === 'skew') gsap.from(im, { y: 70, skewY: 7, opacity: 0, duration: 1.1, scrollTrigger: st });
     else if (v === 'flip') gsap.from(im, { rotationY: -95, transformPerspective: 1100, transformOrigin: '0% 50%', opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: st });
@@ -344,7 +385,7 @@
   });
 
   /* ───── 6. 소제목: 여섯 가지 글자 등장 ───── */
-  var HV = ['rise', 'flip', 'blur', 'slide', 'pop', 'wave'];
+  var HV = ['rise'];
   $$('main h3, main h4.df-title, .df-head h3').filter(function (h) { return !h.closest('.op, .hero, .zoom, .stk, .scn, .cin, .nws, .yr'); }).forEach(function (h, i) {
     if (h.__sp) return; h.__sp = 1;
     var s = split(h, 'words,chars'), v = HV[i % HV.length], st = { trigger: h, start: 'top 88%', once: true };
@@ -358,9 +399,8 @@
 
   /* ───── 7. 묶음: 여덟 가지 순차 등장 ───── */
   var BV = [
-    { y: 46, opacity: 0 }, { x: -60, opacity: 0 }, { scale: .82, opacity: 0 }, { rotation: -5, y: 40, opacity: 0, transformOrigin: '0% 100%' },
-    { rotationY: 75, transformPerspective: 900, opacity: 0, transformOrigin: '0% 50%' }, { x: 60, opacity: 0 }, { scale: 1.15, opacity: 0 }, { y: -40, opacity: 0 }];
-  var skipBox = '.hero, .op, .intro, .header, .zoom, .hs, .tp, .rv-eq, table, .btns, .a3-tl, .df-fb, .tl, .deck, .works, .lsm, .scn, .cin, .mf, .stk, .yr, .nws, .nm, .qk, .pdf-box';
+    { y: 36, opacity: 0, rotationX: -18, transformPerspective: 900, transformOrigin: '50% 100%' }];
+  var skipBox = '.hero, .op, .intro, .header, .zoom, .hs, .tp, .rv-eq, table, .btns, .a3-tl, .df-fb, .tl, .deck, .works, .lsm, .scn, .cin, .mf, .stk, .yr, .nws, .nm, .qk, .pdf-box, .nx, .lnb';
   var boxes = [];
   $$('main .wrap *, footer .wrap *').forEach(function (el) {
     if (el.children.length < 3 || el.closest(skipBox)) return;
@@ -390,7 +430,7 @@
   $$('main .wrap > .lead, main .wrap .df-head > p').forEach(function (p) {
     if (p.closest('.op')) return;
     var s = split(p, 'lines', { mask: 'lines' });
-    gsap.from(s.lines, { yPercent: 100, duration: .9, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 88%', once: true } });
+    gsap.from(s.lines, { yPercent: 100, duration: .9, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 88%', once: true }, onComplete: function () { s.revert(); } });
   });
 
   /* ───── 8. 숫자는 세면서 ───── */

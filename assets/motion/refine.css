@@ -127,3 +127,7 @@ figcaption{color:var(--mute)}
 #links .op .op-in{padding-bottom:8px}
 .lnb a{max-width:19em;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:760px){.lnb a{max-width:14em}}
+.rubric thead th,.mtab thead th{border-color:var(--line)}
+.gal-thumbs button[aria-pressed="true"],.sheet.c{border-color:var(--cobalt)}
+.qtabs{overflow-y:hidden}
+.sheet{border-width:1.5px;border-radius:14px}

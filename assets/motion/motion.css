@@ -221,4 +221,4 @@ html.m .df-hero .kicker{color:rgba(255,255,255,.85)}
 .df-album.helix figure.w2,.df-album.helix figure.h2{grid-column:auto;grid-row:auto}
 .df-album.helix figcaption{font-size:11.5px}
 @media (max-width:760px){.hs.helix-on{perspective:900px;min-height:440px}.df-album.helix figcaption{font-size:10px;padding:14px 6px 5px}}
-.mq{perspective:600px}
+.mq{perspective:none}

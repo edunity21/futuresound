@@ -524,8 +524,7 @@
       tw.reversed(self.direction < 0);
       gsap.to(tw, { timeScale: 1 + Math.min(6, Math.abs(self.getVelocity()) / 400), duration: .4, overwrite: true });
     } });
-    gsap.fromTo(r, { rotationX: i % 2 ? -38 : 38, transformPerspective: 600 }, { rotationX: i % 2 ? 38 : -38, ease: 'none', scrollTrigger: { trigger: r.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo(r.parentNode, { rotation: i % 2 ? 1.6 : -1.6 }, { rotation: i % 2 ? -1.6 : 1.6, ease: 'none', scrollTrigger: { trigger: r.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
+    // 띠는 옆으로만 흐른다(눕히거나 기울이는 효과는 글자가 비스듬히 일그러져 보여 뺐다)
   });
 
   /* ───── 11. 접힌 내용은 펼칠 때 부드럽게 ───── */

@@ -56,7 +56,7 @@
        .from(sc, { scale: 1.5, opacity: 0, duration: .45, ease: 'back.out(2.2)' })
        .fromTo(sc, { '--cx-st': 0 }, { '--cx-st': 1, duration: .25 })
        .from(ar[1], { scaleY: 0, opacity: 0, transformOrigin: '50% 0%', duration: .3 })
-       .from(r6, { y: -70, rotationX: -80, transformPerspective: 700, opacity: 0, duration: .55, stagger: .09, ease: 'power3.out' })
+       .from(r6, { y: 34, rotationX: -80, transformPerspective: 700, opacity: 0, duration: .55, stagger: .09, ease: 'power3.out' })
        .from(ar[2], { scaleY: 0, opacity: 0, transformOrigin: '50% 0%', duration: .3 })
        .from(fin, { y: 40, scale: .86, opacity: 0, duration: .5, ease: 'back.out(1.7)' })
        .fromTo(fin, { '--cx-g': 0 }, { '--cx-g': 1, duration: .35 });
@@ -131,12 +131,13 @@
       bar.innerHTML = '<span class="cx-hz-n"><b>01</b> / ' + String(cards.length).padStart(2, '0') + '</span><span class="cx-hz-t"><i></i></span><span class="cx-hz-h">스크롤하면 작품이 옆으로 흐릅니다</span>';
       out.appendChild(bar);
       var fillEl = $('.cx-hz-t i', bar), nEl = $('.cx-hz-n b', bar);
-      // 고정된 동안 카드와 진행 막대가 한 화면에 다 들어오는 가장 넓은 카드 폭을 찾는다
-      var room = window.innerHeight - hh() - lnbH($('#works')) - 36, lo = 300, hi = 620;
-      var fits = function (w) { pin.style.setProperty('--cx-w', w + 'px'); return out.offsetHeight <= room; };
-      if (fits(hi)) lo = hi; else for (var q = 0; q < 8; q++) { var mid = Math.round((lo + hi) / 2); if (fits(mid)) lo = mid; else hi = mid; }
-      fits(lo);
-      if (out.offsetHeight > room) { out.parentNode.insertBefore(works, out); out.remove(); return; }
+      // 고정된 동안 카드와 진행 막대가 한 화면에 다 들어오는 가장 넓은 카드 폭을 찾는다(글꼴이 늦게 와도 다시 잰다)
+      var room = function () { return window.innerHeight - hh() - lnbH($('#works')) - 36; };
+      var fits = function (w) { pin.style.setProperty('--cx-w', w + 'px'); return out.offsetHeight <= room(); };
+      var fit = function () { var lo = 280, hi = 620; if (fits(hi)) lo = hi; else for (var q = 0; q < 8; q++) { var mid = Math.round((lo + hi) / 2); if (fits(mid)) lo = mid; else hi = mid; } fits(lo); return out.offsetHeight <= room(); };
+      if (!fit()) { out.parentNode.insertBefore(works, out); out.remove(); return; }
+      ScrollTrigger.addEventListener('refreshInit', fit);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
       var dist = function () { var cs = getComputedStyle(pin); return Math.max(0, works.scrollWidth - (pin.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight))); };
       var tw = gsap.to(works, { x: function () { return -dist(); }, ease: 'none',
         scrollTrigger: { trigger: out, start: function () { return 'top ' + (hh() + lnbH($('#works')) + 18); }, end: function () { return '+=' + dist(); },
@@ -154,6 +155,7 @@
           scrollTrigger: { trigger: c, containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } });
       });
       return function () {
+        ScrollTrigger.removeEventListener('refreshInit', fit);
         out.parentNode.insertBefore(works, out); out.remove();
         gsap.set(works, { clearProps: 'transform' });
         cards.forEach(function (c) { c.classList.remove('cx-on'); });

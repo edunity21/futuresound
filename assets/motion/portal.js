@@ -97,6 +97,8 @@
     };
     var onScroll = function () {
       var y = (document.querySelector('.header') || {}).offsetHeight || 60, i = -1;
+      var o = nav.__pick ? nav.__pick() : null;   // 가로로 흐르는 장면 등이 지금 칸을 직접 알려 줄 때
+      if (o != null) { mark(o); return; }
       hs.forEach(function (h, k) { if (h.getBoundingClientRect().top < y + 120) i = k; });
       mark(Math.max(0, i));
     };

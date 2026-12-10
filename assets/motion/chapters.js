@@ -147,8 +147,22 @@
             fillEl.style.transform = 'scaleX(' + s.progress.toFixed(3) + ')';
             var k = Math.min(cards.length - 1, Math.round(s.progress * (cards.length - 1)));
             nEl.textContent = String(k + 1).padStart(2, '0');
+            curK = k;
             cards.forEach(function (c, j) { c.classList.toggle('cx-on', j === k); });
           } } });
+      // 장 안 바로가기 칩: 고정된 동안에는 지금 보이는 작품을 켜고, 누르면 그 작품이 오도록 가로 위치로 보낸다
+      var lnav = $('#works .lnb'), curK = 0, wst = tw.scrollTrigger;
+      if (lnav) {
+        lnav.__pick = function () { return wst.isActive ? curK : (wst.progress >= 1 ? cards.length - 1 : null); };
+        var onChip = function (e) {
+          var a = e.target.closest && e.target.closest('#works .lnb a'); if (!a) return;
+          var k = $$('#works .lnb a').indexOf(a); if (k < 0) return;
+          e.preventDefault(); e.stopPropagation();
+          var y = wst.start + (wst.end - wst.start) * (k / Math.max(1, cards.length - 1)) + 2;
+          if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.2 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+        };
+        window.addEventListener('click', onChip, true);
+      }
       // 카드 안 그림은 흐르는 방향과 반대로 조금 밀려 깊이가 생긴다
       cards.forEach(function (c) {
         var im = $$('.yt img, .gal img', c)[0]; if (!im) return;
@@ -157,6 +171,7 @@
       });
       return function () {
         ScrollTrigger.removeEventListener('refreshInit', fit);
+        if (lnav) { lnav.__pick = null; window.removeEventListener('click', onChip, true); }
         out.parentNode.insertBefore(works, out); out.remove();
         gsap.set(works, { clearProps: 'transform' });
         cards.forEach(function (c) { c.classList.remove('cx-on'); });

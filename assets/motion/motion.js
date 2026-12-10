@@ -357,7 +357,7 @@
     var w = +(im.getAttribute('width') || 0);
     return !(w && w < 140);
   });
-  var IV = ['scale'];
+  var IV = ['fade'];
   imgs.forEach(function (im, i) {
     var v = IV[i % IV.length], host = im.parentElement, st = { trigger: host, start: 'top 88%', once: true };
     var wide = im.closest('.fig.wide');
@@ -376,6 +376,7 @@
     else if (v === 'iris2') gsap.fromTo(im, { clipPath: 'circle(0% at 0% 100%)' }, { clipPath: 'circle(145% at 0% 100%)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: st });
     else if (v === 'inset') gsap.fromTo(im, { clipPath: 'inset(45% 45% 45% 45%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut', scrollTrigger: st });
     else if (v === 'diamond') gsap.fromTo(im, { clipPath: 'polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%)' }, { clipPath: 'polygon(50% -60%, 160% 50%, 50% 160%, -60% 50%)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: st });
+    else if (v === 'fade') gsap.fromTo(im, { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'power2.out', scrollTrigger: st });
     else if (v === 'scale') gsap.fromTo(im, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.15 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.2, ease: 'expo.out', scrollTrigger: st });
     else if (v === 'rise') gsap.fromTo(im, { clipPath: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)' }, { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', duration: 1.1, ease: 'power4.inOut', scrollTrigger: st });
     else if (v === 'skew') gsap.from(im, { y: 70, skewY: 7, opacity: 0, duration: 1.1, scrollTrigger: st });
@@ -388,8 +389,10 @@
   var HV = ['rise'];
   $$('main h3, main h4.df-title, .df-head h3').filter(function (h) { return !h.closest('.op, .hero, .zoom, .stk, .scn, .cin, .nws, .yr'); }).forEach(function (h, i) {
     if (h.__sp) return; h.__sp = 1;
-    var s = split(h, 'words,chars'), v = HV[i % HV.length], st = { trigger: h, start: 'top 88%', once: true };
-    if (v === 'rise') gsap.from(s.chars, { yPercent: 80, opacity: 0, duration: .6, stagger: .02, scrollTrigger: st });
+    var v = HV[i % HV.length], st = { trigger: h, start: 'top 88%', once: true };
+    if (v === 'rise') { gsap.from(h, { y: 24, opacity: 0, duration: .9, ease: 'power2.out', scrollTrigger: st }); return; }
+    var s = split(h, 'words,chars');
+    if (false) gsap.from(s.chars, { yPercent: 80, opacity: 0, duration: .6, stagger: .02, scrollTrigger: st });
     else if (v === 'flip') gsap.from(s.chars, { rotationX: -90, transformPerspective: 400, opacity: 0, duration: .6, stagger: .025, ease: 'back.out(2)', scrollTrigger: st });
     else if (v === 'blur') gsap.from(s.chars, { filter: 'blur(10px)', opacity: 0, duration: .7, stagger: .018, scrollTrigger: st });
     else if (v === 'slide') gsap.from(s.chars, { x: -28, opacity: 0, duration: .5, stagger: .016, scrollTrigger: st });
@@ -399,7 +402,7 @@
 
   /* ───── 7. 묶음: 여덟 가지 순차 등장 ───── */
   var BV = [
-    { y: 36, opacity: 0, rotationX: -18, transformPerspective: 900, transformOrigin: '50% 100%' }];
+    { y: 30, opacity: 0 }];
   var skipBox = '.hero, .op, .intro, .header, .zoom, .hs, .tp, .rv-eq, table, .btns, .a3-tl, .df-fb, .tl, .deck, .works, .lsm, .scn, .cin, .mf, .stk, .yr, .nws, .nm, .qk, .pdf-box, .nx, .lnb';
   var boxes = [];
   $$('main .wrap *, footer .wrap *').forEach(function (el) {
@@ -415,7 +418,7 @@
     var kids = Array.prototype.slice.call(b.children).filter(function (k) { return k.tagName !== 'SCRIPT' && k.tagName !== 'BR'; });
     if (kids.length < 3) return;
     var from = {}, base = BV[i % BV.length]; for (var k in base) from[k] = base[k];
-    from.duration = .75; from.stagger = i % 3 === 2 ? { each: Math.min(.08, .9 / kids.length), from: 'center' } : Math.min(.08, .9 / kids.length);
+    from.duration = .9; from.ease = 'power2.out'; from.stagger = i % 3 === 2 ? { each: Math.min(.08, .9 / kids.length), from: 'center' } : Math.min(.08, .9 / kids.length);
     from.scrollTrigger = { trigger: b, start: 'top 86%', once: true }; from.clearProps = 'transform,opacity';
     gsap.from(kids, from);
   });

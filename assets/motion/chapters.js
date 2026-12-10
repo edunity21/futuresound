@@ -66,6 +66,27 @@
     mm.add('(max-width: 899px)', function () { build(false); });
   }
 
+  /* ───── 03 · 여덟 화면 따라가기: 단계가 바뀌면 화면이 책장처럼 넘어오고, 단계 번호가 굴러 바뀐다 ───── */
+  var sfig = $('#demo .scrolly-fig'), simg = $('#stepImg'), steps = $$('#demo .step');
+  if (sfig && simg && steps.length) {
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var badge = document.createElement('div'); badge.className = 'cx-stepno'; badge.setAttribute('aria-hidden', 'true');
+    badge.innerHTML = '<span class="cx-sn"><b>01</b></span><small>/ ' + pad(steps.length) + '</small>';
+    sfig.appendChild(badge);
+    var bn = $('b', badge), lastI = 0;
+    var mo = new MutationObserver(function () {
+      var i = -1; steps.forEach(function (st, k) { if (st.classList.contains('on')) i = k; });
+      if (i < 0 || i === lastI) return;
+      var dir = i > lastI ? 1 : -1; lastI = i;
+      gsap.fromTo(simg, { rotationY: dir * -22, x: dir * 26, transformPerspective: 1300, transformOrigin: dir > 0 ? '0% 50%' : '100% 50%' },
+        { rotationY: 0, x: 0, duration: .75, delay: .14, ease: 'expo.out', clearProps: 'transform' });
+      gsap.timeline().to(bn, { yPercent: -dir * 100, opacity: 0, duration: .18, ease: 'power2.in' })
+        .add(function () { bn.textContent = pad(i + 1); })
+        .fromTo(bn, { yPercent: dir * 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .32, ease: 'back.out(2)' });
+    });
+    steps.forEach(function (st) { mo.observe(st, { attributes: true, attributeFilter: ['class'] }); });
+  }
+
   /* ───── 04 · 악보 한 장: 빠르기대로 뛰는 박, 노래방처럼 물드는 노랫말, 박에 맞춰 켜지는 코드 ───── */
   var side = $('#score .score-side');
   if (side) {

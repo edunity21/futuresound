@@ -52,3 +52,10 @@ html.m .cx-kit .n{color:color-mix(in srgb,#FF7A1A calc(var(--cx-on,0) * 100%),va
 .cx-done .cx-ready{max-height:60px;opacity:1;margin-top:6px}
 .cx-note{position:absolute;left:0;top:0;z-index:3;font-size:22px;font-weight:900;pointer-events:none;line-height:1}
 @media print{.cx-hz-bar,.cx-note,.cx-ready{display:none!important}}
+
+/* 03 · 단계 번호 */
+.cx-stepno{position:absolute;right:14px;top:14px;z-index:3;display:flex;align-items:baseline;gap:4px;padding:6px 12px;border-radius:999px;background:rgba(6,26,77,.88);color:#fff;font-family:var(--en);box-shadow:0 10px 24px -12px rgba(6,26,77,.6);pointer-events:none}
+.cx-sn{display:inline-block;overflow:hidden;height:1.15em;line-height:1.15}
+.cx-sn b{display:inline-block;font-size:20px;font-weight:900;color:#FFB37A}
+.cx-stepno small{font-size:12px;font-weight:700;color:rgba(255,255,255,.7)}
+@media print{.cx-stepno{display:none!important}}

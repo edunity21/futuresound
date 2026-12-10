@@ -64,7 +64,7 @@
     stepImg.classList.add('fade');
     setTimeout(function () {
       stepImg.src = s.getAttribute('data-img');
-      stepImg.alt = s.getAttribute('data-cap') + ' 화면 시안';
+      stepImg.alt = s.getAttribute('data-cap') + ' 화면';
       stepCap.textContent = s.getAttribute('data-cap');
       stepImg.classList.remove('fade');
     }, 160);
@@ -184,7 +184,7 @@
     im.setAttribute('aria-label', '그림 크게 보기 — ' + (im.getAttribute('alt') || ''));
   });
   var groupOf = function (b) {
-    if (b.id === 'stepImg') return $$('.step').map(function (s) { return { src: s.getAttribute('data-img'), title: '시안 · ' + s.getAttribute('data-cap') }; });
+    if (b.id === 'stepImg') return $$('.step').map(function (s) { return { src: s.getAttribute('data-img'), title: '실시간 악보 · ' + s.getAttribute('data-cap') }; });
     var gal = b.closest('.gal');
     if (gal) return $$('.gal-thumbs button', gal).map(function (t) { var i = t.querySelector('img'); return { src: t.getAttribute('data-src'), title: capOf(b) || (i && i.alt) || '' }; });
     var host = b.closest('.df-album') || b.closest('section[id]') || document.body;

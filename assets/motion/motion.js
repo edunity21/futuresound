@@ -533,11 +533,11 @@
     d.addEventListener('toggle', function () {
       if (!d.open) { ScrollTrigger.refresh(); return; }   // 접을 때도 아래 장면 위치를 다시 잰다
       var kids = Array.prototype.slice.call(d.children).filter(function (k) { return k.tagName !== 'SUMMARY'; });
-      gsap.from(kids, { height: 0, opacity: 0, duration: .5, ease: 'power2.out', clearProps: 'height,opacity' });
+      // 펼친 높이가 다 자란 뒤에 아래 장면들의 시작 위치를 다시 잰다(바로 재면 접힌 높이로 재서 다음 장 첫 화면이 일찍 고정되며 본문과 겹친다)
+      gsap.from(kids, { height: 0, opacity: 0, duration: .5, ease: 'power2.out', clearProps: 'height,opacity', onComplete: function () { ScrollTrigger.refresh(); } });
       // 펼친 안쪽 덩어리들이 위에서부터 한 장씩 접혀 내려온다
       var inner = kids.length === 1 && kids[0].children.length > 1 ? Array.prototype.slice.call(kids[0].children, 0, 14) : kids;
       from3d(inner, { rotationX: -55, y: -22, transformOrigin: '50% 0%', transformPerspective: 900, opacity: 0, duration: .85, stagger: .055, delay: .05, ease: 'expo.out', clearProps: 'transform,opacity' });
-      ScrollTrigger.refresh();
     });
   });
 

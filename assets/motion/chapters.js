@@ -122,7 +122,6 @@
   if (works) {
     mm.add('(min-width: 1100px) and (min-height: 620px)', function () {
       var cards = $$('.work', works);
-      release(cards);
       // 고정은 바깥 틀(본문 폭)에 걸고, 안쪽 띠만 화면 끝까지 넓힌다(고정된 틀이 본문 폭으로 잘리지 않게)
       var out = document.createElement('div'); out.className = 'cx-hz-o';
       var pin = document.createElement('div'); pin.className = 'cx-hz';
@@ -133,9 +132,11 @@
       var fillEl = $('.cx-hz-t i', bar), nEl = $('.cx-hz-n b', bar);
       // 고정된 동안 카드와 진행 막대가 한 화면에 다 들어오는 가장 넓은 카드 폭을 찾는다(글꼴이 늦게 와도 다시 잰다)
       var room = function () { return window.innerHeight - hh() - lnbH($('#works')) - 36; };
-      var fits = function (w) { pin.style.setProperty('--cx-w', w + 'px'); return out.offsetHeight <= room(); };
-      var fit = function () { var lo = 280, hi = 620; if (fits(hi)) lo = hi; else for (var q = 0; q < 8; q++) { var mid = Math.round((lo + hi) / 2); if (fits(mid)) lo = mid; else hi = mid; } fits(lo); return out.offsetHeight <= room(); };
+      var need = function () { return pin.offsetHeight + bar.offsetHeight + 24; };   // 고정된 바깥 틀은 높이가 묶이므로 안쪽 띠와 막대로 잰다
+      var fits = function (w) { pin.style.setProperty('--cx-w', w + 'px'); return need() <= room(); };
+      var fit = function () { var lo = 300, hi = 640; if (fits(hi)) lo = hi; else for (var q = 0; q < 8; q++) { var mid = Math.round((lo + hi) / 2); if (fits(mid)) lo = mid; else hi = mid; } fits(lo); return need() <= room(); };
       if (!fit()) { out.parentNode.insertBefore(works, out); out.remove(); return; }
+      release(cards);
       ScrollTrigger.addEventListener('refreshInit', fit);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
       var dist = function () { var cs = getComputedStyle(pin); return Math.max(0, works.scrollWidth - (pin.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight))); };

@@ -24,8 +24,10 @@ html.m .cx-play .chords code{color:#0047AB}
 /* 05 · 가로로 흐르는 전시 벽 */
 html.m .cx-hz{--cx-w:520px;margin-inline:calc(50% - 50vw);padding:4px max(var(--pad),calc(50vw - var(--wide) / 2)) 8px;overflow:hidden}
 html.m .cx-hz .works{display:flex;gap:28px;width:max-content;margin-top:22px;align-items:flex-start}
-html.m .cx-hz .work{flex:0 0 auto;width:var(--cx-w)}
-html.m .cx-hz .work:nth-child(-n+2){width:calc(var(--cx-w) * 1.12)}
+html.m .cx-hz .work{flex:0 0 auto;display:grid;grid-template-columns:var(--cx-w) 330px;column-gap:24px;align-items:start;width:auto}
+html.m .cx-hz .work>.yt,html.m .cx-hz .work>.gal{grid-column:1;grid-row:1}
+html.m .cx-hz .work-in{grid-column:2;grid-row:1;margin-top:0}
+html.m .cx-hz .works{gap:56px}
 html.m .cx-hz .work .yt img,html.m .cx-hz .work .gal img{will-change:transform}
 html.m .cx-hz .work .n{transition:color .35s}
 html.m .cx-hz .work.cx-on .n{color:#FF7A1A}

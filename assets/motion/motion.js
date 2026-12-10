@@ -398,7 +398,7 @@
     { x: -80, skewX: -12, transformOrigin: '0% 100%' },                                          // 비스듬히 미끄러져 든다
     { rotationY: 70, x: -24, transformOrigin: '0% 50%', transformPerspective: 900 }             // 문처럼 열린다
   ];
-  $$('main h3, main h4.df-title, .df-head h3, .a3s .a3-ss, .a3s .a3-sh').filter(function (h) { return !h.closest('.op, .hero, .zoom, .stk, .scn, .cin, .nws, .yr'); }).forEach(function (h, i) {
+  $$('main h3, main h4.df-title, .df-head h3, .a3s .a3-ss, .a3s .a3-sh').filter(function (h) { return !h.closest('.op, .hero, .zoom, .stk, .scn, .cin, .nws, .yr, .walls'); }).forEach(function (h, i) {
     if (h.__sp) return; h.__sp = 1;
     var v = HV[i % HV.length], st = { trigger: h, start: 'top 88%', once: true };
     var from = { opacity: 0, duration: 1.05, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: st };
@@ -414,7 +414,7 @@
     { rotationX: 70, y: -36, transformOrigin: '50% 0%', transformPerspective: 900 },                                     // 위에서 접혀 내려온다
     { x: function (k) { return k % 2 ? 90 : -90; }, rotationY: function (k) { return k % 2 ? -28 : 28; }, transformPerspective: 1000 } // 양옆에서 모여든다
   ];
-  var skipBox = '.hero, .op, .intro, .header, .zoom, .hs, .tp, .rv-eq, table, .btns, .a3-tl, .df-fb, .tl, .deck, .works, .lsm, .scn, .cin, .mf, .stk, .yr, .nws, section.nm, .qk, .pdf-box, .nx, .lnb';
+  var skipBox = '.hero, .op, .intro, .header, .zoom, .hs, .tp, .rv-eq, table, .btns, .a3-tl, .df-fb, .tl, .deck, .works, .lsm, .scn, .cin, .mf, .stk, .yr, .nws, section.nm, .qk, .pdf-box, .nx, .lnb, .walls, .why, .gmc, .kdot, .fair, .lessons';   // 뒤의 묶음들은 deep.js가 저마다의 장면으로 움직인다
   var boxes = [];
   $$('main .wrap *, footer .wrap *').forEach(function (el) {
     if (el.children.length < 3 || el.closest(skipBox)) return;

@@ -1,0 +1,214 @@
+/* FUTURE SOUND · 기관 메인형 구성 (2026-12-10 4차) */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var M = document.documentElement.classList.contains('m') && window.gsap && window.ScrollTrigger;
+  var hh = function () { var h = $('.header'); return h ? h.offsetHeight : 60; };
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* 소식 탭은 움직임이 없어도 동작해야 한다 */
+  var nw = $('#news');
+  var showTab = null;
+  if (nw) {
+    var tabs = $$('.nw-tabs button', nw), cards = $$('.nw-card', nw), track = $('.nw-track', nw);
+    var apply = function (k) {
+      tabs.forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === k ? 'true' : 'false'); });
+      cards.forEach(function (c) { c.hidden = c.getAttribute('data-tab') !== k; });
+      track.scrollLeft = 0;
+    };
+    showTab = function (k) {
+      var vis = cards.filter(function (c) { return !c.hidden; });
+      if (!M) { apply(k); return; }
+      gsap.to(vis, { rotationY: 90, opacity: 0, duration: .28, stagger: .04, ease: 'power2.in', transformPerspective: 900, onComplete: function () {
+        apply(k);
+        var now = cards.filter(function (c) { return !c.hidden; });
+        gsap.fromTo(now, { rotationY: -90, opacity: 0 }, { rotationY: 0, opacity: 1, duration: .55, stagger: .06, ease: 'back.out(1.4)', transformPerspective: 900, clearProps: 'rotationY,opacity', onComplete: flow });
+      } });
+    };
+    tabs.forEach(function (b) { b.addEventListener('click', function () { showTab(b.getAttribute('data-tab')); }); });
+    $('.nw-prev', nw).addEventListener('click', function () { track.scrollBy({ left: -360, behavior: 'smooth' }); });
+    $('.nw-next', nw).addEventListener('click', function () { track.scrollBy({ left: 360, behavior: 'smooth' }); });
+    apply(tabs[0].getAttribute('data-tab'));
+    // 3D 커버플로: 가운데에서 멀수록 돌아서 물러난다
+    var flow = function () {
+      if (!M) return;
+      var r = track.getBoundingClientRect(), cx = r.left + r.width / 2;
+      cards.forEach(function (c) {
+        if (c.hidden) return;
+        var b = c.getBoundingClientRect(), d = ((b.left + b.width / 2) - cx) / (r.width / 2), a = Math.max(-1.2, Math.min(1.2, d));
+        c.style.transform = 'rotateY(' + (-a * 38).toFixed(2) + 'deg) translateZ(' + (-Math.abs(a) * 160).toFixed(1) + 'px) scale(' + (1 - Math.abs(a) * .06).toFixed(3) + ')';
+        c.style.zIndex = String(100 - Math.round(Math.abs(a) * 50));
+        c.style.filter = 'brightness(' + (1 - Math.abs(a) * .18).toFixed(3) + ')';
+      });
+    };
+    track.addEventListener('scroll', function () { requestAnimationFrame(flow); }, { passive: true });
+    window.addEventListener('resize', flow);
+    setTimeout(function () { track.scrollLeft = 0; flow(); }, 60);
+    new IntersectionObserver(function (es, ob) { es.forEach(function (e) { if (e.isIntersecting) { track.scrollLeft = 0; flow(); ob.disconnect(); } }); }).observe(track);
+  }
+
+  if (!M) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ───── 1. 첫 소개: 문장 원통 ───── */
+  (function () {
+    var sec = $('#manifest'); if (!sec) return;
+    var drum = $('.mf-drum', sec), lines = $$('.mf-line', sec), n = lines.length, STEP = 26, R = 0;
+    var lay = function () {
+      var fs = parseFloat(getComputedStyle(lines[0]).fontSize), lh = fs * 1.2;
+      R = (lh / 2) / Math.tan(STEP / 2 * Math.PI / 180) * 1.05;
+      lines.forEach(function (l, i) { l.style.transform = 'rotateX(' + (-i * STEP) + 'deg) translateZ(' + R.toFixed(1) + 'px)'; });
+      gsap.set(drum, { z: -R });
+    };
+    lay(); window.addEventListener('resize', lay);
+    var st = { a: -STEP * 1.2 };
+    var paint = function () {
+      gsap.set(drum, { rotationX: st.a });
+      lines.forEach(function (l, i) {
+        var d = (st.a - i * STEP), c = Math.cos(d * Math.PI / 180);
+        l.style.opacity = c > 0 ? Math.pow(c, 4).toFixed(3) : 0;
+      });
+    };
+    paint();
+    gsap.timeline({ scrollTrigger: { trigger: sec, start: function () { return 'top ' + hh(); }, end: '+=' + (n * 45) + '%', pin: true, scrub: .9, anticipatePin: 1 } })
+      .to(st, { a: (n - 1) * STEP + STEP * .4, ease: 'none', duration: 1, onUpdate: paint }, 0)
+      .from($('.mf-sub', sec), { y: 40, opacity: 0, duration: .25 }, .7);
+    if (fine) {
+      var qy = gsap.quickTo(drum, 'rotationY', { duration: .9, ease: 'power3' });
+      sec.addEventListener('pointermove', function (e) { qy(((e.clientX / window.innerWidth) - .5) * 14); });
+    }
+  })();
+
+  /* ───── 2. 겹쳐 쌓이는 큰 판 ───── */
+  (function () {
+    var list = $('.stk-list'); if (!list) return;
+    var cards = $$('.stk-card', list);
+    cards.forEach(function (c, i) {
+      c.style.top = 'calc(var(--hh) + ' + (18 + i * 18) + 'px)';
+      var img = $('img', c);
+      gsap.fromTo(img, { yPercent: -5, scale: 1.12 }, { yPercent: 5, scale: 1, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.from($$('.stk-in > *', c), { y: 50, opacity: 0, rotationX: -40, transformPerspective: 800, duration: .9, stagger: .09, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 70%', once: true } });
+      var nx = cards[i + 1]; if (!nx) return;
+      gsap.to(c, { scale: .9, rotationX: 9, filter: 'brightness(.5)', transformPerspective: 1600, ease: 'none',
+        scrollTrigger: { trigger: nx, start: 'top bottom', end: function () { return 'top ' + (hh() + 18 + (i + 1) * 18); }, scrub: true } });
+    });
+  })();
+
+  /* ───── 3. 한 해 일정: 휘어진 3D 연대표 ───── */
+  (function () {
+    var sec = $('#year'); if (!sec) return;
+    var stage = $('.yr-stage', sec), ring = $('.yr-ring', sec), cards = $$('.yr-card', sec), ticks = $$('.yr-ticks button', sec), run = $('.yr-run', sec);
+    var n = cards.length, STEP = 0, R = 0, cur = 0, auto = true, timer = null;
+    var lay = function () {
+      var yw = Math.min(330, Math.max(230, window.innerWidth * (window.innerWidth < 760 ? .66 : .24)));
+      sec.style.setProperty('--yw', yw + 'px');
+      STEP = window.innerWidth < 760 ? 30 : 21;
+      R = Math.round((yw / 2 + 14) / Math.tan(STEP / 2 * Math.PI / 180));
+      cards.forEach(function (c, i) { c.style.transform = 'rotateY(' + (i * STEP) + 'deg) translateZ(' + R + 'px)'; });
+      gsap.set(ring, { z: -R, rotationY: -cur * STEP });
+      tickRun();
+    };
+    var tickRun = function () {
+      var t = ticks[cur]; if (!t || !run) return;
+      var p = t.parentNode.getBoundingClientRect(), b = t.getBoundingClientRect();
+      gsap.to(run, { width: (b.left + b.width / 2 - p.left), duration: .6, ease: 'power2.out' });
+    };
+    var mark = function () {
+      cards.forEach(function (c, i) {
+        var d = Math.abs(i - cur);
+        c.classList.toggle('on', i === cur);
+        c.style.opacity = d > 3 ? 0 : (1 - d * .18).toFixed(2);
+        c.style.pointerEvents = d > 2 ? 'none' : 'auto';
+      });
+      ticks.forEach(function (t, i) { t.classList.toggle('on', i === cur); t.setAttribute('aria-current', i === cur ? 'step' : 'false'); });
+      tickRun();
+    };
+    var go = function (i) {
+      cur = Math.max(0, Math.min(n - 1, i)); mark();
+      gsap.to(ring, { rotationY: -cur * STEP, duration: 1.1, ease: 'power3.inOut', overwrite: true });
+      reset();
+    };
+    var reset = function () {
+      if (timer) timer.kill();
+      if (auto) timer = gsap.delayedCall(4.2, function () { go(cur + 1 >= n ? 0 : cur + 1); });
+    };
+    lay(); mark(); window.addEventListener('resize', lay);
+    ticks.forEach(function (t, i) { t.addEventListener('click', function () { go(i); }); });
+    $('.yr-prev', sec).addEventListener('click', function () { go(cur - 1); });
+    $('.yr-next', sec).addEventListener('click', function () { go(cur + 1); });
+    var pb = $('.yr-play', sec);
+    pb.addEventListener('click', function () { auto = !auto; pb.textContent = auto ? '❚❚' : '▶'; pb.setAttribute('aria-label', auto ? '자동 넘김 멈추기' : '자동 넘김 시작'); reset(); });
+    cards.forEach(function (c, i) { c.addEventListener('click', function (e) { if (i !== cur && !e.target.closest('a')) go(i); }); });
+    var down = false, sx = 0, sr = 0, mv = 0;
+    stage.addEventListener('pointerdown', function (e) { if (e.target.closest('a')) return; down = true; mv = 0; sx = e.clientX; sr = gsap.getProperty(ring, 'rotationY'); stage.classList.add('drag'); if (timer) timer.kill(); gsap.killTweensOf(ring); });
+    window.addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - sx; mv = Math.max(mv, Math.abs(dx)); gsap.set(ring, { rotationY: sr + dx * .12 }); });
+    window.addEventListener('pointerup', function () { if (!down) return; down = false; stage.classList.remove('drag'); go(Math.round(-gsap.getProperty(ring, 'rotationY') / STEP)); });
+    gsap.to(ring, { y: -10, duration: 3, ease: 'sine.inOut', repeat: -1, yoyo: true });
+    // 들어올 때: 카드가 하나씩 제자리로 날아든다
+    gsap.from(cards, { z: 600, rotationX: -50, opacity: 0, duration: 1.2, stagger: .07, ease: 'expo.out', scrollTrigger: { trigger: sec, start: 'top 70%', once: true }, onComplete: function () { mark(); reset(); } });
+    gsap.set(ring, { rotationY: 0 });
+    new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting && timer) timer.pause(); else if (timer) timer.resume(); }); }).observe(sec);
+  })();
+
+  /* ───── 4. 소식: 들어올 때 카드가 뒤집히며 놓인다 ───── */
+  if (nw) gsap.from($$('.nw-card:not([hidden])', nw), { rotationX: -80, y: 80, opacity: 0, transformPerspective: 900, transformOrigin: '50% 100%', duration: 1, stagger: .08, ease: 'expo.out', clearProps: 'rotationX,y,opacity', scrollTrigger: { trigger: nw, start: 'top 70%', once: true } });
+
+  /* ───── 5. Numbers: 숫자 드럼이 굴러 멈춘다 ───── */
+  (function () {
+    var sec = $('#numbers'); if (!sec) return;
+    var drums = [];
+    $$('.nm-num', sec).forEach(function (el) {
+      var v = el.getAttribute('data-n'), u = el.getAttribute('data-u') || '';
+      el.innerHTML = '';
+      v.split('').forEach(function (ch) {
+        var dg = document.createElement('span'); dg.className = 'dg'; dg.setAttribute('aria-hidden', 'true');
+        var dr = document.createElement('span'); dr.className = 'dg-drum';
+        for (var k = 0; k < 10; k++) { var s = document.createElement('span'); s.textContent = k; dr.appendChild(s); }
+        dg.appendChild(dr); el.appendChild(dg); drums.push({ dr: dr, d: +ch, dg: dg });
+      });
+      var us = document.createElement('span'); us.className = 'nm-u'; us.textContent = u; el.appendChild(us);
+      var sr = document.createElement('span'); sr.className = 'sr-only'; sr.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)'; sr.textContent = v + u; el.appendChild(sr);
+    });
+    var lay = function () {
+      drums.forEach(function (o) {
+        var h = o.dg.getBoundingClientRect().height || 75, r = (h / 2) / Math.tan(18 * Math.PI / 180);
+        $$('span', o.dr).forEach(function (s, k) { s.style.transform = 'rotateX(' + (k * 36) + 'deg) translateZ(' + r.toFixed(1) + 'px)'; });
+        gsap.set(o.dr, { z: -r });
+      });
+    };
+    lay(); window.addEventListener('resize', lay);
+    var roll = function () {
+      drums.forEach(function (o, i) {
+        gsap.fromTo(o.dr, { rotationX: 0 }, { rotationX: -(o.d * 36 + 360 * (2 + (i % 3))), duration: 2.2 + (i % 4) * .25, ease: 'power3.out', delay: (i % 6) * .06 });
+      });
+      gsap.from($$('.nm-it', sec), { rotationY: -70, opacity: 0, transformPerspective: 900, duration: 1, stagger: .07, ease: 'expo.out', clearProps: 'rotationY,opacity' });
+    };
+    ScrollTrigger.create({ trigger: sec, start: 'top 70%', once: true, onEnter: roll });
+    $('.nm-again', sec).addEventListener('click', roll);
+    $$('.nm-it', sec).forEach(function (it) {
+      it.addEventListener('pointerenter', function () {
+        $$('.dg-drum', it).forEach(function (dr, k) { var cur = gsap.getProperty(dr, 'rotationX'); gsap.to(dr, { rotationX: cur - 360, duration: 1 + k * .15, ease: 'power3.out' }); });
+      });
+      if (fine) {
+        var rx = gsap.quickTo(it, 'rotationX', { duration: .5 }), ry = gsap.quickTo(it, 'rotationY', { duration: .5 });
+        gsap.set(it, { transformPerspective: 700 });
+        it.addEventListener('pointermove', function (e) { var b = it.getBoundingClientRect(); rx(-((e.clientY - b.top) / b.height - .5) * 16); ry(((e.clientX - b.left) / b.width - .5) * 20); });
+        it.addEventListener('pointerleave', function () { rx(0); ry(0); });
+      }
+    });
+  })();
+
+  /* ───── 6. 떠 있는 바로가기 ───── */
+  (function () {
+    var qk = $('.qk'); if (!qk) return;
+    gsap.set(qk, { autoAlpha: 0, x: 40 });
+    ScrollTrigger.create({ start: function () { return window.innerHeight * .8; }, end: 'max', onToggle: function (s) { gsap.to(qk, { autoAlpha: s.isActive ? 1 : 0, x: s.isActive ? 0 : 40, duration: .45, ease: 'power3.out' }); qk.classList.toggle('hide', !s.isActive); } });
+    $$('a, button', qk).forEach(function (b) {
+      b.addEventListener('pointerenter', function () { gsap.fromTo(b, { rotationY: 0 }, { rotationY: 360, duration: .8, ease: 'power3.out' }); });
+    });
+    var sh = $('.qk-share', qk), sb = $('#shareBtn');
+    if (sh) sh.addEventListener('click', function () { if (sb) sb.click(); });
+    gsap.to($$('a, button', qk), { y: -4, duration: 1.6, ease: 'sine.inOut', repeat: -1, yoyo: true, stagger: { each: .2, repeat: -1, yoyo: true } });
+  })();
+})();

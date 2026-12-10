@@ -309,7 +309,7 @@
   gsap.from('.letter .kicker', { letterSpacing: '1em', opacity: 0, duration: 1.2, scrollTrigger: { trigger: '.letter', start: 'top 80%', once: true } });
 
   /* ───── 5. 본문: 그림마다 다른 드러내기 ───── */
-  var skipImg = '.hero, .op, .intro, .hs, .header, .footer, .qr-link, .mobile-qr, .zoom, .df-hero, .lsm, .scn, .cin, .book3d';
+  var skipImg = '.hero, .op, .intro, .hs, .header, .footer, .qr-link, .mobile-qr, .zoom, .df-hero, .lsm, .scn, .cin, .book3d, .mf, .stk, .yr, .nws, .nm, .qk';
   var imgs = $$('main img').filter(function (im) {
     if (im.closest(skipImg)) return false;
     if (/logo|qr|icon/i.test(im.getAttribute('src') || '')) return false;
@@ -345,7 +345,7 @@
 
   /* ───── 6. 소제목: 여섯 가지 글자 등장 ───── */
   var HV = ['rise', 'flip', 'blur', 'slide', 'pop', 'wave'];
-  $$('main h3, main h4.df-title, .df-head h3').filter(function (h) { return !h.closest('.op, .hero, .zoom'); }).forEach(function (h, i) {
+  $$('main h3, main h4.df-title, .df-head h3').filter(function (h) { return !h.closest('.op, .hero, .zoom, .stk, .scn, .cin, .nws, .yr'); }).forEach(function (h, i) {
     if (h.__sp) return; h.__sp = 1;
     var s = split(h, 'words,chars'), v = HV[i % HV.length], st = { trigger: h, start: 'top 88%', once: true };
     if (v === 'rise') gsap.from(s.chars, { yPercent: 80, opacity: 0, duration: .6, stagger: .02, scrollTrigger: st });
@@ -360,7 +360,7 @@
   var BV = [
     { y: 46, opacity: 0 }, { x: -60, opacity: 0 }, { scale: .82, opacity: 0 }, { rotation: -5, y: 40, opacity: 0, transformOrigin: '0% 100%' },
     { rotationY: 75, transformPerspective: 900, opacity: 0, transformOrigin: '0% 50%' }, { x: 60, opacity: 0 }, { scale: 1.15, opacity: 0 }, { y: -40, opacity: 0 }];
-  var skipBox = '.hero, .op, .intro, .header, .zoom, .hs, .tp, .rv-eq, table, .btns, .a3-tl, .df-fb, .tl, .deck, .works, .lsm';
+  var skipBox = '.hero, .op, .intro, .header, .zoom, .hs, .tp, .rv-eq, table, .btns, .a3-tl, .df-fb, .tl, .deck, .works, .lsm, .scn, .cin, .mf, .stk, .yr, .nws, .nm, .qk, .pdf-box';
   var boxes = [];
   $$('main .wrap *, footer .wrap *').forEach(function (el) {
     if (el.children.length < 3 || el.closest(skipBox)) return;

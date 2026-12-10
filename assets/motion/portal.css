@@ -81,10 +81,10 @@
 .nw-card p{font-size:13.5px;color:#4a5370;margin-top:5px;line-height:1.55}
 
 /* ───── 5. Numbers: 숫자 드럼 ───── */
-.nm{position:relative;background:var(--night);color:#fff;padding:84px 0 80px;overflow:hidden}
-.nm::before{content:"";position:absolute;inset:-20%;background:conic-gradient(from 0deg at 50% 50%,rgba(143,178,255,.08),rgba(255,122,26,.10),rgba(143,178,255,.08),rgba(255,122,26,.08),rgba(143,178,255,.08));animation:nmSpin 30s linear infinite}
+section.nm{position:relative;background:var(--night);color:#fff;padding:84px 0 80px;overflow:hidden}
+section.nm::before{content:"";position:absolute;inset:-20%;background:conic-gradient(from 0deg at 50% 50%,rgba(143,178,255,.08),rgba(255,122,26,.10),rgba(143,178,255,.08),rgba(255,122,26,.08),rgba(143,178,255,.08));animation:nmSpin 30s linear infinite}
 @keyframes nmSpin{to{transform:rotate(360deg)}}
-.nm .pt-k{color:#FFB066}.nm .pt-h{color:#fff;text-shadow:1px 1px 0 #FF7A1A,2px 2px 0 #E8650C,3px 3px 0 #C2560A,4px 4px 0 #8E3F07,10px 14px 26px rgba(0,0,0,.4)}
+section.nm .pt-k{color:#FFB066}section.nm .pt-h{color:#fff;text-shadow:1px 1px 0 #FF7A1A,2px 2px 0 #E8650C,3px 3px 0 #C2560A,4px 4px 0 #8E3F07,10px 14px 26px rgba(0,0,0,.4)}
 .nm-grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
 .nm-it{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px 18px 18px;transform-style:preserve-3d;transition:background .3s}
 .nm-it:hover{background:rgba(255,255,255,.1)}
@@ -115,13 +115,13 @@ html:not(.m) .mf::before,html:not(.m) .mf::after{display:none}
 html:not(.m) .yr-stage{height:auto;perspective:none;overflow-x:auto;cursor:auto}
 html:not(.m) .yr-ring{position:static;width:auto;height:auto;display:flex;gap:14px;padding:10px var(--pad)}
 html:not(.m) .yr-card{position:relative;flex:0 0 280px;margin:0;filter:none}
-html:not(.m) .nm::before{animation:none}
+html:not(.m) section.nm::before{animation:none}
 
 @media (max-width:760px){
   .stk{padding:60px 0 24px}
   .stk-card{height:min(68vh,560px);border-radius:20px}
   .stk-tag{top:14px;right:14px}
-  .yr,.nws,.nm{padding:60px 0 50px}
+  .yr,.nws,section.nm{padding:60px 0 50px}
   .yr-stage{height:min(50vh,420px);perspective:1100px}
   .nm-grid{grid-template-columns:1fr 1fr;gap:10px}
   .dg{font-size:46px}
@@ -130,7 +130,7 @@ html:not(.m) .nm::before{animation:none}
   .nm-u{font-size:15px;margin-bottom:6px}
   .mf-line{font-size:clamp(30px,10.4vw,60px)}
 }
-@media (prefers-reduced-motion:reduce){.nm::before{animation:none}}
+@media (prefers-reduced-motion:reduce){section.nm::before{animation:none}}
 .nw-card[hidden]{display:none}
 .dg{overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 @media (max-width:760px){.yr-ticks button{font-size:10px;letter-spacing:-.02em}}

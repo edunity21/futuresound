@@ -350,7 +350,7 @@
   gsap.from('.letter .kicker', { letterSpacing: '1em', opacity: 0, duration: 1.2, scrollTrigger: { trigger: '.letter', start: 'top 80%', once: true } });
 
   /* ───── 5. 본문: 그림마다 다른 드러내기 ───── */
-  var skipImg = '.hero, .op, .intro, .hs, .header, .footer, .qr-link, .mobile-qr, .zoom, .df-hero, .lsm, .scn, .cin, .book3d, .mf, .stk, .yr, .nws, .nm, .qk';
+  var skipImg = '.hero, .op, .intro, .hs, .header, .footer, .qr-link, .mobile-qr, .zoom, .df-hero, .lsm, .scn, .cin, .book3d, .mf, .stk, .yr, .nws, section.nm, .qk';
   var imgs = $$('main img').filter(function (im) {
     if (im.closest(skipImg)) return false;
     if (/logo|qr|icon/i.test(im.getAttribute('src') || '')) return false;
@@ -403,7 +403,7 @@
   /* ───── 7. 묶음: 여덟 가지 순차 등장 ───── */
   var BV = [
     { y: 30, opacity: 0 }];
-  var skipBox = '.hero, .op, .intro, .header, .zoom, .hs, .tp, .rv-eq, table, .btns, .a3-tl, .df-fb, .tl, .deck, .works, .lsm, .scn, .cin, .mf, .stk, .yr, .nws, .nm, .qk, .pdf-box, .nx, .lnb';
+  var skipBox = '.hero, .op, .intro, .header, .zoom, .hs, .tp, .rv-eq, table, .btns, .a3-tl, .df-fb, .tl, .deck, .works, .lsm, .scn, .cin, .mf, .stk, .yr, .nws, section.nm, .qk, .pdf-box, .nx, .lnb';
   var boxes = [];
   $$('main .wrap *, footer .wrap *').forEach(function (el) {
     if (el.children.length < 3 || el.closest(skipBox)) return;

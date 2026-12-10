@@ -112,6 +112,13 @@
     if (g) {
       var c = chaps[+g.getAttribute('data-i')], s = g.getAttribute('data-s');
       closeMap();
+      // 다른 장으로 멀리 건너뛸 때는 휴대폰에서도 화면 전환 막을 쓴다
+      var dest = s !== null ? c.subs[+s] : c.el, sec = c.el && c.el.matches && c.el.matches('section[data-nav]') ? c.el : null;
+      if (sec && window.__screenTo && dest && Math.abs(dest.getBoundingClientRect().top) > window.innerHeight * 1.2) {
+        window.__screenTo(sec, s !== null ? dest : null);
+        if (s !== null && dest.classList) setTimeout(function () { dest.classList.remove('jumpflash'); void dest.offsetWidth; dest.classList.add('jumpflash'); }, 1500);
+        return;
+      }
       if (s !== null) go(c.subs[+s], true); else go(c.top === 0 ? 0 : c.el);
       return;
     }

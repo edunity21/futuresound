@@ -89,7 +89,7 @@
     document.body.appendChild(sx);
     var cols = $$('i', sx), c = $('.sx-c', sx), busy = false;
     gsap.set(cols, { scaleY: 0 }); gsap.set(c, { autoAlpha: 0 });
-    window.__screenTo = function (sec) {
+    window.__screenTo = function (sec, dest) {
       if (busy) return; busy = true;
       var no = $('.op-k b', sec) || $('.chap .no', sec), tt = $('.op-t', sec);
       $('.sx-n', sx).textContent = no ? no.textContent : '';
@@ -100,6 +100,7 @@
       var land = function () {
         var op = $('.op', sec), sp = op && op.parentNode.classList.contains('pin-spacer') ? op.parentNode : null;
         var y = sec.getBoundingClientRect().top + window.scrollY - hh() + 1 + (sp ? (sp.offsetHeight - op.offsetHeight) * .92 : 0);
+        if (dest && dest !== sec) { var lb = $('.lnb', sec); y = dest.getBoundingClientRect().top + window.scrollY - hh() + 1 - (lb ? lb.offsetHeight + 16 : 0); }
         if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
         ScrollTrigger.update();
       };

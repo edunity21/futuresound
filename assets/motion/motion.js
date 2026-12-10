@@ -307,9 +307,9 @@
       var sp = $('.fx-spot', op), s = split(o.t, 'words,chars');
       var tl = gsap.timeline({ scrollTrigger: pinned(op, 100) });
       tl.fromTo(sp, { '--sx': '-12%', '--sy': '8%', '--sr': '12%' }, { '--sx': '26%', '--sy': '48%', '--sr': '52%', duration: 1.1, ease: 'power2.inOut' }, 0)
-        .from(o.k, { opacity: 0, y: 20, duration: .3 }, .3)
-        .fromTo(s.chars, { opacity: .05, y: 26 }, { opacity: 1, y: 0, duration: .35, stagger: .03, ease: 'power2.out' }, .5)
         .from(o.no, { scale: .55, opacity: 0, transformOrigin: '100% 100%', duration: .9 }, .4);
+      titleIn(op, [o.k], { opacity: 0, y: 20, duration: .5, ease: 'power2.out' });
+      titleIn(op, s.chars, { opacity: .05, y: 26, duration: .6, stagger: .025, ease: 'power2.out', delay: .2 });
       leadFill(o.l, tl, 1.1, true);
     },
     mosaic: function (op, o) {

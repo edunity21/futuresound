@@ -100,3 +100,8 @@ figcaption{color:var(--mute)}
 .kdot li,.tl div{border-left-color:var(--line2)!important}
 .tl .e{background:var(--cobalt)}
 @media (max-width:760px){.kdot li{border-top-color:var(--line2)!important}}
+
+/* A3·A4 수업 설계 시트: 자간 넓은 영문 이름표를 덜 벌려 읽기 쉽게 */
+.a3-card .nt{letter-spacing:.04em;font-size:12px;font-weight:600}
+.a3w .a3-sh .a3-r,.a3w .a3-ss .a3-t small,.a3w .a3-pts .a3-k,.a3w .a3-kq .a3-k,.a3w .a3-flow .a3-h span,.a3w .a3-fl .a3-b em{letter-spacing:.08em}
+.a3w .a3-ss .a3-t small{font-size:11px}

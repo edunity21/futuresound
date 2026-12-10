@@ -53,14 +53,14 @@
         ? { trigger: wrap, start: function () { return 'top ' + (hh() + lnbH($('#platform')) + 28); }, end: '+=110%', pin: wrap, scrub: .8, anticipatePin: 1 }
         : { trigger: fl, start: 'top 78%', end: 'bottom 55%', scrub: .8 } });
       if (lab) t.from(lab, { opacity: 0, y: -10, duration: .3 }, 0);
-      t.from(r5, { x: function (k) { return P5[k % 5][0]; }, y: function (k) { return P5[k % 5][1]; }, rotation: function (k) { return P5[k % 5][2]; },
+      t.from(r5, { x: function (k) { return P5[k % 5][0]; }, y: function (k) { return P5[k % 5][1]; }, 
                    scale: .92, opacity: 1, duration: 1, stagger: .06, ease: 'power3.out' }, .1)
        .from(ar[0], { scaleY: 0, opacity: 0, transformOrigin: '50% 0%', duration: .3 })
        .fromTo(r5, { '--cx-m': 0 }, { '--cx-m': 1, duration: .3, stagger: .04 }, '<')
        .from(sc, { scale: 1.5, opacity: 0, duration: .45, ease: 'back.out(2.2)' })
        .fromTo(sc, { '--cx-st': 0 }, { '--cx-st': 1, duration: .25 })
        .from(ar[1], { scaleY: 0, opacity: 0, transformOrigin: '50% 0%', duration: .3 })
-       .from(r6, { y: 34, rotationX: -80, transformPerspective: 700, opacity: 0, duration: .55, stagger: .09, ease: 'power3.out' })
+       .from(r6, { y: 34, opacity: 0, duration: .55, stagger: .09, ease: 'power3.out' })
        .from(ar[2], { scaleY: 0, opacity: 0, transformOrigin: '50% 0%', duration: .3 })
        .from(fin, { y: 40, scale: .86, opacity: 0, duration: .5, ease: 'back.out(1.7)' })
        .fromTo(fin, { '--cx-g': 0 }, { '--cx-g': 1, duration: .35 });

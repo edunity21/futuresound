@@ -10,7 +10,7 @@ html.m .cx-ba .ba-arrow{color:color-mix(in srgb,#FF7A1A calc(var(--cx-a,0) * 100
 /* 02 · 흩어진 칸이 모여 장면 대본, 여섯 장면이 모여 뮤지컬 */
 html.m .cx-flow .r5 span{background:color-mix(in srgb,#E8F0FF calc(var(--cx-m,0) * 100%),#fff)}
 html.m .cx-flow .scene{position:relative}
-html.m .cx-flow .scene::after{content:"자동 합치기";position:absolute;right:-6px;top:-13px;padding:3px 10px;border-radius:999px;background:#FF7A1A;color:#fff;font-size:11px;font-weight:800;letter-spacing:0;transform:rotate(-6deg) scale(var(--cx-st,0))}
+html.m .cx-flow .scene::after{content:"자동 합치기";position:absolute;right:-6px;top:-13px;padding:3px 10px;border-radius:999px;background:#FF7A1A;color:#fff;font-size:11px;font-weight:800;letter-spacing:0;transform:scale(var(--cx-st,0))}
 html.m .cx-flow .final{box-shadow:0 0 0 calc(var(--cx-g,0) * 6px) rgba(0,71,171,.12),0 16px 32px -14px rgba(0,71,171,calc(var(--cx-g,0) * .55))}
 
 /* 04 · 빠르기대로 뛰는 박, 노래방 노랫말, 박에 맞춰 켜지는 코드 */

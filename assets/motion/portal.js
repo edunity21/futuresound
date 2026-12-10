@@ -27,10 +27,10 @@
     showTab = function (k) {
       var vis = cards.filter(function (c) { return !c.hidden; });
       if (!M) { apply(k); return; }
-      gsap.to(vis, { rotationY: 90, opacity: 0, duration: .28, stagger: .04, ease: 'power2.in', transformPerspective: 900, onComplete: function () {
+      gsap.to(vis, { x: -30, opacity: 0, duration: .24, stagger: .04, ease: 'power2.in', onComplete: function () {
         apply(k);
         var now = cards.filter(function (c) { return !c.hidden; });
-        gsap.fromTo(now, { rotationY: -90, opacity: 0 }, { rotationY: 0, opacity: 1, duration: .55, stagger: .06, ease: 'back.out(1.4)', transformPerspective: 900, clearProps: 'rotationY,opacity', onComplete: flow });
+        gsap.fromTo(now, { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: .5, stagger: .06, ease: 'power3.out', clearProps: 'x,transform,opacity', onComplete: flow });
       } });
     };
     tabs.forEach(function (b) { b.addEventListener('click', function () { showTab(b.getAttribute('data-tab')); }); });
@@ -132,7 +132,7 @@
     gsap.timeline({ scrollTrigger: { trigger: sec, start: function () { return 'top ' + hh(); }, end: '+=' + (n * 45) + '%', pin: true, scrub: .9, anticipatePin: 1 } })
       .to(st, { a: (n - 1) * STEP + STEP * .4, ease: 'none', duration: 1, onUpdate: paint }, 0)
       .from($('.mf-sub', sec), { y: 40, opacity: 0, duration: .25 }, .7);
-    if (fine) {
+    if (false && fine) {   // 문장 원통을 손끝 따라 옆으로 기울이지 않는다
       var qy = gsap.quickTo(drum, 'rotationY', { duration: .9, ease: 'power3' });
       sec.addEventListener('pointermove', function (e) { qy(((e.clientX / window.innerWidth) - .5) * 14); });
     }
@@ -146,9 +146,9 @@
       c.style.top = 'calc(var(--hh) + ' + (18 + i * 18) + 'px)';
       var img = $('img', c);
       gsap.fromTo(img, { yPercent: -5, scale: 1.12 }, { yPercent: 5, scale: 1, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } });
-      gsap.from($$('.stk-in > *', c), { y: 50, opacity: 0, rotationX: -40, transformPerspective: 800, duration: .9, stagger: .09, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 70%', once: true } });
+      gsap.from($$('.stk-in > *', c), { y: 50, opacity: 0, duration: .9, stagger: .09, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 70%', once: true } });
       var nx = cards[i + 1]; if (!nx) return;
-      gsap.to(c, { scale: .9, rotationX: 9, filter: 'brightness(.5)', transformPerspective: 1600, ease: 'none',
+      gsap.to(c, { scale: .9, filter: 'brightness(.5)', ease: 'none',
         scrollTrigger: { trigger: nx, start: 'top bottom', end: function () { return 'top ' + (hh() + 18 + (i + 1) * 18); }, scrub: true } });
     });
   })();
@@ -240,7 +240,7 @@
       drums.forEach(function (o, i) {
         gsap.fromTo(o.dr, { rotationX: 0 }, { rotationX: -(o.d * 36 + 360 * (2 + (i % 3))), duration: 2.2 + (i % 4) * .25, ease: 'power3.out', delay: (i % 6) * .06 });
       });
-      gsap.from($$('.nm-it', sec), { rotationY: -70, opacity: 0, transformPerspective: 900, duration: 1, stagger: .07, ease: 'expo.out', clearProps: 'rotationY,opacity' });
+      gsap.from($$('.nm-it', sec), { y: 30, opacity: 0, duration: 1, stagger: .07, ease: 'expo.out', clearProps: 'transform,opacity' });
     };
     ScrollTrigger.create({ trigger: sec, start: 'top 70%', once: true, onEnter: roll });
     $('.nm-again', sec).addEventListener('click', roll);
@@ -248,7 +248,7 @@
       it.addEventListener('pointerenter', function () {
         $$('.dg-drum', it).forEach(function (dr, k) { var cur = gsap.getProperty(dr, 'rotationX'); gsap.to(dr, { rotationX: cur - 360, duration: 1 + k * .15, ease: 'power3.out' }); });
       });
-      if (fine) {
+      if (false && fine) {   // 손끝 따라 숫자 칸(글자)이 기우는 효과는 쓰지 않는다
         var rx = gsap.quickTo(it, 'rotationX', { duration: .5 }), ry = gsap.quickTo(it, 'rotationY', { duration: .5 });
         gsap.set(it, { transformPerspective: 700 });
         it.addEventListener('pointermove', function (e) { var b = it.getBoundingClientRect(); rx(-((e.clientY - b.top) / b.height - .5) * 16); ry(((e.clientX - b.left) / b.width - .5) * 20); });
@@ -263,7 +263,7 @@
     gsap.set(qk, { autoAlpha: 0, x: 40 });
     ScrollTrigger.create({ start: function () { return window.innerHeight * .8; }, end: 'max', onToggle: function (s) { gsap.to(qk, { autoAlpha: s.isActive ? 1 : 0, x: s.isActive ? 0 : 40, duration: .45, ease: 'power3.out' }); qk.classList.toggle('hide', !s.isActive); } });
     $$('a, button', qk).forEach(function (b) {
-      b.addEventListener('pointerenter', function () { gsap.fromTo(b, { rotationY: 0 }, { rotationY: 360, duration: .8, ease: 'power3.out' }); });
+      b.addEventListener('pointerenter', function () { gsap.fromTo(b, { y: 0 }, { y: -4, duration: .18, yoyo: true, repeat: 1, ease: 'power2.out' }); });
     });
     var sh = $('.qk-share', qk), sb = $('#shareBtn');
     if (sh) sh.addEventListener('click', function () { if (sb) sb.click(); });

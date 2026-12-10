@@ -317,8 +317,8 @@ td.we-on .we-flow i.s{background:var(--tang)}
 .we-cue tr.ex td{background:var(--amber-bg);color:#5a3a12}
 .we-posts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .we-posts p{font-size:13px;line-height:1.6;padding:10px 12px;box-shadow:0 6px 14px -8px rgba(14,22,48,.35);word-break:keep-all}
-.we-posts p.g{background:#FFF4B8;transform:rotate(-1.2deg)}
-.we-posts p.s{background:#DDF0FF;transform:rotate(1deg)}
+.we-posts p.g{background:#FFF4B8}
+.we-posts p.s{background:#DDF0FF}
 .we-posts b{display:block;font-size:12px;font-weight:900;margin-bottom:2px}
 .we-qa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .we-qa div{border:1px solid var(--line);padding:9px 12px;background:#fff}

@@ -80,7 +80,7 @@
       });
     });
     // 살아 숨 쉬는 무대: 가만히 있어도 흔들리고, 손끝을 따라 기운다
-    gsap.to(world, { rotationZ: 1.2, y: -8, duration: 3.6, ease: 'sine.inOut', repeat: -1, yoyo: true });
+    gsap.to(world, { y: -8, duration: 3.6, ease: 'sine.inOut', repeat: -1, yoyo: true });
     if (fine) {
       var qx = gsap.quickTo(stage, 'rotationX', { duration: .8, ease: 'power3' }), qy = gsap.quickTo(stage, 'rotationY', { duration: .8, ease: 'power3' });
       gsap.set(stage, { transformPerspective: 2200 });
@@ -119,7 +119,7 @@
     };
     var s0 = size();
     window.addEventListener('resize', function () { s0 = size(); if (ST) ST.refresh(); });
-    var idle = gsap.to(scr, { y: -14, rotationZ: -.8, duration: 2.8, ease: 'sine.inOut', repeat: -1, yoyo: true });
+    var idle = gsap.to(scr, { y: -14, duration: 2.8, ease: 'sine.inOut', repeat: -1, yoyo: true });
     var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: function () { return 'top ' + hh(); }, end: '+=140%', pin: true, scrub: .8, anticipatePin: 1,
       onUpdate: function (self) { if (self.progress > .05) idle.pause(); else idle.play(); } } });
     tl.fromTo(scr, { scale: function () { return s0; }, rotationY: -34, rotationX: 16, z: -280, x: function () { return stage.clientWidth < 760 ? 0 : stage.clientWidth * .12; }, y: function () { return stage.clientWidth < 760 ? -stage.clientHeight * .14 : -20; }, borderRadius: 18 },
@@ -162,7 +162,6 @@
       var k = window.innerWidth < 760 ? .55 : 1, dx = (-lx * 2.4 + .4) * k, dy = (-ly * 2.2 + .9) * k;
       vis.forEach(function (el) {
         el.style.setProperty('--ts', shadow(dx, dy));
-        gsap.set(el, { rotationY: lx * 9, rotationX: -ly * 7, transformPerspective: 1100 });
       });
     });
   })();

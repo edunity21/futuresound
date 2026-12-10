@@ -13,6 +13,9 @@
   var hide = function (el) { el.setAttribute('aria-hidden', 'true'); return el; };
   // 원근은 미리 걸어 둔다(from 안에 넣으면 원근값이 0까지 줄며 끝무렵 일그러진다)
   var p3 = function (t, v) {
+    ['rotation', 'rotationX', 'rotationY', 'rotationZ', 'skewX', 'skewY', 'transformOrigin'].forEach(function (k) { delete v[k]; });   // 글자는 기울이거나 눕히지 않는다
+    if (v.z == null) delete v.transformPerspective;
+    if (v.x == null && v.y == null && v.z == null && v.scale == null && v.yPercent == null && v.xPercent == null) v.y = 24;
     if (v.transformPerspective) { gsap.set(t, { transformPerspective: v.transformPerspective }); delete v.transformPerspective; }
     return gsap.from(t, v);
   };
@@ -74,7 +77,7 @@
     var li = $$(':scope > li', ol);
     railed(ol, li, li.map(function (l) { return $(':scope > b', l); }).filter(Boolean));
     var st = $$('.stage', ol);
-    if (st.length) gsap.from(st, { scale: 0, rotation: -20, opacity: 0, duration: .55, stagger: .16, delay: .55, ease: 'back.out(3)', clearProps: 'transform,opacity', scrollTrigger: trig(ol, 'top 82%') });
+    if (st.length) gsap.from(st, { scale: 0, opacity: 0, duration: .55, stagger: .16, delay: .55, ease: 'back.out(3)', clearProps: 'transform,opacity', scrollTrigger: trig(ol, 'top 82%') });
   });
 
   /* ───── 3. 세 개의 벽: 벽돌이 흔들리다 무너지고, 해결책이 올라온다 ───── */
@@ -94,11 +97,11 @@
     var bricks = $$('i', ov), lab = $('b', ov), fix = $('.fix', a);
     var tl = gsap.timeline({ scrollTrigger: trig(a, 'top 74%') });
     tl.to({}, { duration: .1 + i * .28 })
-      .fromTo(lab, { rotation: 0 }, { rotation: function () { return rnd(-9, 9); }, duration: .08, repeat: 5, yoyo: true, ease: 'none' })
+      .fromTo(lab, { x: 0 }, { x: function () { return rnd(-4, 4); }, duration: .08, repeat: 5, yoyo: true, ease: 'none' })
       .to(ov, { x: 5, duration: .045, repeat: 7, yoyo: true, ease: 'none' }, '<')
       .to(bricks, { y: function () { return rnd(240, 520); }, x: function () { return rnd(-70, 70); }, rotation: function () { return rnd(-95, 95); }, opacity: 0,
         duration: function () { return rnd(.7, 1.15); }, ease: 'power2.in', stagger: { each: .016, from: 'random' } }, '+=.05')
-      .to(lab, { y: 420, rotation: rnd(-40, 40), opacity: 0, duration: .9, ease: 'power2.in' }, '<.15')
+      .to(lab, { y: 420, opacity: 0, duration: .9, ease: 'power2.in' }, '<.15')
       .set(ov, { display: 'none' });
     if (fix) tl.from(fix, { yPercent: 100, opacity: 0, duration: .7, ease: 'back.out(1.5)', clearProps: 'transform,opacity' }, '-=.55');
   });
@@ -155,7 +158,7 @@
     var tl = gsap.timeline({ scrollTrigger: trig(k, 'top 80%') });
     tl.to(li, { '--k': 1, duration: .7, stagger: .17, ease: 'power3.out' }, 0)
       .add(function () { rollAll(li.map(function (l) { return $('b', l); }).filter(Boolean), .17); }, 0)
-      .from($$('em', k), { scale: 2.6, rotation: -24, opacity: 0, duration: .5, stagger: .2, ease: 'back.out(2.6)', clearProps: 'transform,opacity' }, .55);
+      .from($$('em', k), { scale: 2.6, opacity: 0, duration: .5, stagger: .2, ease: 'back.out(2.6)', clearProps: 'transform,opacity' }, .55);
   });
 
   /* ───── 7. 원칙 카드: 가운데 한 묶음에서 한 장씩 나눠 놓는다 ───── */
@@ -165,7 +168,7 @@
       var r = ol.getBoundingClientRect(), b = el.getBoundingClientRect();
       return [(r.left + r.width / 2) - (b.left + b.width / 2), (r.top + r.height / 2) - (b.top + b.height / 2)];
     };
-    gsap.from(li, { x: function (j, el) { return off(el)[0] * .92; }, y: function (j, el) { return off(el)[1] * .92 + 40; }, rotation: function () { return rnd(-18, 18); }, scale: .72, opacity: 0,
+    gsap.from(li, { x: function (j, el) { return off(el)[0] * .92; }, y: function (j, el) { return off(el)[1] * .92 + 40; }, scale: .72, opacity: 0,
       duration: .95, stagger: .1, ease: 'back.out(1.25)', clearProps: 'transform,opacity', scrollTrigger: trig(ol, 'top 80%'),
       onStart: function () { rollAll(li.map(function (l) { return $(':scope > b', l); }).filter(Boolean), .1); } });
   });
@@ -255,14 +258,14 @@
       var src = $$('.src-box', d), pts = $$('.qi-h .pt', d), ex = $$('.ex .ex-h', d);
       if (src.length) p3(src, { y: -70, rotation: function () { return rnd(-7, 7); }, rotationX: -35, transformOrigin: '50% 0%', transformPerspective: 1000, opacity: 0,
         duration: .9, stagger: .13, delay: .25, ease: 'back.out(1.4)', clearProps: 'transform,opacity' });
-      if (pts.length) gsap.from(pts, { scale: 2.8, rotation: -18, opacity: 0, duration: .5, stagger: .22, delay: .7, ease: 'back.out(3)', clearProps: 'transform,opacity' });
+      if (pts.length) gsap.from(pts, { scale: 2.8, opacity: 0, duration: .5, stagger: .22, delay: .7, ease: 'back.out(3)', clearProps: 'transform,opacity' });
       if (ex.length) gsap.fromTo(ex, { '--hl': '0%' }, { '--hl': '100%', duration: .8, stagger: .25, delay: .9, ease: 'power2.inOut' });
     });
   });
   // 세트 목록: 번호가 굴러 멈춘다
   var qs = $$('.qsets .qs-no');
   if (qs.length) ScrollTrigger.create({ trigger: $('.qsets'), start: 'top 82%', once: true, onEnter: function () {
-    gsap.from(qs, { scale: 0, rotation: -120, duration: .7, stagger: .12, ease: 'back.out(2.2)', clearProps: 'transform' });
+    gsap.from(qs, { scale: 0, duration: .7, stagger: .12, ease: 'back.out(2.2)', clearProps: 'transform' });
   } });
 
   /* ───── 12. 수치: 퍼센트는 0부터 센다(WE 수업 장벽 등) ───── */
@@ -306,7 +309,7 @@
       .call(function () { items.forEach(function (o) { o.classList.remove('dz-on'); }); if (opt.done) opt.done(); }, null, '+=.5');
     return tl;
   };
-  var stamp = function (els, delay) { if (els.length) gsap.from(els, { scale: 2.5, rotation: -16, opacity: 0, duration: .5, stagger: .14, delay: delay || 0, ease: 'back.out(3)', clearProps: 'transform,opacity' }); };
+  var stamp = function (els, delay) { if (els.length) gsap.from(els, { scale: 2.5, opacity: 0, duration: .5, stagger: .14, delay: delay || 0, ease: 'back.out(3)', clearProps: 'transform,opacity' }); };
   var marker = function (el, dur, delay) {
     if (!el || el.__mk) return; el.__mk = 1;
     var sp = wrapIn(el, 'dz-mk');
@@ -361,11 +364,11 @@
   // A3 · 자기·동료평가지: A·B·C 표시가 돌고, 동그라미와 별이 줄마다 켜진다
   $$('.a3w .a3-ws').forEach(function (ws) {
     whenSeen(ws, function () {
-      gsap.from($$('.a3-wh i', ws), { rotationY: 360, scale: .3, duration: .9, stagger: .25, ease: 'back.out(1.8)', clearProps: 'transform' });
+      gsap.from($$('.a3-wh i', ws), { scale: .3, duration: .9, stagger: .25, ease: 'back.out(1.8)', clearProps: 'transform' });
       var circ = $$('td.a3-c', ws).filter(function (td) { return /○/.test(td.textContent); });
       gsap.fromTo(circ, { scale: 0 }, { scale: 1, duration: .4, stagger: .035, delay: .3, ease: 'back.out(3)', clearProps: 'transform' });
       var stars = $$('td.a3-stars', ws);
-      gsap.from(stars, { scale: .2, rotation: -72, color: '#FF7A1A', duration: .7, stagger: .08, delay: .7, ease: 'back.out(2)', clearProps: 'transform,color' });
+      gsap.from(stars, { scale: .2, color: '#FF7A1A', duration: .7, stagger: .08, delay: .7, ease: 'back.out(2)', clearProps: 'transform,color' });
       var refl = $$('.a3-refl > div', ws);
       if (refl.length) p3(refl, { rotationX: -70, y: 30, transformOrigin: '50% 100%', transformPerspective: 900, opacity: 0, duration: .9, stagger: .14, delay: .9, ease: 'expo.out', clearProps: 'transform,opacity' });
     }, 'top 78%');
@@ -445,7 +448,7 @@
   // A4 · 포스트잇 피드백: 위에서 떨어져 붙는다
   $$('.we-posts').forEach(function (w) {
     var ps = $$(':scope > p', w);
-    whenSeen(w, function () { gsap.from(ps, { y: -70, rotation: function (k) { return k % 2 ? 16 : -16; }, opacity: 0, duration: 1.2, stagger: .2, ease: 'elastic.out(1,.55)', clearProps: 'transform,opacity' }); });
+    whenSeen(w, function () { gsap.from(ps, { y: -70, opacity: 0, duration: 1.2, stagger: .2, ease: 'elastic.out(1,.55)', clearProps: 'transform,opacity' }); });
   });
   // A4 · 점검 목록: 칸마다 체크가 찍혔다 사라진다(빈 목록은 그대로)
   $$('.we-check').forEach(function (ul) {

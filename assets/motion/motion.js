@@ -119,7 +119,7 @@
 
   // 다음 장 막대: 다가오면 앞으로 기울며 떠오른다
   $$('.nx').forEach(function (a) {
-    gsap.from(a, { rotationX: -55, y: 50, opacity: 0, transformPerspective: 1000, transformOrigin: '50% 100%', duration: 1, ease: 'expo.out', scrollTrigger: { trigger: a, start: 'top 92%', once: true } });
+    gsap.from(a, { y: 50, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: a, start: 'top 92%', once: true } });
   });
 
   var split = function (el, type, extra) {
@@ -130,6 +130,10 @@
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
   // 원근은 미리 걸어 두고 움직인다. from 안에 넣으면 원근값 자체가 0까지 줄어들며 끝무렵 그림이 일그러진다.
   var from3d = function (t, v) {
+    // 글자가 든 요소는 기울이거나 눕히지 않는다: 돌림·비틀기 값을 빼고, 움직임이 남지 않으면 살짝 떠오르게 한다
+    ['rotation', 'rotationX', 'rotationY', 'rotationZ', 'skewX', 'skewY', 'transformOrigin'].forEach(function (k) { delete v[k]; });
+    if (v.z == null) delete v.transformPerspective;
+    if (v.x == null && v.y == null && v.z == null && v.scale == null && v.yPercent == null && v.xPercent == null) v.y = 24;
     if (v.transformPerspective) { gsap.set(t, { transformPerspective: v.transformPerspective }); delete v.transformPerspective; }
     return gsap.from(t, v);
   };
@@ -226,7 +230,7 @@
       var s = split(o.t, 'words,chars');
       var tl = gsap.timeline({ scrollTrigger: pinned(op, 90) });
       tl.fromTo(o.bg, { clipPath: 'circle(0% at 50% 55%)' }, { clipPath: 'circle(85% at 50% 55%)', duration: .9, ease: 'power2.in' }, 0)
-        .from(o.no, { rotation: 90, scale: .3, opacity: 0, duration: .8 }, .3)
+        .from(o.no, { scale: .3, opacity: 0, duration: .8 }, .3)
         .from(o.k, { scale: .6, opacity: 0, duration: .4 }, .55);
       titleIn(op, s.chars, { scale: 0, opacity: 0, transformOrigin: '50% 100%', duration: .6, stagger: { each: .02, from: 'center' }, ease: 'back.out(2)' }, function () { return 'top ' + (hh() + 2); });
       leadFill(o.l, tl, 1.0, true);
@@ -240,7 +244,7 @@
       var tl = gsap.timeline({ scrollTrigger: triggered(op) });
       tl.to($$('.fx-bar', op), { keyframes: [{ scaleY: function () { return rnd(.35, .95); }, duration: .25 }, { scaleY: function () { return rnd(.6, 1); }, duration: .2 }, { scaleY: 0, duration: .45 }], stagger: { each: .025, from: 'random' }, ease: 'power2.inOut' }, 0)
         .from(o.k, { x: -40, opacity: 0, duration: .5 }, .6)
-        .from(s.chars, { y: -160, opacity: 0, rotation: function () { return rnd(-30, 30); }, duration: .9, stagger: .028, ease: 'bounce.out' }, .65)
+        .from(s.chars, { y: -160, opacity: 0, duration: .9, stagger: .028, ease: 'bounce.out' }, .65)
         .from(o.no, { scaleY: 0, transformOrigin: '50% 100%', duration: .8, ease: 'elastic.out(1,.5)' }, .8);
       leadFill(o.l, tl, 1.4, false);
     },
@@ -270,7 +274,7 @@
       var s = split(o.t, 'lines', { mask: 'lines' });
       var tl = gsap.timeline({ scrollTrigger: triggered(op) });
       tl.fromTo(o.bg, { clipPath: 'polygon(0% 0%, 0% 0%, -45% 100%, -45% 100%)' }, { clipPath: 'polygon(0% 0%, 145% 0%, 100% 100%, -45% 100%)', duration: 1.1, ease: 'power3.inOut' }, 0)
-        .from(o.no, { rotation: -14, x: -120, opacity: 0, duration: 1 }, .45)
+        .from(o.no, { x: -120, opacity: 0, duration: 1 }, .45)
         .from(o.k, { x: 40, opacity: 0, duration: .5 }, .6)
         .from(s.lines, { yPercent: 105, duration: .9, stagger: .14, ease: 'expo.out' }, .7);
       leadFill(o.l);
@@ -306,7 +310,7 @@
       var tl = gsap.timeline({ scrollTrigger: triggered(op) });
       tl.from(o.k, { opacity: 0, duration: .3 }, 0)
         .to(s.chars, { opacity: 1, duration: .01, stagger: .07, ease: 'none' }, .2)
-        .from(o.no, { rotation: -180, scale: .4, opacity: 0, duration: 1.2, ease: 'expo.out' }, .2);
+        .from(o.no, { scale: .4, opacity: 0, duration: 1.2, ease: 'expo.out' }, .2);
       gsap.to(caret, { opacity: 0, repeat: -1, yoyo: true, duration: .45, ease: 'steps(1)' });
       leadFill(o.l, tl, '>-.2', false);
     },
@@ -339,7 +343,7 @@
       titleIn(op, o.t, { filter: 'blur(14px)', opacity: 0, scale: 1.06, duration: 1.1, ease: 'expo.out' }, 'top 65%');
       var tl = gsap.timeline({ scrollTrigger: window.innerWidth < 760 ? triggered(op) : pinned(op, 80) });
       tl.from(tiles, { x: function () { return rnd(-420, 420); }, y: function () { return rnd(-320, 320); }, rotation: function () { return rnd(-120, 120); }, scale: function () { return rnd(.1, .6); }, opacity: 0, duration: .9, stagger: { each: .012, from: 'random' }, ease: 'power3.out' }, 0)
-        .from('.df-seal', { rotation: -200, scale: 0, duration: .8, ease: 'back.out(1.5)' }, .5)
+        .from('.df-seal', { scale: 0, duration: .8, ease: 'back.out(1.5)' }, .5)
         .from($$('.df-stats > div', op), { y: 40, opacity: 0, duration: .5, stagger: .06 }, .7);
       leadFill(o.l, tl, .8, window.innerWidth >= 760);
     }
@@ -379,9 +383,9 @@
     }
     if (!host.closest('.works, .gal-thumbs, .lsm, .qh')) {
       host.__stand = 1;
-      gsap.set(host, { transformPerspective: 1400, transformOrigin: '50% 100%' });
-      gsap.fromTo(host, { rotationX: wide ? 22 : 34, y: wide ? 40 : 64 },
-        { rotationX: 0, y: 0, ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'clamp(top 58%)', scrub: .7 } });
+      // 화면 그림에도 글자가 많아, 눕혔다 세우지 않고 아래에서 떠오르기만 한다
+      gsap.fromTo(host, { y: wide ? 40 : 64 },
+        { y: 0, ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'clamp(top 58%)', scrub: .7 } });
     }
     var clip = function (a, b, d, e) { gsap.fromTo(im, { clipPath: a }, { clipPath: b, duration: d, ease: e, clearProps: 'clipPath', scrollTrigger: st }); };
     if (v === 'rise') { clip('polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)', 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', 1.2, 'power4.inOut'); return; }
@@ -394,9 +398,9 @@
 
   /* ───── 6. 소제목: 통째로 입체 등장(글자를 쪼개지 않아 붙여 둔 끝 글자가 벌어지지 않는다) ───── */
   var HV = [
-    { rotationX: -85, y: 18, transformOrigin: '50% 100%', transformPerspective: 700 },          // 아래 모서리를 축으로 넘어와 선다
-    { x: -80, skewX: -12, transformOrigin: '0% 100%' },                                          // 비스듬히 미끄러져 든다
-    { rotationY: 70, x: -24, transformOrigin: '0% 50%', transformPerspective: 900 }             // 문처럼 열린다
+    { y: 26 },                 // 아래에서 떠오른다
+    { x: -48 },                // 왼쪽에서 미끄러져 든다(기울지 않는다)
+    { y: 14, scale: .97 }      // 살짝 작게 있다가 제자리로
   ];
   $$('main h3, main h4.df-title, .df-head h3, .a3s .a3-ss, .a3s .a3-sh').filter(function (h) { return !h.closest('.op, .hero, .zoom, .stk, .scn, .cin, .nws, .yr, .walls'); }).forEach(function (h, i) {
     if (h.__sp) return; h.__sp = 1;
@@ -408,11 +412,11 @@
 
   /* ───── 7. 묶음: 카드가 입체로 뒤집히며 놓인다(소식 카드·한 해 연대표와 같은 말씨) ───── */
   var BV = [
-    { rotationX: -75, y: 50, transformOrigin: '50% 100%', transformPerspective: 900 },                                   // 앞으로 넘어와 놓인다
-    { rotationY: 65, x: -30, transformOrigin: '0% 50%', transformPerspective: 1000 },                                    // 문처럼 열린다
-    { z: -320, scale: .82, y: 30, transformPerspective: 900 },                                                           // 깊은 곳에서 날아온다
-    { rotationX: 70, y: -36, transformOrigin: '50% 0%', transformPerspective: 900 },                                     // 위에서 접혀 내려온다
-    { x: function (k) { return k % 2 ? 90 : -90; }, rotationY: function (k) { return k % 2 ? -28 : 28; }, transformPerspective: 1000 } // 양옆에서 모여든다
+    { y: 50 },                                                           // 아래에서 떠오른다
+    { x: -40 },                                                          // 왼쪽에서 들어온다
+    { z: -320, scale: .82, y: 30, transformPerspective: 900 },           // 깊은 곳에서 날아온다(기울지 않는다)
+    { y: -36 },                                                          // 위에서 내려온다
+    { x: function (k) { return k % 2 ? 90 : -90; } }                     // 양옆에서 모여든다
   ];
   var skipBox = '.hero, .op, .intro, .header, .zoom, .hs, .tp, .rv-eq, table, .btns, .a3-tl, .df-fb, .tl, .deck, .works, .lsm, .scn, .cin, .mf, .stk, .yr, .nws, section.nm, .qk, .pdf-box, .nx, .lnb, .walls, .why, .gmc, .kdot, .fair, .lessons';   // 뒤의 묶음들은 deep.js가 저마다의 장면으로 움직인다
   var boxes = [];
@@ -495,12 +499,12 @@
 
   /* ───── 9-3. 작품: 책상에서 일어서는 판 ───── */
   $$('.works .work').forEach(function (w, i) {
-    gsap.fromTo(w, { rotationX: 58, transformPerspective: 1500, transformOrigin: '50% 100%', y: 60, opacity: .15 },
-      { rotationX: 0, y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: w, start: 'top bottom', end: 'top 50%', scrub: .6 } });
+    gsap.fromTo(w, { y: 60, opacity: .15 },
+      { y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: w, start: 'top bottom', end: 'top 50%', scrub: .6 } });
   });
 
   /* ───── 9-5. 손끝을 따라 기우는 카드 ───── */
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  if (false && matchMedia('(hover: hover) and (pointer: fine)').matches) {   // 손끝 따라 카드(글자)가 기우는 효과는 쓰지 않는다
     $$('.work, .df-crew li, .df-tr6 li, .df-phil li, .df-ev3 article, .df-pt6 li, .relic, .df-guide > div, .a3-card, .card, .walls article, .why li, .gmc li, .a3-flow > .a3-c, .a3-ck > div, .we-goals > div, .we-two > div').forEach(function (el) {
       if (el.closest('.deck')) return;
       gsap.set(el, { transformPerspective: 900 });

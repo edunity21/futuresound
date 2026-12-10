@@ -472,37 +472,10 @@
       .fromTo(al, { rotationX: 14 }, { rotationX: -6, duration: 1, ease: 'none' }, 0);
   })();
 
-  /* ───── 9-2. 플랫폼 카드: 3D 카드 덱 ───── */
-  (function () {
-    var cards = $('#platform .cards'); if (!cards) return;
-    var cs = $$('.card', cards), n = cs.length;
-    cards.classList.add('deck');
-    var fit = function () { cards.style.height = Math.max.apply(null, cs.map(function (c) { return c.offsetHeight; })) + 'px'; };
-    fit(); window.addEventListener('resize', fit);
-    cs.forEach(function (c, i) { gsap.set(c, { z: -i * 110, y: -i * 34, opacity: i < 3 ? 1 - i * .22 : 0, zIndex: n - i, transformOrigin: '50% 100%' }); });
-    var tl = gsap.timeline({ scrollTrigger: { trigger: cards, start: function () { return 'top ' + (hh() + 70); }, end: '+=' + ((n - 1) * 85) + '%', pin: cards.parentNode.classList.contains('deck-stage') ? cards.parentNode : true, scrub: .7, anticipatePin: 1 } });
-    for (var i = 0; i < n - 1; i++) {
-      tl.to(cs[i], { rotationX: 78, yPercent: -40, z: 240, opacity: 0, duration: 1, ease: 'power2.in' }, i);
-      for (var j = i + 1; j < n; j++) {
-        var d = j - i - 1;
-        tl.to(cs[j], { z: -d * 110, y: -d * 34, opacity: d < 3 ? 1 - d * .22 : 0, duration: 1, ease: 'power2.inOut' }, i);
-      }
-    }
-    tl.to({}, { duration: .4 });
-  })();
-
   /* ───── 9-3. 작품: 책상에서 일어서는 판 ───── */
   $$('.works .work').forEach(function (w, i) {
     gsap.fromTo(w, { rotationX: 58, transformPerspective: 1500, transformOrigin: '50% 100%', y: 60, opacity: .15 },
       { rotationX: 0, y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: w, start: 'top bottom', end: 'top 50%', scrub: .6 } });
-  });
-
-  /* ───── 9-4. 장 오프너는 물러날 때 깊이 속으로 눕는다 ───── */
-  $$('.op').forEach(function (op) {
-    var nx = (op.parentNode.classList.contains('pin-spacer') ? op.parentNode : op).nextElementSibling;
-    var inn = $('.op-in', op) || $('.wrap', op); if (!nx || !inn) return;
-    gsap.timeline({ scrollTrigger: { trigger: nx, start: 'top bottom', end: function () { return 'top ' + hh(); }, scrub: .6 } })
-      .to(inn, { rotationX: 32, z: -320, yPercent: -6, opacity: 0, transformPerspective: 1100, transformOrigin: '50% 0%', ease: 'power1.in' }, 0);
   });
 
   /* ───── 9-5. 손끝을 따라 기우는 카드 ───── */

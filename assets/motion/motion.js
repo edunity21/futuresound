@@ -128,6 +128,11 @@
     return new SplitText(el, o);
   };
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
+  // 원근은 미리 걸어 두고 움직인다. from 안에 넣으면 원근값 자체가 0까지 줄어들며 끝무렵 그림이 일그러진다.
+  var from3d = function (t, v) {
+    if (v.transformPerspective) { gsap.set(t, { transformPerspective: v.transformPerspective }); delete v.transformPerspective; }
+    return gsap.from(t, v);
+  };
 
   /* ───── 3. 표지: 인트로 막 → 피아노롤 무대 ───── */
   var heroTl = gsap.timeline({ paused: true });
@@ -355,7 +360,7 @@
   });
   gsap.from('.letter .kicker', { letterSpacing: '1em', opacity: 0, duration: 1.2, scrollTrigger: { trigger: '.letter', start: 'top 80%', once: true } });
 
-  /* ───── 5. 본문: 그림마다 다른 드러내기 ───── */
+  /* ───── 5. 본문 그림: 판이 일어서고 장막이 걷힌다 ───── */
   var skipImg = '.hero, .op, .intro, .hs, .header, .footer, .qr-link, .mobile-qr, .zoom, .df-hero, .lsm, .scn, .cin, .book3d, .mf, .stk, .yr, .nws, section.nm, .qk';
   var imgs = $$('main img').filter(function (im) {
     if (im.closest(skipImg)) return false;
@@ -363,52 +368,52 @@
     var w = +(im.getAttribute('width') || 0);
     return !(w && w < 140);
   });
-  var IV = ['fade'];
+  // 앞부분(표지 악보·작품 판)과 같은 말씨: 그림 판은 누워 있다가 스크롤을 따라 일어서고, 그림은 장막이 걷히듯 열린다.
+  // 그림 자체의 크기는 건드리지 않는다(넓은 그림의 시차 확대와 부딪히지 않게).
+  var IV = ['rise', 'wipeL', 'inset', 'wipeR', 'circle', 'diamond'];
   imgs.forEach(function (im, i) {
     var v = IV[i % IV.length], host = im.parentElement, st = { trigger: host, start: 'top 88%', once: true };
     var wide = im.closest('.fig.wide');
     if (wide) {
       gsap.fromTo(im, { yPercent: -6, scale: 1.14 }, { yPercent: 6, scale: 1.14, ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'bottom top', scrub: true } });
-      if (v === 'scale' || v === 'skew') v = 'inset';
     }
-    if (v === 'eq') {
-      host.classList.add('rv-host'); if (getComputedStyle(host).overflow === 'visible') host.style.overflow = 'hidden';
-      var ov = document.createElement('div'); ov.className = 'rv-eq'; ov.setAttribute('aria-hidden', 'true');
-      ov.innerHTML = new Array(11).join('<i></i>'); host.appendChild(ov);
-      gsap.to($$('i', ov), { scaleY: 0, duration: .8, stagger: { each: .05, from: 'center' }, ease: 'power3.inOut', scrollTrigger: st, onComplete: function () { ov.remove(); } });
-    } else if (v === 'wipeL') gsap.fromTo(im, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.inOut', scrollTrigger: st });
-    else if (v === 'wipeR') gsap.fromTo(im, { clipPath: 'inset(0% 0% 0% 100%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.inOut', scrollTrigger: st });
-    else if (v === 'circle') gsap.fromTo(im, { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(75% at 50% 50%)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: st });
-    else if (v === 'iris2') gsap.fromTo(im, { clipPath: 'circle(0% at 0% 100%)' }, { clipPath: 'circle(145% at 0% 100%)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: st });
-    else if (v === 'inset') gsap.fromTo(im, { clipPath: 'inset(45% 45% 45% 45%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut', scrollTrigger: st });
-    else if (v === 'diamond') gsap.fromTo(im, { clipPath: 'polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%)' }, { clipPath: 'polygon(50% -60%, 160% 50%, 50% 160%, -60% 50%)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: st });
-    else if (v === 'fade') gsap.fromTo(im, { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'power2.out', scrollTrigger: st });
-    else if (v === 'scale') gsap.fromTo(im, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.15 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.2, ease: 'expo.out', scrollTrigger: st });
-    else if (v === 'rise') gsap.fromTo(im, { clipPath: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)' }, { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', duration: 1.1, ease: 'power4.inOut', scrollTrigger: st });
-    else if (v === 'skew') gsap.from(im, { y: 70, skewY: 7, opacity: 0, duration: 1.1, scrollTrigger: st });
-    else if (v === 'flip') gsap.from(im, { rotationY: -95, transformPerspective: 1100, transformOrigin: '0% 50%', opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: st });
-    else if (v === 'fold') gsap.from(im, { rotationX: -100, transformPerspective: 1000, transformOrigin: '50% 0%', opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: st });
-    else if (v === 'swing') gsap.from(im, { rotationY: 60, rotationX: 20, z: -400, transformPerspective: 1200, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: st });
+    if (!host.closest('.works, .gal-thumbs, .lsm, .qh')) {
+      host.__stand = 1;
+      gsap.set(host, { transformPerspective: 1400, transformOrigin: '50% 100%' });
+      gsap.fromTo(host, { rotationX: wide ? 22 : 34, y: wide ? 40 : 64 },
+        { rotationX: 0, y: 0, ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'clamp(top 58%)', scrub: .7 } });
+    }
+    var clip = function (a, b, d, e) { gsap.fromTo(im, { clipPath: a }, { clipPath: b, duration: d, ease: e, clearProps: 'clipPath', scrollTrigger: st }); };
+    if (v === 'rise') { clip('polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)', 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', 1.2, 'power4.inOut'); return; }
+    if (v === 'wipeL') { clip('inset(0% 100% 0% 0%)', 'inset(0% 0% 0% 0%)', 1.25, 'expo.inOut'); return; }
+    if (v === 'wipeR') { clip('inset(0% 0% 0% 100%)', 'inset(0% 0% 0% 0%)', 1.25, 'expo.inOut'); return; }
+    if (v === 'inset') { clip('inset(45% 45% 45% 45%)', 'inset(0% 0% 0% 0%)', 1.15, 'expo.inOut'); return; }
+    if (v === 'circle') { clip('circle(0% at 50% 50%)', 'circle(75% at 50% 50%)', 1.3, 'power3.inOut'); return; }
+    if (v === 'diamond') { clip('polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%)', 'polygon(50% -60%, 160% 50%, 50% 160%, -60% 50%)', 1.3, 'power3.inOut'); return; }
   });
 
-  /* ───── 6. 소제목: 여섯 가지 글자 등장 ───── */
-  var HV = ['rise'];
-  $$('main h3, main h4.df-title, .df-head h3').filter(function (h) { return !h.closest('.op, .hero, .zoom, .stk, .scn, .cin, .nws, .yr'); }).forEach(function (h, i) {
+  /* ───── 6. 소제목: 통째로 입체 등장(글자를 쪼개지 않아 붙여 둔 끝 글자가 벌어지지 않는다) ───── */
+  var HV = [
+    { rotationX: -85, y: 18, transformOrigin: '50% 100%', transformPerspective: 700 },          // 아래 모서리를 축으로 넘어와 선다
+    { x: -80, skewX: -12, transformOrigin: '0% 100%' },                                          // 비스듬히 미끄러져 든다
+    { rotationY: 70, x: -24, transformOrigin: '0% 50%', transformPerspective: 900 }             // 문처럼 열린다
+  ];
+  $$('main h3, main h4.df-title, .df-head h3, .a3s .a3-ss, .a3s .a3-sh').filter(function (h) { return !h.closest('.op, .hero, .zoom, .stk, .scn, .cin, .nws, .yr'); }).forEach(function (h, i) {
     if (h.__sp) return; h.__sp = 1;
     var v = HV[i % HV.length], st = { trigger: h, start: 'top 88%', once: true };
-    if (v === 'rise') { gsap.from(h, { y: 24, opacity: 0, duration: .9, ease: 'power2.out', scrollTrigger: st }); return; }
-    var s = split(h, 'words,chars');
-    if (false) gsap.from(s.chars, { yPercent: 80, opacity: 0, duration: .6, stagger: .02, scrollTrigger: st });
-    else if (v === 'flip') gsap.from(s.chars, { rotationX: -90, transformPerspective: 400, opacity: 0, duration: .6, stagger: .025, ease: 'back.out(2)', scrollTrigger: st });
-    else if (v === 'blur') gsap.from(s.chars, { filter: 'blur(10px)', opacity: 0, duration: .7, stagger: .018, scrollTrigger: st });
-    else if (v === 'slide') gsap.from(s.chars, { x: -28, opacity: 0, duration: .5, stagger: .016, scrollTrigger: st });
-    else if (v === 'pop') gsap.from(s.chars, { scale: 0, opacity: 0, duration: .5, stagger: { each: .02, from: 'center' }, ease: 'back.out(3)', scrollTrigger: st });
-    else gsap.from(s.chars, { y: function (k) { return Math.sin(k * .9) * 26; }, opacity: 0, duration: .7, stagger: .02, ease: 'elastic.out(1,.6)', scrollTrigger: st });
+    var from = { opacity: 0, duration: 1.05, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: st };
+    for (var k in v) from[k] = v[k];
+    from3d(h, from);
   });
 
-  /* ───── 7. 묶음: 여덟 가지 순차 등장 ───── */
+  /* ───── 7. 묶음: 카드가 입체로 뒤집히며 놓인다(소식 카드·한 해 연대표와 같은 말씨) ───── */
   var BV = [
-    { y: 30, opacity: 0 }];
+    { rotationX: -75, y: 50, transformOrigin: '50% 100%', transformPerspective: 900 },                                   // 앞으로 넘어와 놓인다
+    { rotationY: 65, x: -30, transformOrigin: '0% 50%', transformPerspective: 1000 },                                    // 문처럼 열린다
+    { z: -320, scale: .82, y: 30, transformPerspective: 900 },                                                           // 깊은 곳에서 날아온다
+    { rotationX: 70, y: -36, transformOrigin: '50% 0%', transformPerspective: 900 },                                     // 위에서 접혀 내려온다
+    { x: function (k) { return k % 2 ? 90 : -90; }, rotationY: function (k) { return k % 2 ? -28 : 28; }, transformPerspective: 1000 } // 양옆에서 모여든다
+  ];
   var skipBox = '.hero, .op, .intro, .header, .zoom, .hs, .tp, .rv-eq, table, .btns, .a3-tl, .df-fb, .tl, .deck, .works, .lsm, .scn, .cin, .mf, .stk, .yr, .nws, section.nm, .qk, .pdf-box, .nx, .lnb';
   var boxes = [];
   $$('main .wrap *, footer .wrap *').forEach(function (el) {
@@ -423,22 +428,33 @@
   boxes.forEach(function (b, i) {
     var kids = Array.prototype.slice.call(b.children).filter(function (k) { return k.tagName !== 'SCRIPT' && k.tagName !== 'BR'; });
     if (kids.length < 3) return;
-    var from = {}, base = BV[i % BV.length]; for (var k in base) from[k] = base[k];
-    from.duration = .9; from.ease = 'power2.out'; from.stagger = i % 3 === 2 ? { each: Math.min(.08, .9 / kids.length), from: 'center' } : Math.min(.08, .9 / kids.length);
-    from.scrollTrigger = { trigger: b, start: 'top 86%', once: true }; from.clearProps = 'transform,opacity';
-    gsap.from(kids, from);
+    kids = kids.filter(function (k) { return !k.__stand; });   // 스스로 일어서는 그림 판은 따로 움직인다
+    if (!kids.length) return;
+    var from = { opacity: 0 }, base = BV[i % BV.length]; for (var k in base) from[k] = base[k];
+    from.duration = 1.05; from.ease = 'expo.out'; from.stagger = i % 3 === 2 ? { each: Math.min(.09, 1 / kids.length), from: 'center' } : Math.min(.09, 1 / kids.length);
+    from.scrollTrigger = { trigger: b, start: 'top 86%', once: true }; from.clearProps = 'transform,opacity,transition';
+    gsap.set(kids, { transition: 'none' });   // 손을 대면 움직이는 카드의 CSS 전환이 등장 동작을 끌지 않게
+    from3d(kids, from);
   });
 
-  // 표: 줄마다 미끄러져 들어온다
+  // 표: 줄마다 위 모서리를 축으로 접혀 내려온다(짝수 줄은 반대쪽에서 비껴 든다)
   $$('main table').forEach(function (t) {
     var rows = $$('tbody tr', t); if (!rows.length) rows = $$('tr', t);
-    gsap.from(rows, { x: -30, opacity: 0, duration: .5, stagger: Math.min(.06, .8 / rows.length), scrollTrigger: { trigger: t, start: 'top 88%', once: true } });
+    from3d(rows, { rotationX: -72, x: function (k) { return k % 2 ? 26 : -26; }, transformOrigin: '50% 0%', transformPerspective: 900, opacity: 0, duration: .8, ease: 'back.out(1.3)',
+      stagger: Math.min(.07, .9 / rows.length), clearProps: 'transform,opacity', scrollTrigger: { trigger: t, start: 'top 88%', once: true } });
   });
 
-  // 본문 리드: 통째로 조용히 떠오른다(줄로 쪼개면 끝 글자 묶음 앞이 벌어졌다가 되돌아가며 글이 흔들린다)
-  $$('main .wrap > .lead, main .wrap .df-head > p').forEach(function (p) {
+  // 본문 리드: 통째로 기울어 있다가 일어선다(줄로 쪼개면 끝 글자 묶음 앞이 벌어졌다가 되돌아가며 글이 흔들린다)
+  $$('main .wrap > .lead, main .wrap .df-head > p, main .wrap > .read').forEach(function (p) {
     if (p.closest('.op')) return;
-    gsap.from(p, { y: 22, opacity: 0, duration: .9, ease: 'power2.out', clearProps: 'opacity,transform', scrollTrigger: { trigger: p, start: 'top 88%', once: true } });
+    from3d(p, { y: 40, rotationX: -24, transformOrigin: '50% 100%', transformPerspective: 900, opacity: 0, duration: 1.1, ease: 'expo.out', clearProps: 'opacity,transform', scrollTrigger: { trigger: p, start: 'top 88%', once: true } });
+  });
+
+  // 큰 인용·핵심 질문 띠: 무대 바닥에서 몸을 세우며 다가온다
+  $$('main .pull, main .a3-kq').forEach(function (el) {
+    from3d(el, { rotationX: -62, y: 50, scale: .92, transformOrigin: '50% 100%', transformPerspective: 1100, opacity: 0, duration: 1.25, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
+    var bar = $('.a3-bar', el);
+    if (bar) gsap.from(bar, { scaleY: 0, transformOrigin: '50% 0%', duration: .9, delay: .35, ease: 'expo.inOut', clearProps: 'transform', scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
   });
 
   /* ───── 8. 숫자는 세면서 ───── */
@@ -485,10 +501,11 @@
 
   /* ───── 9-5. 손끝을 따라 기우는 카드 ───── */
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    $$('.work, .df-crew li, .df-tr6 li, .df-phil li, .df-ev3 article, .df-pt6 li, .relic, .df-guide > div, .a3-card').forEach(function (el) {
+    $$('.work, .df-crew li, .df-tr6 li, .df-phil li, .df-ev3 article, .df-pt6 li, .relic, .df-guide > div, .a3-card, .card, .walls article, .why li, .gmc li, .a3-flow > .a3-c, .a3-ck > div, .we-goals > div, .we-two > div').forEach(function (el) {
       if (el.closest('.deck')) return;
       gsap.set(el, { transformPerspective: 900 });
       var rx = gsap.quickTo(el, 'rotationX', { duration: .5, ease: 'power3' }), ry = gsap.quickTo(el, 'rotationY', { duration: .5, ease: 'power3' });
+      el.addEventListener('pointerenter', function () { gsap.set(el, { transformPerspective: 900 }); });   // 등장 동작이 지운 원근을 다시 건다
       el.addEventListener('pointermove', function (e) {
         var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
         var k = Math.min(1, 420 / Math.max(r.width, r.height));
@@ -516,7 +533,10 @@
     d.addEventListener('toggle', function () {
       if (!d.open) { ScrollTrigger.refresh(); return; }   // 접을 때도 아래 장면 위치를 다시 잰다
       var kids = Array.prototype.slice.call(d.children).filter(function (k) { return k.tagName !== 'SUMMARY'; });
-      gsap.from(kids, { height: 0, opacity: 0, y: -10, duration: .5, ease: 'power2.out', clearProps: 'height,opacity,transform' });
+      gsap.from(kids, { height: 0, opacity: 0, duration: .5, ease: 'power2.out', clearProps: 'height,opacity' });
+      // 펼친 안쪽 덩어리들이 위에서부터 한 장씩 접혀 내려온다
+      var inner = kids.length === 1 && kids[0].children.length > 1 ? Array.prototype.slice.call(kids[0].children, 0, 14) : kids;
+      from3d(inner, { rotationX: -55, y: -22, transformOrigin: '50% 0%', transformPerspective: 900, opacity: 0, duration: .85, stagger: .055, delay: .05, ease: 'expo.out', clearProps: 'transform,opacity' });
       ScrollTrigger.refresh();
     });
   });

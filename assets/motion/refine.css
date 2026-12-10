@@ -107,3 +107,21 @@ figcaption{color:var(--mute)}
 .a3w .a3-ss .a3-t small{font-size:11px}
 .df-row .d{white-space:nowrap}
 .df-row.hi .d{font-size:18px}
+
+/* 장 안 바로가기 칩: 넘칠 때 둥근 화살표 단추와 흐린 가장자리 (연세대식 둥근 화살표) */
+.lnb-ar{position:absolute;top:50%;z-index:2;width:34px;height:34px;margin-top:-17px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);
+  box-shadow:0 6px 14px -8px rgba(14,34,84,.45);opacity:0;pointer-events:none;cursor:pointer;transition:opacity .2s,background .2s,color .2s,border-color .2s}
+.lnb-ar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lnb-ar.prev{left:calc(var(--pad) - 8px)}
+.lnb-ar.next{right:calc(var(--pad) - 8px)}
+.lnb.can-l .lnb-ar.prev,.lnb.can-r .lnb-ar.next{opacity:1;pointer-events:auto}
+.lnb-ar:hover{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.lnb-ar:focus-visible{outline:3px solid var(--tang);outline-offset:2px}
+.lnb.can-r .lnb-in{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 90px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 90px),transparent)}
+.lnb.can-l .lnb-in{-webkit-mask-image:linear-gradient(90deg,transparent,#000 90px);mask-image:linear-gradient(90deg,transparent,#000 90px)}
+.lnb.can-l.can-r .lnb-in{-webkit-mask-image:linear-gradient(90deg,transparent,#000 90px,#000 calc(100% - 90px),transparent);mask-image:linear-gradient(90deg,transparent,#000 90px,#000 calc(100% - 90px),transparent)}
+@media (hover:none){.lnb-ar{display:none}}
+
+/* 링크 장 첫 화면: 스크롤 고정이 없는 밝은 막이라 높이를 내용만큼 */
+#links .op{min-height:0}
+#links .op .op-in{padding-bottom:8px}

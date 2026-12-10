@@ -72,6 +72,16 @@
       inn.appendChild(a);
     });
     wrap.insertBefore(nav, wrap.firstChild);
+    // 칩이 넘치면 양 끝에 둥근 화살표 단추(마우스로도 옆 칩에 닿도록)와 흐린 가장자리
+    var mk = function (dir, label, d) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'lnb-ar ' + dir; b.setAttribute('aria-label', label);
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+      b.addEventListener('click', function () { inn.scrollBy({ left: (dir === 'prev' ? -1 : 1) * inn.clientWidth * .7, behavior: 'smooth' }); });
+      nav.appendChild(b);
+    };
+    mk('prev', '앞쪽 항목 보기', 'M15 5l-7 7 7 7'); mk('next', '뒤쪽 항목 보기', 'M9 5l7 7-7 7');
+    var edge = function () { var max = inn.scrollWidth - inn.clientWidth; nav.classList.toggle('can-l', inn.scrollLeft > 4); nav.classList.toggle('can-r', inn.scrollLeft < max - 4); };
+    inn.addEventListener('scroll', edge, { passive: true }); window.addEventListener('resize', edge); edge();
     var links = $$('a', inn), cur = -1;
     var mark = function (i) {
       if (i === cur) return; cur = i;

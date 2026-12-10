@@ -4,6 +4,10 @@
 (function () {
   'use strict';
   var html = document.documentElement;
+  // 03장 고정 그림은 장 안 바로가기 칩 줄 아래에 붙는다(칩 줄이 그림 윗부분을 가리지 않게)
+  var demoSec = document.getElementById('demo');
+  var setL = function () { var l = demoSec && demoSec.querySelector('.lnb'); if (l) demoSec.style.setProperty('--lnbh', l.offsetHeight + 'px'); };
+  setL(); window.addEventListener('resize', setL);
   if (!html.classList.contains('m') || !window.gsap || !window.ScrollTrigger) return;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };

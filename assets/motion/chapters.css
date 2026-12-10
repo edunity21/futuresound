@@ -61,3 +61,5 @@ html.m .cx-kit .n{color:color-mix(in srgb,#FF7A1A calc(var(--cx-on,0) * 100%),va
 .cx-sn b{display:inline-block;font-size:20px;font-weight:900;color:#FFB37A}
 .cx-stepno small{font-size:12px;font-weight:700;color:rgba(255,255,255,.7)}
 @media print{.cx-stepno{display:none!important}}
+#demo .scrolly-fig{top:calc(var(--hh) + var(--lnbh, 0px) + 14px)}
+@media (max-width:760px){#demo .scrolly-fig{top:calc(var(--hh) + var(--lnbh, 0px))}}

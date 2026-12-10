@@ -105,3 +105,5 @@ figcaption{color:var(--mute)}
 .a3-card .nt{letter-spacing:.04em;font-size:12px;font-weight:600}
 .a3w .a3-sh .a3-r,.a3w .a3-ss .a3-t small,.a3w .a3-pts .a3-k,.a3w .a3-kq .a3-k,.a3w .a3-flow .a3-h span,.a3w .a3-fl .a3-b em{letter-spacing:.08em}
 .a3w .a3-ss .a3-t small{font-size:11px}
+.df-row .d{white-space:nowrap}
+.df-row.hi .d{font-size:18px}

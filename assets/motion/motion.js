@@ -186,10 +186,12 @@
   gsap.from('.c2-say', { opacity: 0, x: 60, duration: 1, scrollTrigger: { trigger: '.c2-say', start: 'top 85%', once: true } });
 
   /* ───── 4. 장 오프너: 장마다 다른 트랜지션 ───── */
-  var leadFill = function (l, tl, at, scrubbed) {
+  // 장 첫 화면 소개글: 글자를 쪼개지 않고 통째로 떠오른다(쪼개면 붙여 둔 끝 글자 사이가 벌어지고, 스크롤 중간에 흐리게 멈춘다)
+  var leadFill = function (l) {
     if (!l) return;
-    var s = split(l, 'words,chars');
-    tl.from(s.chars, { opacity: .22, duration: scrubbed ? .5 : .02, stagger: scrubbed ? .004 : .006, ease: 'none' }, at);
+    var op = l.closest('.op, .df-hero') || l;
+    gsap.from(l, { opacity: 0, y: 18, duration: .9, delay: .45, ease: 'power2.out', clearProps: 'opacity,transform',
+      scrollTrigger: { trigger: op, start: function () { return 'top ' + (hh() + window.innerHeight * .25); }, toggleActions: 'play none none none' } });
   };
   var pinned = function (op, len) {
     return { trigger: op, start: function () { return 'top ' + hh(); }, end: '+=' + (len || 90) + '%', pin: true, scrub: .7, anticipatePin: 1 };

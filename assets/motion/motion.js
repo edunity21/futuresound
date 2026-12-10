@@ -267,9 +267,8 @@
         .from(o.no, { rotation: -14, x: -120, opacity: 0, duration: 1 }, .45)
         .from(o.k, { x: 40, opacity: 0, duration: .5 }, .6)
         .from(s.lines, { yPercent: 105, duration: .9, stagger: .14, ease: 'expo.out' }, .7);
-      var ls = null;
-      if (o.l) { ls = split(o.l, 'lines', { mask: 'lines' }); tl.from(ls.lines, { yPercent: 105, duration: .8, stagger: .07, ease: 'expo.out' }, 1.0); }
-      tl.eventCallback('onComplete', function () { s.revert(); if (ls) ls.revert(); });
+      leadFill(o.l);
+      tl.eventCallback('onComplete', function () { s.revert(); });
     },
     flap: function (op, o) {
       var s = split(o.t, 'words,chars');
@@ -346,7 +345,10 @@
   });
 
   // 발간사: 줄마다 가려진 틈에서 솟는다
-  $$('.letter .sec-title, .letter > .wrap > .lead').forEach(function (el, i) {
+  $$('.letter > .wrap > .lead').forEach(function (el, i) {
+    gsap.from(el, { y: 26, opacity: 0, duration: 1, ease: 'power2.out', delay: .3 + i * .15, clearProps: 'opacity,transform', scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
+  });
+  $$('.letter .sec-title').forEach(function (el, i) {
     var s = split(el, 'lines', { mask: 'lines' });
     gsap.from(s.lines, { yPercent: 105, duration: 1, stagger: .1, ease: 'expo.out', delay: i * .15, scrollTrigger: { trigger: el, start: 'top 85%', once: true }, onComplete: function () { s.revert(); } });
   });
@@ -432,11 +434,10 @@
     gsap.from(rows, { x: -30, opacity: 0, duration: .5, stagger: Math.min(.06, .8 / rows.length), scrollTrigger: { trigger: t, start: 'top 88%', once: true } });
   });
 
-  // 본문 리드: 줄마다 가림막에서
+  // 본문 리드: 통째로 조용히 떠오른다(줄로 쪼개면 끝 글자 묶음 앞이 벌어졌다가 되돌아가며 글이 흔들린다)
   $$('main .wrap > .lead, main .wrap .df-head > p').forEach(function (p) {
     if (p.closest('.op')) return;
-    var s = split(p, 'lines', { mask: 'lines' });
-    gsap.from(s.lines, { yPercent: 100, duration: .9, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 88%', once: true }, onComplete: function () { s.revert(); } });
+    gsap.from(p, { y: 22, opacity: 0, duration: .9, ease: 'power2.out', clearProps: 'opacity,transform', scrollTrigger: { trigger: p, start: 'top 88%', once: true } });
   });
 
   /* ───── 8. 숫자는 세면서 ───── */

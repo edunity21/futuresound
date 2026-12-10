@@ -131,3 +131,7 @@ figcaption{color:var(--mute)}
 .gal-thumbs button[aria-pressed="true"],.sheet.c{border-color:var(--cobalt)}
 .qtabs{overflow-y:hidden}
 .sheet{border-width:1.5px;border-radius:14px}
+.df-tags{gap:6px}
+.df-tags span{border:0;border-radius:999px;background:var(--point-bg);padding:3px 11px}
+.df-phil{gap:8px}
+.df-phil li{border-radius:14px}

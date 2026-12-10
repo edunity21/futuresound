@@ -153,3 +153,15 @@ html.rm-io .op.in .op-k,html.rm-io .op.in .op-t,html.rm-io .op.in .op-l{opacity:
 .diag pre{white-space:pre-wrap;font-size:12px;color:#FFB37A;margin:8px 0 0}
 .diag small{display:block;font-size:11px;color:rgba(255,255,255,.55);margin-top:8px;word-break:break-all}
 .diag button{margin-top:12px;width:100%;border:0;border-radius:999px;background:#FF7A1A;color:#fff;font-weight:800;padding:11px 14px;font-size:14px}
+
+/* 움직임 줄이기 알림과 차례 지도 안 켜고 끄기 단추 */
+.mtip{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:560;max-width:440px;margin:0 auto;background:#fff;color:var(--ink);border-radius:18px;padding:14px 16px;
+  box-shadow:0 18px 40px -14px rgba(6,26,77,.45);border:1px solid var(--line2);opacity:0;transition:opacity .45s ease}
+.mtip.show{opacity:1}
+.mtip p{font-size:14px;line-height:1.55}
+.mtip p b{color:var(--cobalt)}
+.mtip div{display:flex;gap:8px;margin-top:10px}
+.mtip button{flex:1;border-radius:999px;padding:10px 12px;font-size:14px;font-weight:800;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.mtip .mtip-on{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.amap-motion{display:block;margin:14px auto 0;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer}
+.amap-motion:hover{background:rgba(255,255,255,.1)}

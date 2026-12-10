@@ -112,4 +112,4 @@ html:not(.m) .cin-glare,html:not(.m) .cin-stage::before{animation:none}
   .cin-copy{bottom:22px}
   .cin-chip{top:14px}
 }
-@media (prefers-reduced-motion:reduce){.scn::before,.cin-glare,.cin-stage::before,.cin-chip i{animation:none}}
+html.rm .scn::before,html.rm .cin-glare,html.rm .cin-stage::before,html.rm .cin-chip i{animation:none}

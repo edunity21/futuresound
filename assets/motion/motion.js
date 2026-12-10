@@ -663,6 +663,19 @@
       e.preventDefault(); e.stopPropagation();
       window.__screenTo(t); history.replaceState(null, '', id);
     }, true);
+    // 기기가 움직임 줄이기를 요청해 부드러운 판이 되었을 때, 한 번만 알리고 켤 수 있게 한다
+    var dev = false, seen = null;
+    try { dev = matchMedia('(prefers-reduced-motion: reduce)').matches; seen = localStorage.getItem('fs-motion') || localStorage.getItem('fs-motion-tip'); } catch (err) {}
+    if (dev && !seen) setTimeout(function () {
+      var tip = document.createElement('div'); tip.className = 'mtip'; tip.setAttribute('role', 'status');
+      tip.innerHTML = '<p>이 기기는 <b>움직임 줄이기</b>가 켜져 있어 화면 효과를 줄여 보여 드립니다.</p><div><button type="button" class="mtip-on">움직임 효과 켜기</button><button type="button" class="mtip-no">이대로 보기</button></div>';
+      document.body.appendChild(tip);
+      requestAnimationFrame(function () { tip.classList.add('show'); });
+      tip.addEventListener('click', function (e) {
+        if (e.target.closest('.mtip-on')) { try { localStorage.setItem('fs-motion', 'on'); } catch (err) {} location.reload(); }
+        else if (e.target.closest('.mtip-no')) { try { localStorage.setItem('fs-motion-tip', '1'); } catch (err) {} tip.classList.remove('show'); setTimeout(function () { tip.remove(); }, 450); }
+      });
+    }, 1800);
     // 장 첫 화면 제목과 소개글은 화면에 들어올 때 서서히 나타난다
     if ('IntersectionObserver' in window) {
       html.classList.add('rm-io');

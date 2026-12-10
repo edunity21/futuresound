@@ -449,7 +449,7 @@ ol,ul{list-style:none}
   .sketch{grid-template-columns:1fr;gap:8px}
   .footer .wrap{flex-direction:column;gap:14px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html:not(.m){scroll-behavior:auto}html:not(.m) *{transition-property:opacity,color,background-color,border-color,box-shadow!important}}
 
 /* ── 인쇄 ── */
 @media print{

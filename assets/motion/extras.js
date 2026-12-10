@@ -92,7 +92,8 @@
       }
       h += '</li>';
     });
-    h += '</ol><p class="amap-keys"><span><kbd>M</kbd>차례 지도</span><span><kbd>[</kbd><kbd>]</kbd>이전 · 다음 장</span><span><kbd>Esc</kbd>닫기</span></p></div>';
+    h += '</ol><p class="amap-keys"><span><kbd>M</kbd>차례 지도</span><span><kbd>[</kbd><kbd>]</kbd>이전 · 다음 장</span><span><kbd>Esc</kbd>닫기</span></p>' +
+      '<button type="button" class="amap-motion">' + (reduce ? '움직임 효과 켜기' : '움직임 효과 줄이기') + '</button></div>';
     dlg.innerHTML = h;
     return now;
   };
@@ -107,6 +108,7 @@
   var closeMap = function () { if (dlg.open) dlg.close(); };
   dlg.addEventListener('click', function (e) {
     var t = e.target;
+    if (t.closest('.amap-motion')) { try { localStorage.setItem('fs-motion', reduce ? 'on' : 'off'); } catch (err) {} location.reload(); return; }
     if (t === dlg || t.closest('.amap-x')) { closeMap(); return; }
     var g = t.closest('.amap-go, .amap-subs button');
     if (g) {

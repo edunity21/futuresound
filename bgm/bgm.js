@@ -158,7 +158,7 @@
     '.osb .osb-eq i:nth-child(2){animation-delay:.25s}.osb .osb-eq i:nth-child(3){animation-delay:.5s}',
     '.osb.on .osb-eq{display:inline-flex}',
     '@keyframes osbEq{0%,100%{height:3px}50%{height:12px}}',
-    '@media (prefers-reduced-motion:reduce){.osb .osb-eq i{animation:none;height:8px}}',
+    'html.rm .osb .osb-eq i{animation:none;height:8px}',
     /* 매거진용: 스크롤해도 오른쪽 아래에 고정 */
     ':root{--osb-w:280px;--osb-h:48px}',
     '.osb-float{position:fixed;right:16px;bottom:16px;z-index:45;box-sizing:border-box;width:var(--osb-w);height:var(--osb-h);background:#111;padding:0 10px 0 6px;border:2px solid #fff;outline:1px solid #111;box-shadow:0 6px 18px rgba(0,0,0,.18);font-family:var(--kr,inherit)}',

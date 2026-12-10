@@ -162,10 +162,8 @@ html:not(.m) .hero-down i{animation:none}
 .h3c{display:inline-block}
 
 /* 동작 줄이기: 장치 숨김 */
-@media (prefers-reduced-motion:reduce){
-  .intro,.cur,.rv-eq,.op-fx{display:none !important}
-  .hero-down i{animation:none}
-}
+html.rm .intro,html.rm .cur,html.rm .rv-eq,html.rm .op-fx{display:none !important}
+html.rm .hero-down i{animation:none}
 @media (max-width:760px){
   .op{margin-bottom:48px;min-height:calc(100svh - var(--hh))}
   .op-in{padding:56px var(--pad) 72px}

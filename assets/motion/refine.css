@@ -135,3 +135,21 @@ figcaption{color:var(--mute)}
 .df-tags span{border:0;border-radius:999px;background:var(--point-bg);padding:3px 11px}
 .df-phil{gap:8px}
 .df-phil li{border-radius:14px}
+
+/* 부드러운 판('동작 줄이기'가 켜진 기기): 장 전환은 서서히 덮였다 걷히는 막, 장 첫 화면은 서서히 나타나기 */
+.sx-soft{background:#061A4D;opacity:0;transition:opacity .42s ease}
+.sx-soft.show{opacity:1}
+.sx-soft .sx-c{visibility:visible}
+html.rm-io .op .op-k,html.rm-io .op .op-t,html.rm-io .op .op-l{opacity:0;transition:opacity .9s ease}
+html.rm-io .op .op-t{transition-delay:.15s}
+html.rm-io .op .op-l{transition-delay:.35s}
+html.rm-io .op.in .op-k,html.rm-io .op.in .op-t,html.rm-io .op.in .op-l{opacity:1}
+
+/* 점검 화면(?diag) */
+.diag{position:fixed;left:12px;right:12px;bottom:84px;z-index:600;max-width:420px;margin:0 auto;background:#061A4D;color:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);font-size:14px;line-height:1.5}
+.diag>p{font-weight:800;font-size:16px;margin-bottom:8px}
+.diag ul{list-style:none;margin:0;padding:0}
+.diag li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.diag pre{white-space:pre-wrap;font-size:12px;color:#FFB37A;margin:8px 0 0}
+.diag small{display:block;font-size:11px;color:rgba(255,255,255,.55);margin-top:8px;word-break:break-all}
+.diag button{margin-top:12px;width:100%;border:0;border-radius:999px;background:#FF7A1A;color:#fff;font-weight:800;padding:11px 14px;font-size:14px}

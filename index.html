@@ -25,10 +25,10 @@
 <link rel="stylesheet" href="assets/motion/motion.css?v=20261210m4">
 <link rel="stylesheet" href="assets/motion/upgrade.css?v=20261210u2">
 <link rel="stylesheet" href="assets/motion/scenes.css?v=20261210s1">
-<link rel="stylesheet" href="assets/motion/portal.css?v=20261210r4">
+<link rel="stylesheet" href="assets/motion/portal.css?v=20261210s2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/motion/refine.css?v=20261210s1">
-<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('m')}catch(e){}</script>
+<link rel="stylesheet" href="assets/motion/refine.css?v=20261210s2">
+<script>window.__errs=[];addEventListener('error',function(e){__errs.push((e.message||'오류')+' · '+String(e.filename||'').split('/').pop()+':'+(e.lineno||''))});try{document.documentElement.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches?'rm':'m')}catch(e){}</script>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><div class="intro-a"></div><div class="intro-b"></div><svg class="intro-w" viewBox="0 0 600 120" preserveAspectRatio="none"><path d=""/></svg><p class="intro-t">Future Sound</p></div>
@@ -2060,9 +2060,15 @@
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/SplitText.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/motion/motion.js?v=20261210s1"></script>
+<script src="assets/motion/motion.js?v=20261210s2"></script>
 <script src="assets/motion/extras.js?v=20261210r8"></script>
 <script src="assets/motion/scenes.js?v=20261210s1"></script>
 <script src="assets/motion/portal.js?v=20261210r6"></script>
+<script>/* 점검 화면: 주소 끝에 ?diag 를 붙이면 이 기기에서 움직임이 왜 켜지고 꺼졌는지 보여 준다 */
+if(/[?&]diag/.test(location.search))addEventListener('load',function(){var h=document.documentElement,rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+var row=function(k,v,ok){return '<li><span>'+k+'</span><b style="color:'+(ok?'#7CE38B':'#FF9A52')+'">'+v+'</b></li>'};
+var d=document.createElement('div');d.className='diag';d.innerHTML='<p>이 기기 점검</p><ul>'+row('동작 줄이기 설정',rm?'켜짐':'꺼짐',!rm)+row('움직임 판',h.classList.contains('m')?'전체 움직임':(h.classList.contains('rm')?'부드러운 판':'꺼짐'),h.classList.contains('m'))+row('GSAP',window.gsap?'있음':'없음',!!window.gsap)+row('화면 전환',window.__screenTo?'있음':'없음',!!window.__screenTo)+row('화면',innerWidth+'×'+innerHeight,true)+row('오류',window.__errs.length?window.__errs.length+'건':'없음',!window.__errs.length)+'</ul>'+(window.__errs.length?'<pre>'+window.__errs.slice(0,6).join('\n').replace(/</g,'&lt;')+'</pre>':'')+'<small>'+navigator.userAgent.replace(/</g,'')+'</small><button type="button">평가 장으로 전환 시험</button>';
+document.body.appendChild(d);d.querySelector('button').onclick=function(){var t=document.getElementById('assess');if(window.__screenTo&&t)window.__screenTo(t);else if(t)t.scrollIntoView()};});
+</script>
 </body>
 </html>

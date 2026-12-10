@@ -173,7 +173,7 @@ html,body{overflow-x:clip}
   .nx-n{min-width:40px;height:40px;font-size:17px}
   .nx-a{width:44px;height:44px;font-size:18px}
 }
-@media (prefers-reduced-motion:reduce){.sx{display:none}}
+@media (prefers-reduced-motion:reduce){.sx:not(.sx-soft){display:none}}
 
 /* ───── 장 안의 바로가기 칩 ───── */
 .lnb{position:sticky;top:var(--hh);z-index:40;margin:-34px calc(var(--pad)*-1) 34px;padding:10px var(--pad);background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid rgba(14,22,48,.08)}

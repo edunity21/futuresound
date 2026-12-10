@@ -48,6 +48,7 @@
     }, { passive: true });
     cache(); updateHead();
     drawRoll($('.hero-roll'), true);
+    if (html.classList.contains('rm')) soft();
     return;
   }
 
@@ -622,5 +623,53 @@
       es.forEach(function (e) { var was = on; on = e.isIntersecting; if (on && !was) { last = 0; requestAnimationFrame(frame); } });
     }).observe(cv);
     requestAnimationFrame(frame);
+  }
+
+  /* ───── 부드러운 판: '동작 줄이기'가 켜진 기기 ─────
+     미끄러지거나 기울거나 확대되는 움직임은 빼고, 서서히 나타나고 사라지는 것만 남긴다.
+     장으로 건너뛸 때는 남색 막이 장 번호와 제목을 띄운 채 서서히 덮였다 걷힌다. */
+  function soft() {
+    var sx = document.createElement('div'); sx.className = 'sx sx-soft'; sx.setAttribute('aria-hidden', 'true');
+    sx.innerHTML = '<div class="sx-c"><b class="sx-n"></b><p class="sx-t"></p><span class="sx-l"><span></span></span></div>';
+    document.body.appendChild(sx);
+    var busy = false;
+    var landY = function (sec, dest) {
+      var lb = dest && dest !== sec ? $('.lnb', sec) : null, t = dest || sec;
+      return t.getBoundingClientRect().top + window.scrollY - hh() + 1 - (lb ? lb.offsetHeight + 16 : 0);
+    };
+    window.__screenTo = function (sec, dest) {
+      if (busy) return; busy = true;
+      var no = $('.op-k b', sec) || $('.chap .no', sec), tt = $('.op-t', sec);
+      $('.sx-n', sx).textContent = no ? no.textContent : '';
+      var cl = tt ? tt.cloneNode(true) : null;
+      if (cl) { $$('br', cl).forEach(function (br) { br.replaceWith(' '); }); }
+      $('.sx-t', sx).textContent = cl ? cl.textContent.replace(/\s+/g, ' ').trim() : '';
+      sx.classList.add('on');
+      requestAnimationFrame(function () { sx.classList.add('show'); });
+      setTimeout(function () {
+        window.scrollTo(0, landY(sec, dest));
+        setTimeout(function () {
+          sx.classList.remove('show');
+          setTimeout(function () { sx.classList.remove('on'); busy = false; }, 500);
+        }, 380);
+      }, 460);
+    };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute('href'), t = id.length > 1 ? $(id) : null;
+      if (!t || !t.matches('section[data-nav]')) return;
+      if (!(a.classList.contains('nx') || a.closest('#nav, .stk, .scn, .nws, .qk') || Math.abs(t.getBoundingClientRect().top) > window.innerHeight * 1.2)) return;
+      e.preventDefault(); e.stopPropagation();
+      window.__screenTo(t); history.replaceState(null, '', id);
+    }, true);
+    // 장 첫 화면 제목과 소개글은 화면에 들어올 때 서서히 나타난다
+    if ('IntersectionObserver' in window) {
+      html.classList.add('rm-io');
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -12% 0px' });
+      $$('.op, .df-hero').forEach(function (op) { io.observe(op); });
+    }
   }
 })();
